@@ -21,13 +21,13 @@ Welcome to the comprehensive API reference for date-and-time v4.x. This section 
 
 | Function                                               | Description                                      |
 |--------------------------------------------------------|--------------------------------------------------|
-| [`addYears()`](./add-functions#addyears)               | Add/subtract years from dates                    |
-| [`addMonths()`](./add-functions#addmonths)             | Add/subtract months from dates                   |
-| [`addDays()`](./add-functions#adddays)                 | Add/subtract days from dates                     |
-| [`addHours()`](./add-functions#addhours)               | Add/subtract hours from dates                    |
-| [`addMinutes()`](./add-functions#addminutes)           | Add/subtract minutes from dates                  |
-| [`addSeconds()`](./add-functions#addseconds)           | Add/subtract seconds from dates                  |
-| [`addMilliseconds()`](./add-functions#addmilliseconds) | Add/subtract milliseconds from dates             |
+| [`addYears()`](./addyears)                             | Add/subtract years from dates                    |
+| [`addMonths()`](./addmonths)                           | Add/subtract months from dates                   |
+| [`addDays()`](./adddays)                               | Add/subtract days from dates                     |
+| [`addHours()`](./addhours)                             | Add/subtract hours from dates                    |
+| [`addMinutes()`](./addminutes)                         | Add/subtract minutes from dates                  |
+| [`addSeconds()`](./addseconds)                         | Add/subtract seconds from dates                  |
+| [`addMilliseconds()`](./addmilliseconds)               | Add/subtract milliseconds from dates             |
 | [`subtract()`](./subtract)                             | Calculate time differences with Duration objects |
 
 ### Utility Functions
@@ -137,7 +137,9 @@ if (isNaN(result.getTime())) {
 ### Type Safety
 
 ```typescript
-import { format, FormatterOptions } from 'date-and-time';
+import { format } from 'date-and-time';
+
+type FormatterOptions = NonNullable<Parameters<typeof format>[2]>;
 
 // TypeScript will catch type errors
 const options: FormatterOptions = {

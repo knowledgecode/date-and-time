@@ -29,8 +29,8 @@ Available without a plugin. "Parse" says whether the token can be used when read
 | `ss` | second, padded | 05, 10 | yes |
 | `s` | second | 5, 10 | yes |
 | `SSS` | milliseconds, 3 digits | 753, 022 | yes |
-| `SS` | milliseconds, 2 digits | 75, 02 | yes |
-| `S` | milliseconds, 1 digit | 7, 0 | yes |
+| `SS` | first 2 digits of milliseconds (truncated); parse reads hundredths (`75` is 750 ms) | 75, 02 | yes |
+| `S` | first digit of milliseconds (truncated); parse reads tenths (`7` is 700 ms) | 7, 0 | yes |
 | `A` | AM/PM | AM, PM | yes |
 | `AA` | A.M./P.M. | A.M., P.M. | yes |
 | `a` | am/pm | am, pm | yes |

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-deprecated -- these tests exercise the deprecated TimeZone objects */
 import { describe, expect, test, beforeAll } from 'vitest';
 import { format, compile, parse } from '@/index.ts';
 import Abidjan from '@/timezones/Africa/Abidjan.ts';
@@ -879,5 +880,13 @@ describe('comments spanning line breaks', () => {
   test('[a\nb] YYYY', () => {
     const now = new Date(2000, 1 - 1, 1, 0, 0, 0);
     expect(format(now, '[a\nb] YYYY')).toBe('a\nb 2000');
+  });
+});
+
+describe('line breaks outside brackets', () => {
+  beforeAll(() => (process.env.TZ = 'UTC'));
+
+  test('a line break is output as is', () => {
+    expect(format(new Date(2000, 0, 1), 'YYYY\nMM')).toBe('2000\n01');
   });
 });

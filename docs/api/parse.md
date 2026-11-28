@@ -77,8 +77,8 @@ parse('2025-08-23 14:30:45', 'YYYY-MM-DD HH:mm:ss');
 | `ss`  | Seconds                                     | 05, 10         |
 | `s`   | Seconds without zero padding                | 5, 10          |
 | `SSS` | 3-digit milliseconds                        | 753, 022       |
-| `SS`  | 2-digit milliseconds                        | 75, 02         |
-| `S`   | 1-digit milliseconds                        | 7, 0           |
+| `SS`  | Hundredths of a second (75 is 750 ms)       | 75, 02         |
+| `S`   | Tenths of a second (7 is 700 ms)            | 7, 0           |
 
 ### AM/PM Tokens
 
@@ -167,6 +167,8 @@ Interprets the parsed date in the specified timezone.
 
 **Note**: If the input string contains a timezone offset (e.g., `Z` or `ZZ` tokens), that offset takes precedence and the `timeZone` option is ignored.
 
+**Note**: A timezone name that the JavaScript runtime does not recognize makes `parse()` return `Invalid Date`, and `isValid()` return `false`, unless the input contains an offset.
+
 ```typescript
 import { parse } from 'date-and-time';
 
@@ -202,11 +204,11 @@ import beng from 'date-and-time/numerals/beng';
 
 // Arabic-Indic numerals
 parse('٠٨/٠٧/٢٠٢٥', 'DD/MM/YYYY', { numeral: arab });
-// => Fri Aug 08 2025 00:00:00 GMT-0700
+// => Tue Jul 08 2025 00:00:00 GMT-0700
 
 // Bengali numerals
 parse('০৮/০৭/২০২৫', 'DD/MM/YYYY', { numeral: beng });
-// => Fri Aug 08 2025 00:00:00 GMT-0700
+// => Tue Jul 08 2025 00:00:00 GMT-0700
 ```
 
 **Available numeral systems:**
@@ -257,6 +259,8 @@ parse('0:30 AM', 'h:mm A', { hour12: 'h11' });
 // => Thu Jan 01 1970 00:30:00 GMT-0800
 ```
 
+An hour outside the selected range fails: `h12` rejects `0`, and `h11` rejects `12`.
+
 ### hour24
 
 **Type**: `"h23" | "h24"`  
@@ -271,10 +275,12 @@ import { parse } from 'date-and-time';
 parse('0:30', 'H:mm', { hour24: 'h23' });
 // => Thu Jan 01 1970 00:30:00 GMT-0800
 
-// h24 format - midnight is 24 (of previous day)
+// h24 format - midnight is 24, read as 00 of the same date
 parse('24:30', 'H:mm', { hour24: 'h24' });
 // => Thu Jan 01 1970 00:30:00 GMT-0800
 ```
+
+An hour outside the selected range fails: `h23` rejects `24`, and `h24` rejects `0`.
 
 ### ignoreCase
 
@@ -294,6 +300,8 @@ parse('august 23, 2025', 'MMMM D, YYYY');
 parse('AUGUST 23, 2025', 'MMMM D, YYYY', { ignoreCase: true });
 // => Sat Aug 23 2025 00:00:00 GMT-0700
 ```
+
+`ignoreCase` compares names using the locale's own case rules. In Greek, where capital letters drop the accent, `ΑΥΓΟΥΣΤΟΣ` matches `Αύγουστος`. Accents that a language keeps in capitals must still match: with the French locale, `AOÛT` matches `août`, but `AOUT` does not.
 
 ### defaultDate
 
@@ -473,6 +481,30 @@ parse('11:30:45 PM', 'h:mm:ss A');
 // => Thu Jan 01 1970 23:30:45 GMT-0800
 ```
 
+When the input contains a 24-hour value (`H` or `HH`), it is used and `h`, `hh`, and the meridiem are ignored. A meridiem without an hour reads as 0 (AM) or 12 (PM):
+
+```typescript
+parse('05 PM', 'HH A');
+// => Thu Jan 01 1970 05:00:00 GMT-0800
+
+parse('PM', 'A');
+// => Thu Jan 01 1970 12:00:00 GMT-0800
+```
+
+### Fractional Seconds
+
+`SSS` reads one to three digits as milliseconds. `SS` and `S` read a fraction of a second, so their digits are scaled: `SS` reads one or two digits as hundredths, and `S` reads exactly one digit as tenths.
+
+```typescript
+parse('12', 'SSS').getMilliseconds(); // => 12
+parse('12', 'SS').getMilliseconds();  // => 120
+parse('1', 'S').getMilliseconds();    // => 100
+```
+
+### Timezone Offset Range
+
+`Z` reads an offset written as `+HHmm`, and `ZZ` reads one written as `+HH:mm`. The offset must be between `-15:56` and `+15:13`, the extremes found in the IANA timezone history; an offset outside this range fails.
+
 ## Advanced Usage
 
 ### Comments in Format Strings
@@ -481,8 +513,9 @@ Parts of the format string enclosed in square brackets are treated as literal te
 
 ```typescript
 import { parse } from 'date-and-time';
+import { parser as day_of_week } from 'date-and-time/plugins/day-of-week';
 
-parse('Today is Saturday, August 23, 2025', '[Today is] dddd, MMMM D, YYYY');
+parse('Today is Saturday, August 23, 2025', '[Today is] dddd, MMMM D, YYYY', { plugins: [day_of_week] });
 // => Sat Aug 23 2025 00:00:00 GMT-0700
 
 parse('2025-08-23T14:30:45Z', 'YYYY-MM-DD[T]HH:mm:ss[Z]');
@@ -498,7 +531,7 @@ parse('[2025-08-23 14:30:45]', '\\[YYYY-MM-DD HH:mm:ss\\]');
 
 ### Wildcard Parsing
 
-Whitespace in the format string acts as a wildcard token, allowing you to skip corresponding parts of the input string. The character count must match between the format string and input string.
+Each space in the format string is a wildcard that matches any one character of the input, so a format string with spaces also accepts other separators in those positions (`'YYYY-MM-DD HH:mm'` accepts `2025-08-23T14:30`). To skip part of the input, use one space per character to skip.
 
 ```typescript
 import { parse } from 'date-and-time';
@@ -508,7 +541,7 @@ parse('2025/08/23 14:30:45', 'YYYY/MM/DD');
 // => Invalid Date
 
 // Use whitespace as wildcard (9 spaces to match ' 14:30:45')
-parse('2025/08/23 14:30:45', 'YYYY/MM/DD           ');
+parse('2025/08/23 14:30:45', 'YYYY/MM/DD         ');
 // => Sat Aug 23 2025 00:00:00 GMT-0700
 ```
 
@@ -537,11 +570,13 @@ parse('2025/08', 'YYYY/MM/DD...');
 ```typescript
 import { parse } from 'date-and-time';
 import fr from 'date-and-time/locales/fr';
+import { parser as day_of_week } from 'date-and-time/plugins/day-of-week';
 
 // French with timezone
 parse('samedi, 23 août 2025 à 14:30:45', 'dddd, D MMMM YYYY [à] HH:mm:ss', {
   locale: fr,
-  timeZone: 'Europe/Paris'
+  timeZone: 'Europe/Paris',
+  plugins: [day_of_week]
 });
 // => Sat Aug 23 2025 14:30:45 GMT+0200
 ```

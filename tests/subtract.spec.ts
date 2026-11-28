@@ -370,9 +370,9 @@ describe('subtraction', () => {
     const date1 = new Date(2025, 6, 13, 8, 42, 53, 998);
     const date2 = new Date(2025, 6, 14, 9, 43, 54, 999);
 
-    expect(subtract(date1, date2).toDays().format('D[days] H[hours] m[minites] s[seconds] S.fffFFF')).toBe('1days 1hours 1minites 1seconds 1.000000');
-    expect(subtract(date1, date2).toHours().format('H[hours] m[minites] s[seconds] S.fffFFF')).toBe('25hours 1minites 1seconds 1.000000');
-    expect(subtract(date1, date2).toMinutes().format('m[minites] s[seconds] S.fffFFF')).toBe('1501minites 1seconds 1.000000');
+    expect(subtract(date1, date2).toDays().format('D[days] H[hours] m[minutes] s[seconds] S.fffFFF')).toBe('1days 1hours 1minutes 1seconds 1.000000');
+    expect(subtract(date1, date2).toHours().format('H[hours] m[minutes] s[seconds] S.fffFFF')).toBe('25hours 1minutes 1seconds 1.000000');
+    expect(subtract(date1, date2).toMinutes().format('m[minutes] s[seconds] S.fffFFF')).toBe('1501minutes 1seconds 1.000000');
     expect(subtract(date1, date2).toSeconds().format('s[seconds] S.fffFFF')).toBe('90061seconds 1.000000');
     expect(subtract(date1, date2).toMilliseconds().format('S.fffFFF')).toBe('90061001.000000');
     expect(subtract(date1, date2).toMicroseconds().format('f.FFF')).toBe('90061001000.000');
@@ -383,9 +383,9 @@ describe('subtraction', () => {
     const date1 = new Date(2025, 6, 13, 8, 42, 53, 998);
     const date2 = new Date(2025, 6, 14, 9, 43, 54, 999);
 
-    expect(subtract(date2, date1).toDays().format('D[days] H[hours] m[minites] s[seconds] S.fffFFF')).toBe('-1days 1hours 1minites 1seconds 1.000000');
-    expect(subtract(date2, date1).toHours().format('H[hours] m[minites] s[seconds] S.fffFFF')).toBe('-25hours 1minites 1seconds 1.000000');
-    expect(subtract(date2, date1).toMinutes().format('m[minites] s[seconds] S.fffFFF')).toBe('-1501minites 1seconds 1.000000');
+    expect(subtract(date2, date1).toDays().format('D[days] H[hours] m[minutes] s[seconds] S.fffFFF')).toBe('-1days 1hours 1minutes 1seconds 1.000000');
+    expect(subtract(date2, date1).toHours().format('H[hours] m[minutes] s[seconds] S.fffFFF')).toBe('-25hours 1minutes 1seconds 1.000000');
+    expect(subtract(date2, date1).toMinutes().format('m[minutes] s[seconds] S.fffFFF')).toBe('-1501minutes 1seconds 1.000000');
     expect(subtract(date2, date1).toSeconds().format('s[seconds] S.fffFFF')).toBe('-90061seconds 1.000000');
     expect(subtract(date2, date1).toMilliseconds().format('S.fffFFF')).toBe('-90061001.000000');
     expect(subtract(date2, date1).toMicroseconds().format('f.FFF')).toBe('-90061001000.000');

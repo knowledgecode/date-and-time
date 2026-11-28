@@ -1,5 +1,5 @@
 import { describe, expect, test, beforeAll } from 'vitest';
-import { isValid, compile, format } from '@/index.ts';
+import { isValid, compile } from '@/index.ts';
 import { parser } from '@/plugins/day-of-week.ts';
 
 beforeAll(() => (process.env.TZ = 'UTC'));
@@ -174,16 +174,14 @@ describe('options', () => {
     expect(isValid('0543-01-01 12:00 AM', 'YYYY-MM-DD hh:mm A', { calendar: 'buddhist' })).toBe(false);
   });
 
-  test('timeZone: min', () => {
-    process.env.TZ = 'America/Metlakatla';
-    const dateString = format(new Date(-3225223728000), 'YYYY-MM-DD[T]HH:mm:ss ZZ');
-    expect(isValid(dateString, 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(true);
+  test('offset: eastern bound', () => {
+    expect(isValid('1867-10-19T15:44:54 +15:13', 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(true);
+    expect(isValid('1867-10-19T15:44:54 +15:14', 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(false);
   });
 
-  test('timeZone: max', () => {
-    process.env.TZ = 'Asia/Manila';
-    const dateString = format(new Date(-3944621033000), 'YYYY-MM-DD[T]HH:mm:ss ZZ');
-    expect(isValid(dateString, 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(true);
+  test('offset: western bound', () => {
+    expect(isValid('1844-12-30T23:59:59 -15:56', 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(true);
+    expect(isValid('1844-12-30T23:59:59 -15:57', 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(false);
   });
 
   test('defaultDate: year for leap day validation', () => {
@@ -216,5 +214,29 @@ describe('options', () => {
 describe('comments spanning line breaks', () => {
   test('[a\nb] YYYY', () => {
     expect(isValid('a\nb 2000', '[a\nb] YYYY')).toBe(true);
+  });
+});
+
+describe('line breaks outside brackets', () => {
+  test('a line break must match the input', () => {
+    expect(isValid('2000\n01', 'YYYY\nMM')).toBe(true);
+    expect(isValid('200001', 'YYYY\nMM')).toBe(false);
+  });
+});
+
+describe('unknown time zone', () => {
+  test('fails without an offset', () => {
+    expect(isValid('2025-01-01', 'YYYY-MM-DD', { timeZone: 'Invalid/Zone' })).toBe(false);
+    expect(isValid('2025-01-01', 'YYYY-MM-DD', { timeZone: { zone_name: 'Invalid/Zone', gmt_offset: [0] } })).toBe(false);
+  });
+
+  test('an offset makes the zone irrelevant', () => {
+    expect(isValid('2025-01-01 +0900', 'YYYY-MM-DD Z', { timeZone: 'Invalid/Zone' })).toBe(true);
+    expect(isValid('2025-01-01', 'YYYY-MM-DD', { timeZone: 'Invalid/Zone', defaultDate: { Z: 0 } })).toBe(true);
+  });
+
+  test('known zones are valid', () => {
+    expect(isValid('2025-01-01', 'YYYY-MM-DD', { timeZone: 'Asia/Tokyo' })).toBe(true);
+    expect(isValid('2025-01-01', 'YYYY-MM-DD', { timeZone: 'utc' })).toBe(true);
   });
 });

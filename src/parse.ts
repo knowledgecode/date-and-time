@@ -1,17 +1,16 @@
-import { createTimezoneDate } from './zone.ts';
+import { createTimezoneDate, toZoneName } from './zone.ts';
 import { isUTC } from './datetime.ts';
 import { preparse } from './preparse.ts';
 import { toGregorianYear, getDefaultDate, validatePreparseResult } from './isValid.ts';
 import type { CompiledObject } from './compile.ts';
 import type { ParserOptions } from './parser.ts';
-import type { TimeZone } from './zone.ts';
 
-const convert = (Y: number, M: number, D: number, H: number, m: number, s: number, S: number, timeZone?: string | TimeZone) => {
+const convert = (Y: number, M: number, D: number, H: number, m: number, s: number, S: number, zoneName?: string) => {
   // If a specific time zone is provided in the options, use it to create the date.
-  if (timeZone) {
+  if (zoneName) {
     const naiveUTC = Date.UTC(Y, M - 1, D, H, m, s, S);
     // If the specified time zone is UTC, create the date directly in UTC. Otherwise, create the date using the specified time zone.
-    return isUTC(timeZone) ? new Date(naiveUTC) : createTimezoneDate(naiveUTC, timeZone);
+    return isUTC(zoneName) ? new Date(naiveUTC) : createTimezoneDate(naiveUTC, zoneName);
   }
   // If no time zone is provided, create the date in the local time zone.
   return new Date(Y, M - 1, D, H, m, s, S);
@@ -45,6 +44,6 @@ export function parse(dateString: string, arg: string | CompiledObject, options?
     (pr.m ?? base.m) + (offset ?? 0),
     pr.s ?? base.s,
     pr.S ?? base.S,
-    typeof offset === 'number' ? 'UTC' : options?.timeZone
+    typeof offset === 'number' ? 'UTC' : toZoneName(options?.timeZone)
   );
 }

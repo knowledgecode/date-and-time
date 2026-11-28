@@ -1,5 +1,4 @@
 import { compile, COMMENT } from './compile.ts';
-import { isTimeZone } from './zone.ts';
 import { parser as defaultParser, validateToken } from './parser.ts';
 import en from './locales/en.ts';
 import latn from './numerals/latn.ts';
@@ -46,9 +45,7 @@ export function preparse(dateString: string, arg: string | CompiledObject, optio
     numeral: options?.numeral ?? latn,
     calendar: options?.calendar ?? 'gregory',
     ignoreCase: options?.ignoreCase ?? false,
-    timeZone: isTimeZone(options?.timeZone) || typeof options?.timeZone === 'string'
-      ? options.timeZone || undefined
-      : undefined,
+    timeZone: options?.timeZone,
     locale: options?.locale ?? en,
     defaultDate: options?.defaultDate ?? {}
   };
@@ -88,7 +85,7 @@ export function preparse(dateString: string, arg: string | CompiledObject, optio
       pr._index++;
       return str.length > 0;
     }
-    if (COMMENT.test(token) && !str.indexOf(token.replace(COMMENT, '$1'))) {
+    if (COMMENT.test(token) && str.startsWith(token.replace(COMMENT, '$1'))) {
       pr._index += token.length - 2;
       return true;
     }

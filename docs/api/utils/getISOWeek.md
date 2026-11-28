@@ -2,7 +2,7 @@
 title: getISOWeek()
 ---
 
-Returns the ISO 8601 week number (1–53) for a given date. ISO weeks start on Monday, and week 1 is the week containing the first Thursday of the year.
+Returns the ISO 8601 week number (1–53) for a given date. ISO weeks start on Monday, and week 1 is the week containing the first Thursday of the year. When given a Date, its date is read in the local timezone.
 
 ## Syntax
 

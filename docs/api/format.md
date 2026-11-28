@@ -78,8 +78,8 @@ format(now, 'hh:mm A [GMT]Z');
 | `ss`  | Seconds                                     | 05, 10          |
 | `s`   | Seconds without zero padding                | 5, 10           |
 | `SSS` | 3-digit milliseconds                        | 753, 022        |
-| `SS`  | 2-digit milliseconds                        | 75, 02          |
-| `S`   | 1-digit milliseconds                        | 7, 0            |
+| `SS`  | First 2 digits of milliseconds (truncated)  | 75, 02          |
+| `S`   | First digit of milliseconds (truncated)     | 7, 0            |
 
 ### AM/PM Tokens
 
@@ -173,8 +173,8 @@ const date = new Date();
 format(date, 'YYYY-MM-DD HH:mm:ss [JST]', { timeZone: 'Asia/Tokyo' });
 // => 2025-08-23 23:30:45 JST
 
-format(date, 'YYYY-MM-DD HH:mm:ss [EST]', { timeZone: 'America/New_York' });
-// => 2025-08-23 09:30:45 EST
+format(date, 'YYYY-MM-DD HH:mm:ss [EDT]', { timeZone: 'America/New_York' });
+// => 2025-08-23 10:30:45 EDT
 
 format(date, 'YYYY-MM-DD HH:mm:ss [UTC]', { timeZone: 'UTC' });
 // => 2025-08-23 14:30:45 UTC

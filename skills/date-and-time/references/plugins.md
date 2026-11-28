@@ -31,7 +31,7 @@ Bundled plugins: day-of-week microsecond nanosecond ordinal quarter timestamp tw
 | `ordinal` | `formatter`, `parser` | `DDD` | 1st, 2nd, 3rd |
 | `quarter` | `formatter` | `Q` | 1-4 |
 | `timestamp` | `formatter` | `t` `T` | Unix seconds / milliseconds |
-| `two-digit-year` | `parser` | `YY` | Reads a 2-digit year |
+| `two-digit-year` | `parser` | `YY` | Reads a 2-digit year: 70-99 as 19xx, 00-69 as 20xx (Buddhist: 13-99 as 25xx, 00-12 as 26xx) |
 | `week` | `formatter` | `W` `WW` `G` `GG` `GGGG` | ISO week number and ISO week year |
 | `zonename` | `formatter` | `z` `zz` | Short and long timezone names (English) |
 

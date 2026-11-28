@@ -87,7 +87,9 @@ export interface ParserPluginOptions {
   /**
    * Whether to ignore case when matching strings.
    * This is useful for matching month names, day names, and meridiems in a case-insensitive manner.
-   * If true, the parser will convert both the input string and the strings in the locale to lowercase before matching.
+   * If true, the parser converts both the input string and the strings in the locale with the locale's case rules,
+   * upper-casing and then lower-casing them, before matching. In a language whose capitals drop accents, such as Greek,
+   * a name therefore matches with or without its accents.
    */
   ignoreCase: boolean;
 
@@ -158,10 +160,13 @@ export const exec = (re: RegExp, str: string, token?: ParserToken) => {
 export const find = (array: string[], str: string, options: ParserPluginOptions, token?: ParserToken): ParseResult => {
   const [array2, str2] = options.ignoreCase ? (() => {
     const locale = options.locale.getLocale();
-    return [array.map(s => s.toLocaleLowerCase(locale)), str.toLocaleLowerCase(locale)];
+    // Upper-casing first applies the locale's own case rules, such as Greek capitals dropping the tonos,
+    // so a name matches however the input is capitalized.
+    const fold = (s: string) => s.toLocaleUpperCase(locale).toLocaleLowerCase(locale);
+    return [array.map(fold), fold(str)];
   })() : [array, str];
 
-  return array2.reduce((result, item, value) => item.length > result.length && !str2.indexOf(item)
+  return array2.reduce((result, item, value) => item.length > result.length && str2.startsWith(item)
     ? { value, length: item.length, token }
     : result,
   { value: -1, length: 0, token });

@@ -31,11 +31,11 @@ export interface FormatterPluginOptions {
    */
   calendar: 'buddhist' | 'gregory';
 
-/**
-  * The time zone to use for formatting dates and times.
-  * This can be a specific time zone object, an IANA time zone name, or 'UTC' to use Coordinated Universal Time.
-  * If not specified, it defaults to undefined, which means the local time zone will be used.
-  */
+  /**
+   * The time zone to use for formatting dates and times.
+   * This can be a specific time zone object, an IANA time zone name, or 'UTC' to use Coordinated Universal Time.
+   * If not specified, it defaults to undefined, which means the local time zone will be used.
+   */
   timeZone: TimeZone | string | undefined;
 
   /**
@@ -64,6 +64,12 @@ export interface FormatterOptions extends Partial<FormatterPluginOptions> {
 
 const getFullYear = (d: DateLike, calendar: 'buddhist' | 'gregory') => {
   return d.getFullYear() + (calendar === 'buddhist' ? 543 : 0);
+};
+
+const formatOffset = (d: DateLike, separator: string) => {
+  const offset = d.getTimezoneOffset();
+  const absOffset = Math.abs(offset);
+  return `${offset > 0 ? '-' : '+'}${`0${String(absOffset / 60 | 0)}`.slice(-2)}${separator}${`0${String(absOffset % 60)}`.slice(-2)}`;
 };
 
 type ReservedFormatterToken =
@@ -191,15 +197,11 @@ const defaultFormatter = {
   },
 
   Z (d: DateLike) {
-    const offset = d.getTimezoneOffset();
-    const absOffset = Math.abs(offset);
-    return `${offset > 0 ? '-' : '+'}${`0${String(absOffset / 60 | 0)}`.slice(-2)}${`0${String(absOffset % 60)}`.slice(-2)}`;
+    return formatOffset(d, '');
   },
 
   ZZ (d: DateLike) {
-    const offset = d.getTimezoneOffset();
-    const absOffset = Math.abs(offset);
-    return `${offset > 0 ? '-' : '+'}${`0${String(absOffset / 60 | 0)}`.slice(-2)}:${`0${String(absOffset % 60)}`.slice(-2)}`;
+    return formatOffset(d, ':');
   }
 } satisfies Record<ReservedFormatterToken, FormatterFunction>;
 

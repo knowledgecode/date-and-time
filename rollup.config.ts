@@ -3,12 +3,13 @@ import alias from '@rollup/plugin-alias';
 import esbuild from 'rollup-plugin-esbuild';
 import terser from '@rollup/plugin-terser';
 import { dts } from 'rollup-plugin-dts';
-import { globSync } from 'glob';
+import { globSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const outputDir = (input: string) => input.replace(/^src/g, 'dist').replace(/\/[^/]*$/g, '');
+const outputDir = (input: string) => input.replace(/^src/, 'dist').replace(/\/[^/]*$/, '');
 const replacePath = (input: string) => input.replace(/(^src\/|\.ts$)/g, '');
+const entries = (pattern: string) => Object.fromEntries(globSync(pattern).map(input => [replacePath(input), input]));
 
 const fixCjsDefaultInterop = (): Plugin => ({
   name: 'fix-cjs-default-interop',
@@ -43,10 +44,10 @@ const ts = () => {
     config('src/index.ts', 'dist'),
     config('src/plugin.ts', 'dist'),
     config('src/timezone.ts', 'dist'),
-    config(Object.fromEntries(globSync('src/numerals/**/*.ts').map(input => [replacePath(input), input])), 'dist', defaultExportPlugins),
+    config(entries('src/numerals/**/*.ts'), 'dist', defaultExportPlugins),
     globSync('src/locales/**/*.ts').map(input => config(input, outputDir(input), defaultExportPlugins)),
     globSync('src/plugins/**/*.ts').map(input => config(input, outputDir(input))),
-    config(Object.fromEntries(globSync('src/timezones/**/*.ts').map(input => [replacePath(input), input])), 'dist', defaultExportPlugins)
+    config(entries('src/timezones/**/*.ts'), 'dist', defaultExportPlugins)
   ].flat();
 };
 
@@ -78,14 +79,14 @@ const types = () => {
     cjsConfig('src/plugin.ts', 'dist'),
     config('src/timezone.ts', 'dist'),
     cjsConfig('src/timezone.ts', 'dist'),
-    config(Object.fromEntries(globSync('src/numerals/**/*.ts').map(input => [replacePath(input), input])), 'dist'),
-    cjsConfig(Object.fromEntries(globSync('src/numerals/**/*.ts').map(input => [replacePath(input), input])), 'dist'),
+    config(entries('src/numerals/**/*.ts'), 'dist'),
+    cjsConfig(entries('src/numerals/**/*.ts'), 'dist'),
     globSync('src/locales/**/*.ts').map(input => config(input, outputDir(input))),
     globSync('src/locales/**/*.ts').map(input => cjsConfig(input, outputDir(input))),
     globSync('src/plugins/**/*.ts').map(input => config(input, outputDir(input))),
     globSync('src/plugins/**/*.ts').map(input => cjsConfig(input, outputDir(input))),
-    config(Object.fromEntries(globSync('src/timezones/**/*.ts').map(input => [replacePath(input), input])), 'dist'),
-    cjsConfig(Object.fromEntries(globSync('src/timezones/**/*.ts').map(input => [replacePath(input), input])), 'dist')
+    config(entries('src/timezones/**/*.ts'), 'dist'),
+    cjsConfig(entries('src/timezones/**/*.ts'), 'dist')
   ].flat();
 };
 

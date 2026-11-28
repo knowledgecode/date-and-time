@@ -56,15 +56,17 @@ console.log(time24); // '14:30:45'
 
 ```typescript
 import es from 'date-and-time/locales/es';
+import { parser as day_of_week } from 'date-and-time/plugins/day-of-week';
 
 // Transform Spanish to English UTC
 const localized = transform(
-  'viernes, 23 ago 2025 14:30:45 GMT+0200',
+  'sábado, 23 ago 2025 14:30:45 GMT+0200',
   'dddd, DD MMM YYYY HH:mm:ss [GMT]Z',
   'ddd, DD MMM YYYY HH:mm:ss [GMT]',
-  { locale: es }
+  { locale: es, plugins: [day_of_week] },
+  { timeZone: 'UTC' }
 );
-console.log(localized); // 'Fri, 23 Aug 2025 12:30:45 GMT'
+console.log(localized); // 'Sat, 23 Aug 2025 12:30:45 GMT'
 ```
 
 ### Using Compiled Patterns
@@ -141,11 +143,11 @@ The `transform()` function is a convenience wrapper that internally:
 
 ```typescript
 // transform() is equivalent to:
-const date = parse(dateString, sourceFormat);
-const result = format(date, targetFormat);
+const date = parse(dateString, sourceFormat, parserOptions);
+const result = format(date, targetFormat, formatterOptions);
 
 // But provides a cleaner API:
-const result = transform(dateString, sourceFormat, targetFormat);
+const result = transform(dateString, sourceFormat, targetFormat, parserOptions, formatterOptions);
 ```
 
 ## See Also

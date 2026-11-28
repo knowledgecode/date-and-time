@@ -20,10 +20,10 @@ preparse(dateString, formatString[, options])
 
 ### Returns
 
-`ParseResult` - Object containing parsed date components
+`PreparseResult` - Object containing parsed date components
 
 ```typescript
-interface ParseResult {
+interface PreparseResult {
   Y?: number        // Year
   M?: number        // Month (1-12)
   D?: number        // Day
@@ -33,8 +33,6 @@ interface ParseResult {
   m?: number        // Minutes (0-59)
   s?: number        // Seconds (0-59)
   S?: number        // Milliseconds (0-999)
-  SS?: number       // 2-digit milliseconds (0-99)
-  SSS?: number      // 3-digit milliseconds (0-999)
   Z?: number        // Timezone offset in minutes
   _index?: number   // Current parsing position
   _length?: number  // Total length of input string
@@ -53,6 +51,9 @@ import { preparse } from 'date-and-time';
 const result = preparse('2025-08-23 14:30:45', 'YYYY-MM-DD HH:mm:ss');
 console.log(result);
 // {
+//   _index: 19,
+//   _length: 19,
+//   _match: 6,
 //   Y: 2025,
 //   M: 8,
 //   D: 23,
@@ -68,13 +69,16 @@ console.log(result);
 const result = preparse('2025-08-23 2:30:45 PM', 'YYYY-MM-DD h:mm:ss A');
 console.log(result);
 // {
+//   _index: 21,
+//   _length: 21,
+//   _match: 7,
 //   Y: 2025,
 //   M: 8,
 //   D: 23,
-//   A: 1,    // PM
 //   h: 2,
 //   m: 30,
-//   s: 45
+//   s: 45,
+//   A: 1     // PM
 // }
 ```
 
@@ -87,6 +91,9 @@ import ja from 'date-and-time/locales/ja';
 const result = preparse('2025年8月23日', 'YYYY年M月D日', { locale: ja });
 console.log(result);
 // {
+//   _index: 10,
+//   _length: 10,
+//   _match: 3,
 //   Y: 2025,
 //   M: 8,
 //   D: 23

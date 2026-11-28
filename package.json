@@ -86,8 +86,6 @@
     }
   },
   "files": [
-    "LICENSE",
-    "README.md",
     "dist/"
   ],
   "scripts": {
@@ -103,7 +101,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "timezone": "tsx tools/timezone.ts",
-    "ts": "tsc --noEmit",
+    "ts": "tsc",
     "zonename": "tsx tools/zonename.ts"
   },
   "author": "KNOWLEDGECODE",
@@ -131,7 +129,6 @@
     "@vitest/coverage-v8": "^5.1.2",
     "astro": "^7.4.13",
     "eslint": "^10.16.0",
-    "glob": "^14.0.6",
     "prettier": "^3.10.1",
     "rollup": "^4.68.9",
     "rollup-plugin-dts": "^6.5.1",

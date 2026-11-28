@@ -19,7 +19,7 @@ subtract(date1, date2)
 
 ### Returns
 
-`Duration` - Rich duration object containing the time difference with properties for years, months, days, hours, minutes, seconds, and milliseconds
+`Duration` - Object holding the time difference, which `toDays()`, `toHours()`, `toMinutes()`, `toSeconds()`, `toMilliseconds()`, `toMicroseconds()`, and `toNanoseconds()` express in the unit you need
 
 ## Basic Examples
 
@@ -124,6 +124,31 @@ console.log(duration.toMinutes().value);   // 120
 console.log(duration.toHours().format('H[h] m[m]'));  // "2h 0m"
 ```
 
+### Format Tokens
+
+`format()` on a duration accepts these tokens. Repeating a token's letter zero-pads the value to that many digits (`HH` prints `01`). A token for a unit larger than the one you converted to is printed as is, because that unit is not part of the result.
+
+| Token | Unit         |
+|-------|--------------|
+| `D`   | Days         |
+| `H`   | Hours        |
+| `m`   | Minutes      |
+| `s`   | Seconds      |
+| `S`   | Milliseconds |
+| `f`   | Microseconds |
+| `F`   | Nanoseconds  |
+
+```typescript
+import { Duration } from 'date-and-time';
+
+new Duration(90061001.123456).toDays().format('D[d] HH:mm:ss.SSS fff FFF');
+// => "1d 01:01:01.001 123 456"
+
+// toHours() has no days, so D is printed as is
+new Duration(90061001).toHours().format('D H');
+// => "D 25"
+```
+
 ### Advanced Duration Formatting
 
 ```typescript
@@ -200,8 +225,12 @@ console.log(duration.toDays().value);   // -0.09375 (negative but less than 1 da
 const parts = duration.toDays().toParts();
 console.log(parts);  // { days: 0, hours: -2, minutes: -15, seconds: 0, ... }
 
-// format() places a single negative sign at the beginning, potentially creating "-0"
+// format() puts the negative sign on the largest unit only, which can print "-0"
 console.log(duration.toDays().format('D[day], H:mm:ss'));  // "-0day, 2:15:00"
+
+// Without that unit's token, the sign is not printed at all
+console.log(duration.toDays().format('H:mm:ss'));          // "2:15:00"
+console.log(duration.toHours().format('H:mm:ss'));         // "-2:15:00"
 ```
 
 ### Sub-millisecond Precision

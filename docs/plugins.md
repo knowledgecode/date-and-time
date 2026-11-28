@@ -2,7 +2,7 @@
 title: Plugins
 ---
 
-`date-and-time` adopts a plugin system. Special tokens used relatively infrequently are provided as plugins outside the main library. By adding plugins as needed, you can use those tokens in `Formatter` and `Parser`. Here, `Formatter` refers to the output engine used by the `format` function, and `Parser` refers to the parsing engine used by the `parse`, `preparse`, and `isValid` functions. These engines are extended by adding plugins as arguments to these functions.
+`date-and-time` adopts a plugin system. Special tokens used relatively infrequently are provided as plugins outside the main library. By adding plugins as needed, you can use those tokens in `Formatter` and `Parser`. Here, `Formatter` refers to the output engine used by the `format` function, and `Parser` refers to the parsing engine used by the `parse`, `preparse`, and `isValid` functions. These engines are extended by adding plugins as arguments to these functions. The `transform` function uses both: pass `Parser` plugins in its parser options and `Formatter` plugins in its formatter options.
 
 ## Installation
 
@@ -90,9 +90,10 @@ import { parse } from 'date-and-time';
 import { parser as day_of_week } from 'date-and-time/plugins/day-of-week';
 
 parse(
-  'Thursday, March 05, 2020', 'dddd, MMMM, D YYYY',
+  'Thursday, March 05, 2020', 'dddd, MMMM DD, YYYY',
   { plugins: [day_of_week] }
 );
+// => Thu Mar 05 2020 00:00:00 GMT-0800
 ```
 
 ## microsecond
@@ -182,6 +183,8 @@ import { parser as ordinal } from 'date-and-time/plugins/ordinal';
 parse('Jan 1st 2019', 'MMM DDD YYYY', { plugins: [ordinal] });
 ```
 
+The parser does not check that the suffix matches the day: `1th` is also read as 1.
+
 ## quarter
 
 This plugin adds a token to the `Formatter` for outputting the quarter of the year.
@@ -230,6 +233,8 @@ This plugin adds tokens to the `Parser` for reading 2-digit years. This token id
 - Values of 70 or above are interpreted as 1900s
 - Values of 69 or below are interpreted as 2000s
 
+With `calendar: 'buddhist'`, values of 13 or above are interpreted as 2513-2599 and values of 12 or below as 2600-2612, which covers Gregorian years 1970-2069.
+
 ### Parser
 
 | Token | Meaning      | Input Examples |
@@ -270,7 +275,7 @@ format(new Date(2024, 0, 1), 'GGGG-[W]WW', { plugins: [week] });
 // => 2024-W01
 
 // Note: Dec 30, 2024 belongs to ISO week year 2025
-format(new Date(2024, 11, 30), 'YYYY vs GGGG [W]W', { plugins: [week] });
+format(new Date(2024, 11, 30), 'YYYY [vs] GGGG [W]W', { plugins: [week] });
 // => 2024 vs 2025 W1
 ```
 
@@ -303,3 +308,5 @@ format(
 );
 // March 14 2021 18:59 JST
 ```
+
+Timezones without an English name, such as `Etc/GMT+5`, output an empty string for both tokens.
