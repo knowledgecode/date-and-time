@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config';
-import { resolve } from 'path';
+import { resolve } from 'node:path';
 
 export default defineConfig({
   resolve: {
@@ -9,7 +9,6 @@ export default defineConfig({
   },
   test: {
     coverage: {
-      exclude: ['src/**/*.d.ts'],
       include: ['src/**/*.ts'],
       provider: 'v8',
       reporter: ['html', 'lcov']

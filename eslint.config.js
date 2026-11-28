@@ -17,10 +17,6 @@ export default defineConfig(
     },
     languageOptions: {
       ecmaVersion: 2021,
-      sourceType: 'module',
-      globals: {
-        process: true
-      },
       parserOptions: {
         projectService: true
       }
