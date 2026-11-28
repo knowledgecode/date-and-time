@@ -130,7 +130,7 @@ describe('MMMM', () => {
   });
 
   test('Zero', () => {
-    const dt = { _index: 0, _length: 4, _match: 0 };
+    const dt = { _index: 0, _length: 4, _match: 0, _mismatch: true };
     expect(preparse('Zero', 'MMMM')).toEqual(dt);
   });
 });
@@ -147,7 +147,7 @@ describe('MMM', () => {
   });
 
   test('Zero', () => {
-    const dt = { _index: 0, _length: 4, _match: 0 };
+    const dt = { _index: 0, _length: 4, _match: 0, _mismatch: true };
     expect(preparse('Zero', 'MMM')).toEqual(dt);
   });
 });
@@ -300,7 +300,7 @@ describe('AA', () => {
   });
 
   test('M.M.', () => {
-    const dt = { _index: 0, _length: 4, _match: 0 };
+    const dt = { _index: 0, _length: 4, _match: 0, _mismatch: true };
     expect(preparse('M.M.', 'AA')).toEqual(dt);
   });
 });
@@ -317,7 +317,7 @@ describe('A', () => {
   });
 
   test('MM', () => {
-    const dt = { _index: 0, _length: 2, _match: 0 };
+    const dt = { _index: 0, _length: 2, _match: 0, _mismatch: true };
     expect(preparse('MM', 'A')).toEqual(dt);
   });
 });
@@ -334,7 +334,7 @@ describe('aa', () => {
   });
 
   test('m.m.', () => {
-    const dt = { _index: 0, _length: 4, _match: 0 };
+    const dt = { _index: 0, _length: 4, _match: 0, _mismatch: true };
     expect(preparse('m.m.', 'aa')).toEqual(dt);
   });
 });
@@ -351,7 +351,7 @@ describe('a', () => {
   });
 
   test('mm', () => {
-    const dt = { _index: 0, _length: 2, _match: 0 };
+    const dt = { _index: 0, _length: 2, _match: 0, _mismatch: true };
     expect(preparse('mm', 'a')).toEqual(dt);
   });
 });
@@ -513,6 +513,23 @@ describe('special tokens', () => {
   test('ellipsis', () => {
     const dt1 = { Y: 2000, M: 1, D: 1, h: 0, m: 0, _index: 19, _length: 19, _match: 5 };
     expect(preparse('2000-01-01 00:00 xx', 'YYYY-MM-DD hh:mm...')).toEqual(dt1);
+  });
+});
+
+describe('incomplete input', () => {
+  test('keeps the components parsed before the mismatch', () => {
+    const dt = { Y: 2025, M: 1, _index: 7, _length: 7, _match: 2, _mismatch: true };
+    expect(preparse('2025-01', 'YYYY-MM-DD')).toEqual(dt);
+  });
+
+  test('advances past the end for a trailing wildcard', () => {
+    const dt = { Y: 2025, M: 1, D: 1, _index: 11, _length: 10, _match: 3, _mismatch: true };
+    expect(preparse('2025-01-01', 'YYYY-MM-DD ')).toEqual(dt);
+  });
+
+  test('stops at an ellipsis without a mismatch', () => {
+    const dt = { Y: 2025, _index: 4, _length: 4, _match: 1 };
+    expect(preparse('2025', 'YYYY...')).toEqual(dt);
   });
 });
 
