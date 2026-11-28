@@ -1,5 +1,5 @@
 import { describe, expect, test, beforeAll } from 'vitest';
-import { isValid, compile, format } from '@/index.ts';
+import { isValid, compile } from '@/index.ts';
 import { parser } from '@/plugins/day-of-week.ts';
 
 beforeAll(() => (process.env.TZ = 'UTC'));
@@ -174,16 +174,14 @@ describe('options', () => {
     expect(isValid('0543-01-01 12:00 AM', 'YYYY-MM-DD hh:mm A', { calendar: 'buddhist' })).toBe(false);
   });
 
-  test('timeZone: min', () => {
-    process.env.TZ = 'America/Metlakatla';
-    const dateString = format(new Date(-3225223728000), 'YYYY-MM-DD[T]HH:mm:ss ZZ');
-    expect(isValid(dateString, 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(true);
+  test('offset: eastern bound', () => {
+    expect(isValid('1867-10-19T15:44:54 +15:13', 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(true);
+    expect(isValid('1867-10-19T15:44:54 +15:14', 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(false);
   });
 
-  test('timeZone: max', () => {
-    process.env.TZ = 'Asia/Manila';
-    const dateString = format(new Date(-3944621033000), 'YYYY-MM-DD[T]HH:mm:ss ZZ');
-    expect(isValid(dateString, 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(true);
+  test('offset: western bound', () => {
+    expect(isValid('1844-12-30T23:59:59 -15:56', 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(true);
+    expect(isValid('1844-12-30T23:59:59 -15:57', 'YYYY-MM-DD[T]HH:mm:ss ZZ')).toBe(false);
   });
 
   test('defaultDate: year for leap day validation', () => {

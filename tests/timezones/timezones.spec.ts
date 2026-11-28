@@ -19,7 +19,7 @@ describe('Timezones', async () => {
   const modules = await importModules('src/timezones/');
 
   for (const module of modules) {
-    test.concurrent('timezone', () => {
+    test.concurrent(module.zone_name, () => {
       expect(typeof module === 'object').toBe(true);
 
       expect('zone_name' in module).toBe(true);

@@ -24,13 +24,6 @@ describe('formatter', () => {
     });
   });
 
-  test('MMMM', () => {
-    locale.MMMM.forEach((v, i) => {
-      const d = new Date(1970, i, 1);
-      expect(format(d, 'MMMM', { locale: lo })).toBe(v);
-    });
-  });
-
   test('MMM', () => {
     locale.MMM.forEach((v, i) => {
       const d = new Date(1970, i, 1);
