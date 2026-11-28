@@ -36,7 +36,7 @@ parse('11:14:05 PM', 'h:mm:ss A', { timeZone: 'UTC' });
 parse('2015-01-02 23:14', 'YYYY-MM-DD HH:mm', { timeZone: 'Europe/Paris' });
 ```
 
-A leftover `true` is silently ignored and the input is read as local time. `parse` still returns `Invalid Date` on failure.
+A leftover `true` is silently ignored and the input is read as local time. `parse` still returns `Invalid Date` on failure, and input that ends before the pattern does is now a failure: `parse('2025-08', 'YYYY-MM-DD')` returns `Invalid Date`, where v3 returned August 1.
 
 ## preparse
 
@@ -48,7 +48,7 @@ preparse('11:14:05 PM', 'h:mm:ss A');
 // { _index: 11, _length: 11, _match: 4, h: 11, m: 14, s: 5, A: 1 }
 ```
 
-Changes from v3: properties for tokens that were not read are absent (no `Y`, `M`, `D` here), and read values are returned as-is (a 12-hour `h` is not converted to 24-hour). The third argument is `ParserOptions`.
+Changes from v3: properties for tokens that were not read are absent (no `Y`, `M`, `D` here), and read values are returned as-is (a 12-hour `h` is not converted to 24-hour). A result whose input did not match the whole pattern also carries `_mismatch: true`. The third argument is `ParserOptions`.
 
 ## isValid
 
@@ -66,7 +66,7 @@ isValid('2015-02-30', 'YYYY-MM-DD');            // false
 isValid('11:14:05 PM', 'h:mm:ss A');            // pass the string and the pattern
 ```
 
-Passing a `preparse` result is no longer supported. The third argument is `ParserOptions`.
+Passing a `preparse` result is no longer supported. Input that ends before the pattern does returns `false` (`isValid('2025-08', 'YYYY-MM-DD')`), where v3 returned `true`. The third argument is `ParserOptions`.
 
 ## transform
 
