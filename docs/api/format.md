@@ -78,8 +78,8 @@ format(now, 'hh:mm A [GMT]Z');
 | `ss`  | Seconds                                     | 05, 10          |
 | `s`   | Seconds without zero padding                | 5, 10           |
 | `SSS` | 3-digit milliseconds                        | 753, 022        |
-| `SS`  | 2-digit milliseconds                        | 75, 02          |
-| `S`   | 1-digit milliseconds                        | 7, 0            |
+| `SS`  | First 2 digits of milliseconds (truncated)  | 75, 02          |
+| `S`   | First digit of milliseconds (truncated)     | 7, 0            |
 
 ### AM/PM Tokens
 

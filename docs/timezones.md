@@ -76,6 +76,25 @@ format(date, 'YYYY-MM-DD HH:mm:ss', { timeZone: New_York });
 // => 2025-08-23 10:30:45
 ```
 
+## Daylight Saving Time Transitions
+
+When `parse()` reads a local time in a timezone that observes daylight saving time, two cases need care:
+
+- A time that occurs twice, when clocks fall back, resolves to the earlier occurrence, which is still daylight saving time.
+- A time that does not exist, when clocks spring forward, moves forward by the length of the gap.
+
+```typescript
+import { parse } from 'date-and-time';
+
+// 01:30 occurs twice on Nov 2, 2025 in New York; the EDT occurrence is used
+parse('2025-11-02 01:30', 'YYYY-MM-DD HH:mm', { timeZone: 'America/New_York' }).toISOString();
+// => 2025-11-02T05:30:00.000Z
+
+// 02:30 does not exist on Mar 9, 2025 in New York; it is read as 03:30 EDT
+parse('2025-03-09 02:30', 'YYYY-MM-DD HH:mm', { timeZone: 'America/New_York' }).toISOString();
+// => 2025-03-09T07:30:00.000Z
+```
+
 ## Regions
 
 The timezones listed below are confirmed to work — since this library internally relies on the `Intl` API, other timezones supported by your runtime may also work.

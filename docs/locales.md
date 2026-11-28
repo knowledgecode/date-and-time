@@ -17,6 +17,24 @@ format(date, 'ddd, D MMM', { locale: es });
 // => sáb, 23 ago
 ```
 
+## Context-Dependent Month Names
+
+Some languages use a different form of the month name after a day number. These locales switch to that form when the format string contains a day token (`D` or `DD`), in both `format()` and `parse()`:
+
+- `cs`, `fi`, `ru` - both `MMMM` and `MMM`
+- `el`, `pl`, `uk` - `MMMM` only
+
+```typescript
+import { format } from 'date-and-time';
+import ru from 'date-and-time/locales/ru';
+
+format(new Date(2025, 2, 8), 'D MMMM YYYY', { locale: ru });
+// => 8 марта 2025
+
+format(new Date(2025, 2, 8), 'MMMM YYYY', { locale: ru });
+// => март 2025
+```
+
 ## Supported Locales
 
 The following 41 locales are available:
