@@ -103,7 +103,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "timezone": "tsx tools/timezone.ts",
-    "ts": "tsc --noEmit",
+    "ts": "tsc",
     "zonename": "tsx tools/zonename.ts"
   },
   "author": "KNOWLEDGECODE",
