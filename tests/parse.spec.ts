@@ -1017,3 +1017,16 @@ describe('timeZone Manila', () => {
     expect(parse(dateString, formatString, { timeZone: 'Asia/Manila' }).getTime()).toBe(dateObj.getTime());
   });
 });
+
+describe('hour tokens', () => {
+  beforeAll(() => (process.env.TZ = 'UTC'));
+
+  test('H takes precedence over h and A', () => {
+    expect(parse('05 PM', 'HH A')).toEqual(new Date(1970, 0, 1, 5));
+    expect(parse('13 3 PM', 'H h A').getHours()).toBe(13);
+  });
+
+  test('A alone reads 0 or 12', () => {
+    expect(parse('PM', 'A')).toEqual(new Date(1970, 0, 1, 12));
+  });
+});
