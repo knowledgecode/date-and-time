@@ -43,6 +43,8 @@ describe('FormatterOptions.plugins', () => {
   });
 
   test('accepts a plugin that redefines a built-in token', () => {
+    // Redefining a built-in token type-checks only against the deprecated FormatterPlugin class.
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
     const options: FormatterOptions = { plugins: [{ YYYY: () => 'custom' }] };
 
     expect(format(new Date(2025, 0, 1), 'YYYY', options)).toBe('custom');
@@ -76,6 +78,8 @@ describe('ParserOptions.plugins', () => {
   });
 
   test('accepts a plugin that redefines a built-in token', () => {
+    // Redefining a built-in token type-checks only against the deprecated ParserPlugin class.
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
     const options: ParserOptions = { plugins: [{ YYYY: (str: string) => ({ value: 1999, length: str.length, token: 'Y' }) }] };
 
     expect(parse('2025', 'YYYY', options).getFullYear()).toBe(1999);
