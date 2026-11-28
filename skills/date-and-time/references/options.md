@@ -31,7 +31,7 @@ interface ParserOptions {
 | Option | Applies to | Default | Effect |
 |--------|------------|---------|--------|
 | `locale` | both | English (built in) | Month names, weekday names, and AM/PM text |
-| `timeZone` | both | local timezone | `format` converts the date to this zone first; `parse` reads the input as this zone |
+| `timeZone` | both | local timezone | `format` converts the date to this zone first; `parse` reads the input as this zone; a name the runtime does not recognize gives Invalid Date (isValid: false) unless the input has an offset |
 | `numeral` | both | `latn` | Digit system for output and input |
 | `calendar` | both | `'gregory'` | `'buddhist'` adds 543 to the year (2025 becomes 2568); `YYYY` then prints up to Buddhist 9999 (Gregorian 9456), and `parse` accepts Buddhist 0544-9999 |
 | `hour12` | both | `'h12'` | `'h11'` shows the first hour after midnight as `0:30 AM`; `'h12'` as `12:30 AM` |

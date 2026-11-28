@@ -45,6 +45,8 @@ isValid('2025-08-23', 'MM/DD/YYYY');    // => false (wrong format)
 isValid('08/23/2025', 'YYYY-MM-DD');    // => false (wrong format)
 ```
 
+A format string must contain at least one token: a format string made only of literal text, such as `'[today]'`, never validates. When the `timeZone` option names a timezone the JavaScript runtime does not recognize, `isValid()` returns `false` unless the input contains an offset, matching the `Invalid Date` that [`parse()`](./parse) returns.
+
 ## Validation with Options
 
 ### Locale Validation

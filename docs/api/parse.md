@@ -167,6 +167,8 @@ Interprets the parsed date in the specified timezone.
 
 **Note**: If the input string contains a timezone offset (e.g., `Z` or `ZZ` tokens), that offset takes precedence and the `timeZone` option is ignored.
 
+**Note**: A timezone name that the JavaScript runtime does not recognize makes `parse()` return `Invalid Date`, and `isValid()` return `false`, unless the input contains an offset.
+
 ```typescript
 import { parse } from 'date-and-time';
 

@@ -1,5 +1,8 @@
+import { isUTC } from './datetime.ts';
+import { getDateTimeFormat } from './dtf.ts';
 import { preparse } from './preparse.ts';
 import { getDaysInMonth } from './utils.ts';
+import { toZoneName } from './zone.ts';
 import type { CompiledObject } from './compile.ts';
 import type { ParsedComponents, ParserOptions } from './parser.ts';
 import type { PreparseResult } from './preparse.ts';
@@ -47,9 +50,10 @@ export function validatePreparseResult(pr: PreparseResult, options?: ParserOptio
   const base = getDefaultDate(options?.defaultDate);
   const year = toGregorianYear(pr.Y, options) ?? base.Y;
   const month = pr.M ?? base.M;
+  const offset = pr.Z ?? base.Z;
+  const zoneName = toZoneName(options?.timeZone);
 
   return !pr._mismatch
-    && pr._index > 0
     && pr._length > 0
     && pr._index === pr._length
     && pr._match > 0
@@ -62,7 +66,9 @@ export function validatePreparseResult(pr: PreparseResult, options?: ParserOptio
     && range(pr.m ?? base.m, 0, 59)
     && range(pr.s ?? base.s, 0, 59)
     && range(pr.S ?? base.S, 0, 999)
-    && range(pr.Z ?? base.Z, -913, 956);
+    && range(offset, -913, 956)
+    // Without an offset, parse() reads the input in this zone, so Intl must recognize its name.
+    && (offset !== undefined || !zoneName || isUTC(zoneName) || getDateTimeFormat(zoneName) !== undefined);
 }
 
 /**

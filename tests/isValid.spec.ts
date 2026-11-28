@@ -218,3 +218,20 @@ describe('comments spanning line breaks', () => {
     expect(isValid('a\nb 2000', '[a\nb] YYYY')).toBe(true);
   });
 });
+
+describe('unknown time zone', () => {
+  test('fails without an offset', () => {
+    expect(isValid('2025-01-01', 'YYYY-MM-DD', { timeZone: 'Invalid/Zone' })).toBe(false);
+    expect(isValid('2025-01-01', 'YYYY-MM-DD', { timeZone: { zone_name: 'Invalid/Zone', gmt_offset: [0] } })).toBe(false);
+  });
+
+  test('an offset makes the zone irrelevant', () => {
+    expect(isValid('2025-01-01 +0900', 'YYYY-MM-DD Z', { timeZone: 'Invalid/Zone' })).toBe(true);
+    expect(isValid('2025-01-01', 'YYYY-MM-DD', { timeZone: 'Invalid/Zone', defaultDate: { Z: 0 } })).toBe(true);
+  });
+
+  test('known zones are valid', () => {
+    expect(isValid('2025-01-01', 'YYYY-MM-DD', { timeZone: 'Asia/Tokyo' })).toBe(true);
+    expect(isValid('2025-01-01', 'YYYY-MM-DD', { timeZone: 'utc' })).toBe(true);
+  });
+});
