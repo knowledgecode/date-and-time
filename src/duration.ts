@@ -64,7 +64,7 @@ const splitTime = (time: number): [number, number] => {
 };
 
 const sign = (time: number) => {
-  return time < 0 || time === 0 && (1 / time) === -Infinity ? '-' : '';
+  return time < 0 || Object.is(time, -0) ? '-' : '';
 };
 
 const format = (times: DurationFormatter, formatString: string, numeral: Numeral = latn) => {

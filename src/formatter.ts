@@ -66,6 +66,12 @@ const getFullYear = (d: DateLike, calendar: 'buddhist' | 'gregory') => {
   return d.getFullYear() + (calendar === 'buddhist' ? 543 : 0);
 };
 
+const formatOffset = (d: DateLike, separator: string) => {
+  const offset = d.getTimezoneOffset();
+  const absOffset = Math.abs(offset);
+  return `${offset > 0 ? '-' : '+'}${`0${String(absOffset / 60 | 0)}`.slice(-2)}${separator}${`0${String(absOffset % 60)}`.slice(-2)}`;
+};
+
 type ReservedFormatterToken =
   | 'YYYY' | 'YY' | 'Y' | 'MMMM' | 'MMM' | 'MM' | 'M' | 'DD' | 'D' | 'HH' | 'H'
   | 'AA' | 'A' | 'aa' | 'a' | 'hh' | 'h' | 'mm' | 'm' | 'ss' | 's' | 'SSS' | 'SS' | 'S'
@@ -191,15 +197,11 @@ const defaultFormatter = {
   },
 
   Z (d: DateLike) {
-    const offset = d.getTimezoneOffset();
-    const absOffset = Math.abs(offset);
-    return `${offset > 0 ? '-' : '+'}${`0${String(absOffset / 60 | 0)}`.slice(-2)}${`0${String(absOffset % 60)}`.slice(-2)}`;
+    return formatOffset(d, '');
   },
 
   ZZ (d: DateLike) {
-    const offset = d.getTimezoneOffset();
-    const absOffset = Math.abs(offset);
-    return `${offset > 0 ? '-' : '+'}${`0${String(absOffset / 60 | 0)}`.slice(-2)}:${`0${String(absOffset % 60)}`.slice(-2)}`;
+    return formatOffset(d, ':');
   }
 } satisfies Record<ReservedFormatterToken, FormatterFunction>;
 

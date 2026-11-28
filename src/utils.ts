@@ -37,11 +37,9 @@ export function getDaysInMonth (date: Date): number;
 export function getDaysInMonth (year: number, month: number): number;
 
 export function getDaysInMonth (...args: [date: Date] | [year: number, month: number]) {
-  const [year, month] = (
-    () => args.length === 1
-      ? [args[0].getFullYear(), args[0].getMonth() + 1]
-      : args
-  )();
+  const [year, month] = args.length === 1
+    ? [args[0].getFullYear(), args[0].getMonth() + 1]
+    : args;
   // month is 1-indexed here; day 0 of next month = last day of current month
   return new Date(toUTC(year, month, 0)).getUTCDate();
 }
@@ -74,11 +72,9 @@ export function getISOWeekYear (date: Date): number;
 export function getISOWeekYear (year: number, month: number, day: number): number;
 
 export function getISOWeekYear (...args: [date: Date] | [year: number, month: number, day: number]) {
-  const [year, month, day] = (
-    () => args.length === 1
-      ? [args[0].getFullYear(), args[0].getMonth() + 1, args[0].getDate()]
-      : args
-  )();
+  const [year, month, day] = args.length === 1
+    ? [args[0].getFullYear(), args[0].getMonth() + 1, args[0].getDate()]
+    : args;
   // The ISO week year is the year that contains the Thursday of the week
   return getThursdayOfWeek(toUTC(year, month - 1, day)).getUTCFullYear();
 }
@@ -100,11 +96,9 @@ export function getISOWeek (date: Date): number;
 export function getISOWeek (year: number, month: number, day: number): number;
 
 export function getISOWeek (...args: [date: Date] | [year: number, month: number, day: number]) {
-  const [year, month, day] = (
-    () => args.length === 1
-      ? [args[0].getFullYear(), args[0].getMonth() + 1, args[0].getDate()]
-      : args
-  )();
+  const [year, month, day] = args.length === 1
+    ? [args[0].getFullYear(), args[0].getMonth() + 1, args[0].getDate()]
+    : args;
   const target = getThursdayOfWeek(toUTC(year, month - 1, day));
   // Calculate the ISO week number by finding the difference in weeks between the target date
   // and the Thursday of the first week of the year (January 4th)
