@@ -161,7 +161,7 @@ export const find = (array: string[], str: string, options: ParserPluginOptions,
     return [array.map(s => s.toLocaleLowerCase(locale)), str.toLocaleLowerCase(locale)];
   })() : [array, str];
 
-  return array2.reduce((result, item, value) => item.length > result.length && !str2.indexOf(item)
+  return array2.reduce((result, item, value) => item.length > result.length && str2.startsWith(item)
     ? { value, length: item.length, token }
     : result,
   { value: -1, length: 0, token });

@@ -85,7 +85,7 @@ export function preparse(dateString: string, arg: string | CompiledObject, optio
       pr._index++;
       return str.length > 0;
     }
-    if (COMMENT.test(token) && !str.indexOf(token.replace(COMMENT, '$1'))) {
+    if (COMMENT.test(token) && str.startsWith(token.replace(COMMENT, '$1'))) {
       pr._index += token.length - 2;
       return true;
     }
