@@ -31,11 +31,11 @@ export interface FormatterPluginOptions {
    */
   calendar: 'buddhist' | 'gregory';
 
-/**
-  * The time zone to use for formatting dates and times.
-  * This can be a specific time zone object, an IANA time zone name, or 'UTC' to use Coordinated Universal Time.
-  * If not specified, it defaults to undefined, which means the local time zone will be used.
-  */
+  /**
+   * The time zone to use for formatting dates and times.
+   * This can be a specific time zone object, an IANA time zone name, or 'UTC' to use Coordinated Universal Time.
+   * If not specified, it defaults to undefined, which means the local time zone will be used.
+   */
   timeZone: TimeZone | string | undefined;
 
   /**
