@@ -90,9 +90,10 @@ import { parse } from 'date-and-time';
 import { parser as day_of_week } from 'date-and-time/plugins/day-of-week';
 
 parse(
-  'Thursday, March 05, 2020', 'dddd, MMMM, D YYYY',
+  'Thursday, March 05, 2020', 'dddd, MMMM DD, YYYY',
   { plugins: [day_of_week] }
 );
+// => Thu Mar 05 2020 00:00:00 GMT-0800
 ```
 
 ## microsecond
@@ -270,7 +271,7 @@ format(new Date(2024, 0, 1), 'GGGG-[W]WW', { plugins: [week] });
 // => 2024-W01
 
 // Note: Dec 30, 2024 belongs to ISO week year 2025
-format(new Date(2024, 11, 30), 'YYYY vs GGGG [W]W', { plugins: [week] });
+format(new Date(2024, 11, 30), 'YYYY [vs] GGGG [W]W', { plugins: [week] });
 // => 2024 vs 2025 W1
 ```
 

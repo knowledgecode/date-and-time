@@ -19,7 +19,7 @@ subtract(date1, date2)
 
 ### Returns
 
-`Duration` - Rich duration object containing the time difference with properties for years, months, days, hours, minutes, seconds, and milliseconds
+`Duration` - Object holding the time difference, which `toDays()`, `toHours()`, `toMinutes()`, `toSeconds()`, `toMilliseconds()`, `toMicroseconds()`, and `toNanoseconds()` express in the unit you need
 
 ## Basic Examples
 

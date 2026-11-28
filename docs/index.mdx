@@ -31,10 +31,10 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
     Written in TypeScript with ES2021 target. Tree-shakable modules for optimal bundle size.
   </Card>
   <Card title="Internationalization" icon="translate">
-    Support for 40+ locales and multiple calendar systems. Arabic, Bengali, Myanmar numerals.
+    Support for 40+ locales and multiple calendar systems. Arabic-Indic, Extended Arabic-Indic, Bengali, and Myanmar numerals.
   </Card>
   <Card title="Timezone Support" icon="moon">
-    Complete timezone handling with IANA timezone database built-in.
+    Timezone handling by IANA timezone name, using the timezone data built into the JavaScript runtime.
   </Card>
   <Card title="Type Safe" icon="approve-check">
     Full TypeScript support with comprehensive type definitions and IntelliSense.
@@ -61,11 +61,11 @@ format(now, 'YYYY/MM/DD HH:mm:ss');
 
 // Localized formatting
 format(now, 'YYYY年M月D日(ddd)', { locale: ja });
-// => 2025年8月23日(金)
+// => 2025年8月23日(土)
 
 // Timezone-aware formatting
-format(now, 'YYYY-MM-DD HH:mm:ss [EST]', { timeZone: 'America/New_York' });
-// => 2025-08-23 09:30:45 EST
+format(now, 'YYYY-MM-DD HH:mm:ss [EDT]', { timeZone: 'America/New_York' });
+// => 2025-08-23 10:30:45 EDT
 
 // Parsing
 const date = parse('2025/08/23 14:30:45', 'YYYY/MM/DD HH:mm:ss');

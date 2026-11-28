@@ -50,7 +50,7 @@ const nyDate = new Date('2024-03-10T05:00:00Z'); // March 10, 2024 05:00 UTC (DS
 
 // Add years in New York timezone
 const futureNY = addYears(nyDate, 1, 'America/New_York');
-console.log(futureNY); // March 10, 2025 04:00 UTC (EST, DST adjusted)
+console.log(futureNY); // March 10, 2025 04:00 UTC (EDT, DST adjusted)
 
 // UTC calculation for comparison
 const futureUTC = addYears(nyDate, 1, 'UTC');

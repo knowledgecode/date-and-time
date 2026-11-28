@@ -17,7 +17,7 @@ title: Introduction
 
 - Support for **40+ locales** with native month/day names
 - Multiple **calendar systems** (Gregorian, Buddhist)
-- **Numeral systems** (Latin, Arabic, Bengali, Myanmar)
+- **Numeral systems** (Latin, Arabic-Indic, Extended Arabic-Indic, Bengali, Myanmar)
 - **Timezone-aware** formatting and parsing
 
 ### 🎯 Developer Experience
@@ -61,7 +61,7 @@ title: Introduction
 
 ### Advanced Features
 
-- **Timezone Support** - Comprehensive timezone data from timezonedb
+- **Timezone Support** - IANA timezone names, resolved with the timezone data built into the JavaScript runtime
 - **Locale Support** - 40+ languages with native formatting
 - **Plugin System** - Extend formatters and parsers
 - **Duration Objects** - Rich time difference calculations

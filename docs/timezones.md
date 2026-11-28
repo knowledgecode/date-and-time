@@ -30,10 +30,10 @@ format(date, 'YYYY-MM-DD HH:mm:ss', { timeZone: 'Asia/Tokyo' });
 // => 2025-08-23 23:30:45
 
 format(date, 'YYYY-MM-DD HH:mm:ss', { timeZone: 'America/New_York' });
-// => 2025-08-23 09:30:45
+// => 2025-08-23 10:30:45
 
 format(date, 'YYYY-MM-DD HH:mm:ss', { timeZone: 'Europe/London' });
-// => 2025-08-23 14:30:45
+// => 2025-08-23 15:30:45
 ```
 
 The string `"UTC"` is treated specially by this library and is processed faster than other timezone strings. While other strings that represent UTC (e.g., `"Etc/UTC"`) are also recognized, using `"UTC"` is always recommended.
@@ -73,7 +73,7 @@ format(date, 'YYYY-MM-DD HH:mm:ss', { timeZone: Tokyo });
 // => 2025-08-23 23:30:45
 
 format(date, 'YYYY-MM-DD HH:mm:ss', { timeZone: New_York });
-// => 2025-08-23 09:30:45
+// => 2025-08-23 10:30:45
 ```
 
 ## Regions

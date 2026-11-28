@@ -70,8 +70,8 @@ import { format } from 'date-and-time';
 
 const now = new Date();
 
-format(now, 'YYYY-MM-DD HH:mm:ss [EST]', { timeZone: 'America/New_York' });
-// => 2025-08-23 09:30:45 EST
+format(now, 'YYYY-MM-DD HH:mm:ss [EDT]', { timeZone: 'America/New_York' });
+// => 2025-08-23 10:30:45 EDT
 ```
 
 ### parse
@@ -82,7 +82,7 @@ The third argument has been changed from `boolean` to `ParserOptions`. With `Par
 import { parse } from 'date-and-time';
 
 parse('11:14:05 PM', 'h:mm:ss A', { timeZone: 'UTC' });
-// => Jan 02 1970 23:14:05 GMT+0000
+// => Jan 01 1970 23:14:05 GMT+0000
 ```
 
 Additionally, since the `timezone` plugin has been integrated into the main library, the `parseTZ` function is now obsolete. Pass an IANA timezone name string directly to the `timeZone` option:
@@ -112,12 +112,12 @@ parse('2025-08', 'YYYY-MM');
 
 ### preparse
 
-The third argument has been changed from `boolean` to `ParserOptions`. With `ParserOptions`, you can now specify timezone and locale settings. If you previously set the third argument to `true` to parse input in UTC timezone, you can achieve the same output as follows:
+The third argument has been changed from `boolean` to `ParserOptions`. With `ParserOptions`, you can now specify locale and other parsing settings. The result does not depend on the timezone, because `preparse()` returns the values as read, so the `true` you previously passed for UTC input can simply be dropped:
 
 ```typescript
 import { preparse } from 'date-and-time';
 
-preparse('11:14:05 PM', 'h:mm:ss A', { timeZone: 'UTC' });
+preparse('11:14:05 PM', 'h:mm:ss A');
 
 {
   A: 1,
@@ -172,7 +172,7 @@ transform(
 
 ### addYears
 
-The third argument has been changed from `boolean` to `TimeZone | UTC`. If you previously set the third argument to `true` to calculate in UTC timezone, you can achieve the same output as follows:
+The third argument has been changed from `boolean` to `TimeZone | string`. If you previously set the third argument to `true` to calculate in UTC timezone, you can achieve the same output as follows:
 
 ```typescript
 import { addYears } from 'date-and-time';

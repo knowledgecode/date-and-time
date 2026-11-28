@@ -204,11 +204,11 @@ import beng from 'date-and-time/numerals/beng';
 
 // Arabic-Indic numerals
 parse('٠٨/٠٧/٢٠٢٥', 'DD/MM/YYYY', { numeral: arab });
-// => Fri Aug 08 2025 00:00:00 GMT-0700
+// => Tue Jul 08 2025 00:00:00 GMT-0700
 
 // Bengali numerals
 parse('০৮/০৭/২০২৫', 'DD/MM/YYYY', { numeral: beng });
-// => Fri Aug 08 2025 00:00:00 GMT-0700
+// => Tue Jul 08 2025 00:00:00 GMT-0700
 ```
 
 **Available numeral systems:**
@@ -485,8 +485,9 @@ Parts of the format string enclosed in square brackets are treated as literal te
 
 ```typescript
 import { parse } from 'date-and-time';
+import { parser as day_of_week } from 'date-and-time/plugins/day-of-week';
 
-parse('Today is Saturday, August 23, 2025', '[Today is] dddd, MMMM D, YYYY');
+parse('Today is Saturday, August 23, 2025', '[Today is] dddd, MMMM D, YYYY', { plugins: [day_of_week] });
 // => Sat Aug 23 2025 00:00:00 GMT-0700
 
 parse('2025-08-23T14:30:45Z', 'YYYY-MM-DD[T]HH:mm:ss[Z]');
@@ -502,7 +503,7 @@ parse('[2025-08-23 14:30:45]', '\\[YYYY-MM-DD HH:mm:ss\\]');
 
 ### Wildcard Parsing
 
-Whitespace in the format string acts as a wildcard token, allowing you to skip corresponding parts of the input string. The character count must match between the format string and input string.
+Each space in the format string is a wildcard that matches any one character of the input, so a format string with spaces also accepts other separators in those positions (`'YYYY-MM-DD HH:mm'` accepts `2025-08-23T14:30`). To skip part of the input, use one space per character to skip.
 
 ```typescript
 import { parse } from 'date-and-time';
@@ -541,11 +542,13 @@ parse('2025/08', 'YYYY/MM/DD...');
 ```typescript
 import { parse } from 'date-and-time';
 import fr from 'date-and-time/locales/fr';
+import { parser as day_of_week } from 'date-and-time/plugins/day-of-week';
 
 // French with timezone
 parse('samedi, 23 août 2025 à 14:30:45', 'dddd, D MMMM YYYY [à] HH:mm:ss', {
   locale: fr,
-  timeZone: 'Europe/Paris'
+  timeZone: 'Europe/Paris',
+  plugins: [day_of_week]
 });
 // => Sat Aug 23 2025 14:30:45 GMT+0200
 ```

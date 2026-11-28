@@ -89,8 +89,8 @@ import { format, parse } from 'date-and-time';
 const date = new Date();
 
 // Format in a specific timezone
-format(date, 'YYYY-MM-DD HH:mm:ss [EST]', { timeZone: 'America/New_York' });
-// => 2025-08-23 09:30:45 EST
+format(date, 'YYYY-MM-DD HH:mm:ss [EDT]', { timeZone: 'America/New_York' });
+// => 2025-08-23 10:30:45 EDT
 
 // UTC formatting
 format(date, 'YYYY-MM-DD HH:mm:ss [UTC]', { timeZone: 'UTC' });

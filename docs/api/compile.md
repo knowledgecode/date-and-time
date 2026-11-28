@@ -18,7 +18,7 @@ compile(formatString)
 
 ### Returns
 
-`CompiledObject` - A compiled format object that can be reused with `format()` and `parse()`
+`CompiledObject` - A compiled format object that can be reused with `format()`, `parse()`, `preparse()`, `isValid()`, and `transform()`
 
 ## Basic Usage
 
