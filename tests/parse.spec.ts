@@ -1,5 +1,5 @@
 import { describe, expect, test, beforeAll } from 'vitest';
-import { parse } from '@/index.ts';
+import { compile, parse } from '@/index.ts';
 import { parser } from '@/plugins/day-of-week.ts';
 import Los_Angeles from '@/timezones/America/Los_Angeles.ts';
 import Tokyo from '@/timezones/Asia/Tokyo.ts';
@@ -502,6 +502,42 @@ test('                 ', () => {
 test('\\[YYYY-MM-DD HH:mm:ss\\]', () => {
   const now = new Date(2025, 7, 23, 14, 30, 45);
   expect(parse('[2025-08-23 14:30:45]', '\\[YYYY-MM-DD HH:mm:ss\\]')).toEqual(now);
+});
+
+describe('incomplete input', () => {
+  test.each([
+    ['2025', 'YYYY-MM-DD'],
+    ['2025-', 'YYYY-MM-DD'],
+    ['2025-01', 'YYYY-MM-DD'],
+    ['2025-01-', 'YYYY-MM-DD'],
+    ['2025-01-01', 'YYYY-MM-DD HH:mm'],
+    ['2025', 'YYYY[ required]'],
+    ['2025', 'YYYY '],
+    ['2025', 'YYYY ...'],
+    ['2025', 'YYYY  ...'],
+    ['2025 ', 'YYYY  ...']
+  ])('%s does not complete %s', (dateString, formatString) => {
+    expect(Number.isNaN(parse(dateString, formatString).getTime())).toBe(true);
+    expect(Number.isNaN(parse(dateString, compile(formatString)).getTime())).toBe(true);
+  });
+
+  test('a missing plugin token yields Invalid Date', () => {
+    expect(Number.isNaN(parse('2025-01-01 ', 'YYYY-MM-DD dddd', { plugins: [parser] }).getTime())).toBe(true);
+  });
+
+  test.each([
+    ['2025', 'YYYY'],
+    ['2025-01', 'YYYY-MM'],
+    ['2025-01-01', 'YYYY-MM-DD'],
+    ['2025', 'YYYY...'],
+    ['2025 additional text', 'YYYY...'],
+    ['2025 ', 'YYYY '],
+    ['2025 ', 'YYYY ...'],
+    ['2025  ', 'YYYY  ...']
+  ])('%s completes %s', (dateString, formatString) => {
+    expect(Number.isNaN(parse(dateString, formatString).getTime())).toBe(false);
+    expect(Number.isNaN(parse(dateString, compile(formatString)).getTime())).toBe(false);
+  });
 });
 
 describe('options', () => {
