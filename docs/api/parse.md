@@ -401,6 +401,16 @@ parse('2025', 'YYYY');
 
 To customize these defaults, use the [`defaultDate`](#defaultdate) option.
 
+Defaults apply only to components that the format string does not contain. Every token in the format string must match the input, so input that ends early fails instead of being filled in:
+
+```typescript
+import { parse } from 'date-and-time';
+
+// The format string expects a day, but the input ends after the month
+parse('2025-08', 'YYYY-MM-DD');
+// => Invalid Date
+```
+
 ### Date Range Limitations
 
 The parsable maximum date is `December 31, 9999`, and the minimum date is `January 1, 0001`.
@@ -516,6 +526,10 @@ parse('2025/08/23 14:30:45', 'YYYY/MM/DD...');
 // More complex example
 parse('Log entry: 2025-08-23 some extra data here', '[Log entry: ]YYYY-MM-DD...');
 // => Sat Aug 23 2025 00:00:00 GMT-0700
+
+// Tokens before the ellipsis must still match
+parse('2025/08', 'YYYY/MM/DD...');
+// => Invalid Date
 ```
 
 ### Complex Localized Parsing
@@ -576,6 +590,7 @@ parse('2025-02-30', 'YYYY-MM-DD');     // Invalid - Feb 30th doesn't exist
 parse('2025-13-01', 'YYYY-MM-DD');     // Invalid - month 13 doesn't exist
 parse('25:30:00', 'HH:mm:ss');         // Invalid - hour 25 doesn't exist
 parse('12 hours 34', 'HH hours mm');   // Invalid - format mismatch
+parse('2025-08', 'YYYY-MM-DD');        // Invalid - input ends before the day
 ```
 
 ## Performance Considerations

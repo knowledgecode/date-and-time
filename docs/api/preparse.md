@@ -39,6 +39,7 @@ interface ParseResult {
   _index?: number   // Current parsing position
   _length?: number  // Total length of input string
   _match?: number   // Number of matched tokens
+  _mismatch?: true  // Set when the input did not match the whole format string
 }
 ```
 
@@ -106,12 +107,12 @@ import { preparse, parse, isValid } from 'date-and-time';
 function safeParse(dateString: string, format: string) {
   const result = preparse(dateString, format);
   
-  // Check if required components are present
-  if (result.Y && result.M && result.D) {
+  // Check that the input is valid and contains a year, month, and day
+  if (isValid(dateString, format) && result.Y && result.M && result.D) {
     return parse(dateString, format);
   }
   
-  throw new Error('Missing required date components');
+  throw new Error('Invalid date or missing required date components');
 }
 ```
 
@@ -121,7 +122,7 @@ function safeParse(dateString: string, format: string) {
 function validateBusinessDay(dateString: string, format: string) {
   const result = preparse(dateString, format);
   
-  if (result.Y && result.M && result.D) {
+  if (isValid(dateString, format) && result.Y && result.M && result.D) {
     const date = new Date(result.Y, result.M - 1, result.D);
     const dayOfWeek = date.getDay();
     
@@ -138,7 +139,7 @@ function validateBusinessDay(dateString: string, format: string) {
 
 ## Error Handling
 
-If parsing fails, `preparse()` returns an object with parsing metadata but without the main date components (Y, M, D, H, etc.).
+If the input does not match the whole format string, `preparse()` sets `_mismatch: true` on the result. Components read before the mismatch are kept, so a result can contain date components and still be a failure.
 
 ```typescript
 const result = preparse('invalid-date', 'YYYY-MM-DD');
@@ -146,19 +147,28 @@ console.log(result);
 // {
 //   _index: 0,
 //   _length: 12,
-//   _match: 0
+//   _match: 0,
+//   _mismatch: true
 // }
 
-// Check for successful parsing by looking for date components
-if (!result.Y && !result.M && !result.D) {
-  console.log('Parsing failed - no date components found');
-}
+// The input ends before the day
+const partial = preparse('2025-08', 'YYYY-MM-DD');
+console.log(partial);
+// {
+//   _index: 7,
+//   _length: 7,
+//   _match: 2,
+//   Y: 2025,
+//   M: 8,
+//   _mismatch: true
+// }
 
-// Alternative: check the _match property
-if (result._match === 0) {
-  console.log('Parsing failed - no tokens matched');
+if (partial._mismatch) {
+  console.log('Parsing failed - the input does not match the format');
 }
 ```
+
+A result without `_mismatch` is not necessarily valid: `preparse()` does not check value ranges, such as February 30, or whether input is left over after the format string ends. Use [`isValid()`](./isValid) to check both.
 
 ## See Also
 

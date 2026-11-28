@@ -92,7 +92,7 @@ Anything else (weekday names, `AA`/`a`/`aa`, `Y`, `YY`, `SS`/`S`, plugin tokens,
 - Input without an offset is read as local time. Pass `{ timeZone: 'UTC' }` (or an IANA name) to read it in another zone; an offset in the input (`Z`, `ZZ`) takes precedence.
 - Wrap literal text in square brackets: `[at]`, `[T]`, `[GMT]`. A bare letter that is a token is replaced, so `'h:mm at'` prints `2:30 pmt`. To print real brackets, escape them: `'\\[YYYY\\]'` in a JavaScript string.
 - When parsing with `h` or `hh`, include `A` or `a`; without it the time is read as AM.
-- In a parse pattern, each space matches exactly one arbitrary character, and the pattern must consume the whole input. Append `...` to ignore the rest of the input.
+- In a parse pattern, each space matches exactly one arbitrary character. The input must match every token of the pattern, and the pattern must consume the whole input: `parse('2025-08', 'YYYY-MM-DD')` is an `Invalid Date`, not August 1. Append `...` to ignore the rest of the input; the tokens before it must still match.
 - Timezones are IANA strings in `timeZone` (`'Asia/Tokyo'`); `'UTC'` is the fast path. The `date-and-time/timezone` and `date-and-time/timezones/*` imports and the `FormatterPlugin` / `ParserPlugin` types still work but are deprecated and will be removed in the next major version. Do not generate them.
 - A token outside the core set needs a plugin. Without one, format prints it literally instead of failing: `format(date, 'HH:mm z')` gives `23:30 z`. See [references/plugins.md](references/plugins.md).
 - `subtract(from, to)` is `to - from`, so `subtract(monday, friday)` is positive. Values may be fractional or negative.

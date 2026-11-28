@@ -38,6 +38,7 @@ isValid('2025-02-30', 'YYYY-MM-DD');    // => false (Feb 30th doesn't exist)
 isValid('2025-13-01', 'YYYY-MM-DD');    // => false (month 13 doesn't exist)
 isValid('25:30:00', 'HH:mm:ss');        // => false (hour 25 doesn't exist)
 isValid('invalid-date', 'YYYY-MM-DD');  // => false (doesn't match format)
+isValid('2025-08', 'YYYY-MM-DD');       // => false (input ends before the day)
 
 // Format mismatch
 isValid('2025-08-23', 'MM/DD/YYYY');    // => false (wrong format)
