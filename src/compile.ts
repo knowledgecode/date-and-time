@@ -10,8 +10,9 @@ const RBRACKET = /\\\]/g;
 const PUA_LBRACKET = /\uE000/g;
 const PUA_RBRACKET = /\uE001/g;
 
-// Regular expression to match format tokens, literal text, and escaped characters
-const REGEXP = /\[(?:[^[\]]|\[[^[\]]*])*]|([A-Za-z])\1*|\.{3}|./g;
+// Regular expression to match format tokens, literal text, and escaped characters;
+// the s flag keeps a line break outside brackets as a literal token
+const REGEXP = /\[(?:[^[\]]|\[[^[\]]*])*]|([A-Za-z])\1*|\.{3}|./gs;
 
 // Regular expression to match a bracketed literal token; the s flag lets the literal span line breaks
 export const COMMENT = /^\[(.*)\]$/s;

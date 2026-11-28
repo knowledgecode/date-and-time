@@ -219,6 +219,13 @@ describe('comments spanning line breaks', () => {
   });
 });
 
+describe('line breaks outside brackets', () => {
+  test('a line break must match the input', () => {
+    expect(isValid('2000\n01', 'YYYY\nMM')).toBe(true);
+    expect(isValid('200001', 'YYYY\nMM')).toBe(false);
+  });
+});
+
 describe('unknown time zone', () => {
   test('fails without an offset', () => {
     expect(isValid('2025-01-01', 'YYYY-MM-DD', { timeZone: 'Invalid/Zone' })).toBe(false);

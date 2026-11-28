@@ -175,3 +175,8 @@ test('\\[YYYY-MM-DD\\]', () => {
   const obj = ['\\[YYYY-MM-DD\\]', '[', 'YYYY', '-', 'MM', '-', 'DD', ']'];
   expect(compile('\\[YYYY-MM-DD\\]')).toEqual(obj);
 });
+
+test('line breaks outside brackets', () => {
+  const obj = ['YYYY\nMM\r\nDD\u2028HH', 'YYYY', '\n', 'MM', '\r', '\n', 'DD', '\u2028', 'HH'];
+  expect(compile('YYYY\nMM\r\nDD\u2028HH')).toEqual(obj);
+});

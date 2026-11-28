@@ -881,3 +881,11 @@ describe('comments spanning line breaks', () => {
     expect(format(now, '[a\nb] YYYY')).toBe('a\nb 2000');
   });
 });
+
+describe('line breaks outside brackets', () => {
+  beforeAll(() => (process.env.TZ = 'UTC'));
+
+  test('a line break is output as is', () => {
+    expect(format(new Date(2000, 0, 1), 'YYYY\nMM')).toBe('2000\n01');
+  });
+});
