@@ -23,9 +23,9 @@ export interface PreparseResult extends ParsedComponents {
   _match: number;
 
   /**
-   * True when a required format token could not be matched.
+   * Set when the date string did not match the whole pattern
    */
-  _error?: true;
+  _mismatch?: true;
 }
 
 const wildcard = ' ';
@@ -67,33 +67,43 @@ export function preparse(dateString: string, arg: string | CompiledObject, optio
     return undefined;
   };
 
-  dateString = parserOptions.numeral.decode(dateString);
-
-  for (const token of pattern) {
+  // Consumes one token from the current position and returns whether it matched.
+  const matchToken = (token: string) => {
     const str = dateString.substring(pr._index);
     const result = resolveToken(token, str);
 
     if (result) {
       if (!result.length) {
-        pr._error = true;
-        break;
+        return false;
       }
       if (result.token && validateToken(result.token)) {
         pr[result.token] = result.value + 0;
       }
       pr._index += result.length;
       pr._match++;
-    } else if (token === str[0] || token === wildcard && str.length > 0) {
-      pr._index++;
-    } else if (COMMENT.test(token) && !str.indexOf(token.replace(COMMENT, '$1'))) {
-      pr._index += token.length - 2;
-    } else if (token === ellipsis) {
-      pr._index = dateString.length;
-      break;
-    } else {
-      pr._error = true;
-      break;
+      return true;
     }
+    if (token === str[0] || token === wildcard) {
+      // A wildcard past the end still advances, so _index exceeds _length.
+      pr._index++;
+      return str.length > 0;
+    }
+    if (COMMENT.test(token) && !str.indexOf(token.replace(COMMENT, '$1'))) {
+      pr._index += token.length - 2;
+      return true;
+    }
+    return false;
+  };
+
+  dateString = parserOptions.numeral.decode(dateString);
+
+  // Tokens are matched up to the first ellipsis, which then matches the rest.
+  const stop = pattern.find(token => token === ellipsis || !matchToken(token));
+
+  if (stop === ellipsis) {
+    pr._index = dateString.length;
+  } else if (stop !== undefined) {
+    pr._mismatch = true;
   }
   pr._length = dateString.length;
   // Breaking change: 12-hour to 24-hour conversion is no longer performed here; values are preserved as read.

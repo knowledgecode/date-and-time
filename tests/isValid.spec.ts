@@ -89,6 +89,42 @@ test('20150101235959 is invalid', () => {
   expect(isValid('20150101235959', compile('20150101235959'))).toBe(false);
 });
 
+describe('incomplete input', () => {
+  test.each([
+    ['2025', 'YYYY-MM-DD'],
+    ['2025-', 'YYYY-MM-DD'],
+    ['2025-01', 'YYYY-MM-DD'],
+    ['2025-01-', 'YYYY-MM-DD'],
+    ['2025-01-01', 'YYYY-MM-DD HH:mm'],
+    ['2025', 'YYYY[ required]'],
+    ['2025', 'YYYY '],
+    ['2025', 'YYYY ...'],
+    ['2025', 'YYYY  ...'],
+    ['2025 ', 'YYYY  ...']
+  ])('%s does not complete %s', (dateString, formatString) => {
+    expect(isValid(dateString, formatString)).toBe(false);
+    expect(isValid(dateString, compile(formatString))).toBe(false);
+  });
+
+  test('a missing plugin token is invalid', () => {
+    expect(isValid('2025-01-01 ', 'YYYY-MM-DD dddd', { plugins: [parser] })).toBe(false);
+  });
+
+  test.each([
+    ['2025', 'YYYY'],
+    ['2025-01', 'YYYY-MM'],
+    ['2025-01-01', 'YYYY-MM-DD'],
+    ['2025', 'YYYY...'],
+    ['2025 additional text', 'YYYY...'],
+    ['2025 ', 'YYYY '],
+    ['2025 ', 'YYYY ...'],
+    ['2025  ', 'YYYY  ...']
+  ])('%s completes %s', (dateString, formatString) => {
+    expect(isValid(dateString, formatString)).toBe(true);
+    expect(isValid(dateString, compile(formatString))).toBe(true);
+  });
+});
+
 describe('options', () => {
   test('hour12: h11', () => {
     expect(isValid('2000-01-01 00:00 AM', 'YYYY-MM-DD hh:mm A', { hour12: 'h11' })).toBe(true);
