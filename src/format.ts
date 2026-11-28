@@ -3,7 +3,7 @@ import { DateTime } from './datetime.ts';
 import { formatter as defaultFormatter } from './formatter.ts';
 import en from './locales/en.ts';
 import latn from './numerals/latn.ts';
-import { isTimeZone } from './zone.ts';
+import { toZoneName } from './zone.ts';
 import type { CompiledObject } from './compile.ts';
 import type { FormatterOptions } from './formatter.ts';
 
@@ -16,7 +16,7 @@ import type { FormatterOptions } from './formatter.ts';
  */
 export function format(dateObj: Date, arg: string | CompiledObject, options?: FormatterOptions) {
   const pattern = (typeof arg === 'string' ? compile(arg) : arg).slice(1);
-  const zoneName = isTimeZone(options?.timeZone) ? options.timeZone.zone_name : options?.timeZone;
+  const zoneName = toZoneName(options?.timeZone);
   const dateTime = zoneName ? new DateTime(dateObj, zoneName) : dateObj;
 
   // An invalid Date, or a zone name Intl does not recognize, leaves every date field NaN.

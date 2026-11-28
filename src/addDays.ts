@@ -1,5 +1,5 @@
 import { toParts, fromParts, isUTC } from './datetime.ts';
-import { isTimeZone, createTimezoneDate } from './zone.ts';
+import { createTimezoneDate, toZoneName } from './zone.ts';
 import type { TimeZone } from './zone.ts';
 
 /**
@@ -10,7 +10,7 @@ import type { TimeZone } from './zone.ts';
  * @returns A new Date object with the specified number of days added, or an invalid date if the date or the time zone is invalid
  */
 export function addDays(dateObj: Date, days: number, timeZone?: TimeZone | string) {
-  const zoneName = isTimeZone(timeZone) ? timeZone.zone_name : timeZone;
+  const zoneName = toZoneName(timeZone);
 
   if (!zoneName || isUTC(zoneName)) {
     const d = new Date(dateObj.getTime());

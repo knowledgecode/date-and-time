@@ -1,5 +1,5 @@
 import timeZoneNames from '@/zonenames.ts';
-import { isTimeZone } from '@/zone.ts';
+import { toZoneName } from '@/zone.ts';
 import type { FormatterPluginOptions, DateLike, FormatterPluginObject } from '@/plugin.ts';
 
 const cache = new Map<string, Intl.DateTimeFormat>();
@@ -25,12 +25,10 @@ const getShortTimezoneName = (time: number, zoneName?: string) => {
 
 export const formatter = {
   z (d: DateLike, options: FormatterPluginOptions) {
-    const zoneName = isTimeZone(options.timeZone) ? options.timeZone.zone_name : options.timeZone;
-    return getShortTimezoneName(d.getTime(), zoneName);
+    return getShortTimezoneName(d.getTime(), toZoneName(options.timeZone));
   },
 
   zz (d: DateLike, options: FormatterPluginOptions) {
-    const zoneName = isTimeZone(options.timeZone) ? options.timeZone.zone_name : options.timeZone;
-    return getLongTimezoneName(d.getTime(), zoneName);
+    return getLongTimezoneName(d.getTime(), toZoneName(options.timeZone));
   }
 } satisfies FormatterPluginObject;
