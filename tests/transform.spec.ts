@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-deprecated -- these tests exercise the deprecated TimeZone objects */
 import { describe, expect, test, beforeAll } from 'vitest';
 import { compile, format, transform } from '@/index.ts';
 import Los_Angeles from '@/timezones/America/Los_Angeles.ts';

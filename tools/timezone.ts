@@ -38,8 +38,13 @@ const getPath = (timezone: TimeZone) => {
   };
 };
 
+const deprecated = (zoneName: string) => `/**
+ * @deprecated Use the IANA time zone name string '${zoneName}' instead. Time zone objects will be removed in the next major version.
+ */`;
+
 const format = (timezone: TimeZone) => {
-  const code = `export default {
+  const code = `${deprecated(timezone.zone_name)}
+export default {
     zone_name: '${timezone.zone_name}',
     gmt_offset: ${JSON.stringify(timezone.gmt_offset.sort((a, b) => b - a))}
   };`;
@@ -58,7 +63,8 @@ const formatAll = (map: Map<string, TimeZone>) => {
   for (const timezone of sortMap(map)) {
     const name = getPath(timezone).name.replace(/-/g, '_');
 
-    code.push(`export const ${name}: TimeZone = {
+    code.push(`${deprecated(timezone.zone_name)}
+export const ${name}: TimeZone = {
       zone_name: '${timezone.zone_name}',
       gmt_offset: ${JSON.stringify(timezone.gmt_offset.sort((a, b) => b - a))}
     };`);

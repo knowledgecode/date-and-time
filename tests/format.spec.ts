@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-deprecated -- these tests exercise the deprecated TimeZone objects */
 import { describe, expect, test, beforeAll } from 'vitest';
 import { format, compile, parse } from '@/index.ts';
 import Abidjan from '@/timezones/Africa/Abidjan.ts';

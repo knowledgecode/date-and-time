@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-deprecated -- these tests exercise the deprecated TimeZone objects */
 import { describe, expect, test, beforeAll } from 'vitest';
 import { format } from '@/index.ts';
 import { formatter as zonename } from '@/plugins/zonename.ts';

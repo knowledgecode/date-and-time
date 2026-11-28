@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-deprecated -- these tests exercise the deprecated TimeZone objects */
 import { describe, expect, test, beforeAll } from 'vitest';
 import { compile, parse } from '@/index.ts';
 import { parser } from '@/plugins/day-of-week.ts';
