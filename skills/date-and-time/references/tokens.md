@@ -66,6 +66,6 @@ Each token works only when its plugin is passed in `plugins` (see [plugins.md](p
 
 - `[text]` is literal in both directions: `'YYYY-MM-DD[T]HH:mm:ss'`.
 - To match or print real square brackets, escape them with a backslash: `'\\[YYYY-MM-DD\\]'` in a JavaScript string.
-- When parsing, each space in the pattern matches exactly one arbitrary character of the input, and the pattern must consume the whole input.
-- When parsing, `...` at the end of the pattern ignores the rest of the input: `parse('2025-08-23 14:30 extra', 'YYYY-MM-DD HH:mm...')`.
+- When parsing, each space in the pattern matches exactly one arbitrary character of the input. The input must match every token of the pattern, and the pattern must consume the whole input: `isValid('2025-08', 'YYYY-MM-DD')` is `false`.
+- When parsing, `...` at the end of the pattern ignores the rest of the input, but the tokens before it must still match: `parse('2025-08-23 14:30 extra', 'YYYY-MM-DD HH:mm...')`.
 - When parsing, `h` and `hh` need `A` or `a`; without it the hour is read as AM.

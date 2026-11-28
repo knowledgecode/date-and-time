@@ -162,6 +162,7 @@ What raises an error, and where. "Checker" means `tsc` on a TypeScript project, 
 | `z` / `zz` without the `zonename` plugin | not caught | printed literally (`23:30 z`) |
 | Locale no longer passed per call after `date.locale(...)` is removed | not caught | output falls back to English |
 | Locale text changed, `preparse` result shape changed | not caught | different text or fields |
+| Input that ends before the pattern does (`'2025-08'` for `'YYYY-MM-DD'`) | not caught | `Invalid Date` or `false`, where v3 filled in the missing components |
 
 Details:
 
@@ -171,4 +172,5 @@ Details:
 - **The global locale is gone.** A v3 startup call such as `date.locale(ja)` no longer exists, so every call formats in English until `{ locale }` is passed. Use the wrapper in [references/locales-and-plugins.md](references/locales-and-plugins.md) rather than editing every call.
 - **Locale text differs.** Even for locale codes that kept their name, month names, weekday names, and AM/PM text changed: `ja` `MMMM` was `8月` and is `8`; `fr` `A` was `matin` / `l'après-midi` and is `AM` / `PM`. Check every format string that uses a locale.
 - **`preparse` returns a different shape.** Only the tokens that were read are present, and values are no longer normalized (a 12-hour `h` stays 12-hour). Any code that reads its fields needs review.
+- **Incomplete input is rejected.** v3 accepted input that ended before the pattern did and filled in the missing components: `date.parse('2025-08', 'YYYY-MM-DD')` returned August 1. v4 `parse` returns an `Invalid Date` and `isValid` returns `false`, with no error. For every `parse`, `isValid`, and `transform` call, check that its input always contains every token of its pattern; parse input that comes in several shapes with one pattern per shape.
 - **Removed:** `date.locale`, `date.plugin`, `date.extend`, the `meridiem`, `timespan`, and `timezone` plugins, `isValid(preparseResult)`, and the browser-global build.

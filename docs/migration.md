@@ -98,6 +98,18 @@ parse(
 // => Jan 02 2015 23:14:05 GMT+0100
 ```
 
+The input must also match the whole format string. v3 accepted input that ended before the format string did and filled in the missing components with their default values, so `date.parse('2025-08', 'YYYY-MM-DD')` returned August 1, 2025. v4 returns `Invalid Date` for such input. Parse it with a format string that matches it instead:
+
+```typescript
+import { parse } from 'date-and-time';
+
+parse('2025-08', 'YYYY-MM-DD');
+// => Invalid Date
+
+parse('2025-08', 'YYYY-MM');
+// => Aug 01 2025 00:00:00 GMT-0700
+```
+
 ### preparse
 
 The third argument has been changed from `boolean` to `ParserOptions`. With `ParserOptions`, you can now specify timezone and locale settings. If you previously set the third argument to `true` to parse input in UTC timezone, you can achieve the same output as follows:
@@ -122,6 +134,7 @@ Additionally, the `PreparseResult` object returned by the `preparse` function ha
 
 - Properties for tokens that were not read are not included. For example, in the code example above, since the string does not contain a date part, properties representing dates such as `Y`, `M`, and `D` are not included.
 - Read values are returned as-is. For example, previously, time read in 12-hour format was converted to 24-hour format, but this is no longer done.
+- When the input does not match the whole format string, the result has `_mismatch: true`. Properties read before the mismatch are still included.
 
 ### isValid
 
