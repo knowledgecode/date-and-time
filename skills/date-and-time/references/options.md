@@ -36,7 +36,7 @@ interface ParserOptions {
 | `calendar` | both | `'gregory'` | `'buddhist'` adds 543 to the year (2025 becomes 2568); `YYYY` then prints up to Buddhist 9999 (Gregorian 9456), and `parse` accepts Buddhist 0544-9999 |
 | `hour12` | both | `'h12'` | `'h11'` shows the first hour after midnight as `0:30 AM`; `'h12'` as `12:30 AM` |
 | `hour24` | both | `'h23'` | `'h24'` shows the first hour after midnight as `24:30`; `'h23'` as `0:30` |
-| `ignoreCase` | parse | `false` | Case-insensitive month, weekday, and AM/PM names |
+| `ignoreCase` | parse | `false` | Case-insensitive month, weekday, and AM/PM names, compared by the locale's case rules (Greek capitals without accents match); accents a language keeps in capitals must still match |
 | `defaultDate` | parse | `{ Y: 1970, M: 1, D: 1, m: 0, s: 0, S: 0 }` | Values for components the pattern does not read |
 | `plugins` | both | none | Extra tokens; see [plugins.md](plugins.md) |
 

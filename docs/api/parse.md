@@ -295,6 +295,8 @@ parse('AUGUST 23, 2025', 'MMMM D, YYYY', { ignoreCase: true });
 // => Sat Aug 23 2025 00:00:00 GMT-0700
 ```
 
+`ignoreCase` compares names using the locale's own case rules. In Greek, where capital letters drop the accent, `ΑΥΓΟΥΣΤΟΣ` matches `Αύγουστος`. Accents that a language keeps in capitals must still match: with the French locale, `AOÛT` matches `août`, but `AOUT` does not.
+
 ### defaultDate
 
 **Type**: `ParsedComponents`  
