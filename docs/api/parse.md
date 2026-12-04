@@ -454,7 +454,7 @@ parse('Dec 31 10000', 'MMM D YYYY');
 
 // Valid minimum date
 parse('Jan 1 0001', 'MMM D YYYY');
-// => Mon Jan 1 0001 00:00:00 GMT-0800
+// => Mon Jan 01 0001 00:00:00 GMT-0752
 
 // Invalid - below minimum
 parse('Jan 1 0000', 'MMM D YYYY');
