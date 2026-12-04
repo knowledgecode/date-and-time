@@ -11,10 +11,10 @@ export const isLeapYear = (year: number) => {
  * Determines if two dates represent the same calendar day.
  * @param date1 - The first date to compare
  * @param date2 - The second date to compare
- * @returns True if both dates are on the same day, false otherwise
+ * @returns True if both dates are on the same day, false otherwise, including when one or both dates are invalid
  */
 export const isSameDay = (date1: Date, date2: Date) => {
-  return date1.toDateString() === date2.toDateString();
+  return date1.toDateString() === date2.toDateString() && !Number.isNaN(date1.getTime());
 };
 
 // The toUTC function converts a given year, month, and day into a UTC timestamp.

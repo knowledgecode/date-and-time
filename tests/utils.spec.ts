@@ -21,6 +21,12 @@ test('isSameDay', () => {
   expect(isSameDay(date3, date4)).toBe(false);
 });
 
+describe('isSameDay', () => {
+  test('returns false for two invalid dates', () => {
+    expect(isSameDay(new Date(NaN), new Date(NaN))).toBe(false);
+  });
+});
+
 describe('getDaysInMonth', () => {
   test('Date overload', () => {
     expect(getDaysInMonth(new Date(2024, 0, 15))).toBe(31);   // Jan

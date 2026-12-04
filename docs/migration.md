@@ -242,6 +242,17 @@ subtract(new_years_day, now).toMinutes().format('mmmmmmmmmm [minutes]');
 // => 0000092222 minutes
 ```
 
+### isSameDay
+
+Two Invalid Dates are no longer treated as the same day. In `3.x`, and in `4.x` up to 4.8.0, `isSameDay` compared the results of `toDateString()`, which are both `'Invalid Date'`, so it returned `true`. Later releases return `false` whenever either argument is an Invalid Date:
+
+```typescript
+import { isSameDay } from 'date-and-time';
+
+isSameDay(new Date(NaN), new Date(NaN));
+// => false (true in 4.8.0 and earlier)
+```
+
 ## Locale
 
 The method for switching locales has changed. Previously, the locale used throughout the library was switched, but now it is specified as a function argument. Below is a code example for the `format` function.
