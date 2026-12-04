@@ -40,7 +40,8 @@ export function format(dateObj: Date, arg: string | CompiledObject, options?: Fo
         return encode(formatter[token](dateTime, formatterOptions, compiledObj));
       }
     }
-    return COMMENT.test(token) ? token.replace(COMMENT, '$1') : token;
+    // Only a token starting with a bracket can be a bracketed literal, so any other token skips the regex.
+    return token.startsWith('[') ? token.replace(COMMENT, '$1') : token;
   };
 
   return pattern.reduce((result, token) => result + resolveToken(token, pattern), '');

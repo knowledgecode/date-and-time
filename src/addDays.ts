@@ -15,8 +15,8 @@ export function addDays(dateObj: Date, days: number, timeZone?: TimeZone | strin
   if (!zoneName || isUTC(zoneName)) {
     const d = new Date(dateObj.getTime());
 
-    // Handle UTC calculation
-    if (isUTC(zoneName)) {
+    // Handle UTC calculation (a non-empty zone name reaching this branch is UTC)
+    if (zoneName) {
       d.setUTCDate(d.getUTCDate() + days);
       return d;
     }

@@ -74,7 +74,8 @@ const format = (times: DurationFormatter, formatString: string, numeral: Numeral
     if (time !== undefined) {
       return numeral.encode(`${sign(time)}${String(Math.abs(time)).padStart(token.length, '0')}`);
     }
-    return COMMENT.test(token) ? token.replace(COMMENT, '$1') : token;
+    // Only a token starting with a bracket can be a bracketed literal, so any other token skips the regex.
+    return token.startsWith('[') ? token.replace(COMMENT, '$1') : token;
   };
 
   return pattern.reduce((result, token) => result + resolveToken(token), '');

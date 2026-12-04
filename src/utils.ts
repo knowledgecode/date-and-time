@@ -102,5 +102,5 @@ export function getISOWeek (...args: [date: Date] | [year: number, month: number
   const target = getThursdayOfWeek(toUTC(year, month - 1, day));
   // Calculate the ISO week number by finding the difference in weeks between the target date
   // and the Thursday of the first week of the year (January 4th)
-  return Math.round((target.getTime() - getThursdayOfWeek(toUTC(target.getUTCFullYear(), 0, 4)).getTime()) / 86400000 / 7) + 1;
+  return (target.getTime() - getThursdayOfWeek(toUTC(target.getUTCFullYear(), 0, 4)).getTime()) / 86400000 / 7 + 1;
 }

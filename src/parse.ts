@@ -32,7 +32,7 @@ export function parse(dateString: string, arg: string | CompiledObject, options?
 
   const base = getDefaultDate(options?.defaultDate);
   const year = toGregorianYear(pr.Y, options) ?? base.Y;
-  const hour24 = ((pr.H ?? pr.A ?? pr.h ?? -1) < 0 ? base.H : pr.H) ?? -1;
+  const hour24 = (pr.A === undefined && pr.h === undefined ? pr.H ?? base.H : pr.H) ?? -1;
   // When a Z offset exists (from the parsed string or defaultDate.Z), it takes precedence over options.timeZone.
   const offset = pr.Z ?? base.Z;
 
