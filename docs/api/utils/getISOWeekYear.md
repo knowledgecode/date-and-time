@@ -52,5 +52,5 @@ getISOWeekYear(2016, 1, 1);           // => 2015
 
 ## See Also
 
-- [`getISOWeek()`](./getISOWeek) - Get the ISO week number for a date
-- [week plugin](../../plugins#week) - Format ISO week dates with `format()`
+- [`getISOWeek()`](/date-and-time/api/utils/getisoweek) - Get the ISO week number for a date
+- [week plugin](/date-and-time/plugins#week) - Format ISO week dates with `format()`

@@ -55,7 +55,7 @@ format(now, 'hh:mm A [GMT]Z');
 | `DD`   | Day (01-31)                | 02, 31            |
 | `D`    | Day without zero padding   | 2, 31             |
 
-`YYYY` prints exactly four digits, so a year above 9999 keeps only its last four: `format(new Date(10000, 0, 1), 'YYYY')` returns `0000`. `Y` prints every digit (`10000`), but `parse()` cannot read either result back; see [Date Range Limitations](./parse#date-range-limitations). The year is counted in the selected [`calendar`](#calendar), so with `'buddhist'` this already happens for dates after December 31, 9456.
+`YYYY` prints exactly four digits, so a year above 9999 keeps only its last four: `format(new Date(10000, 0, 1), 'YYYY')` returns `0000`. `Y` prints every digit (`10000`), but `parse()` cannot read either result back; see [Date Range Limitations](/date-and-time/api/parse#date-range-limitations). The year is counted in the selected [`calendar`](#calendar), so with `'buddhist'` this already happens for dates after December 31, 9456.
 
 ### Day of Week Tokens
 
@@ -156,7 +156,7 @@ format(date, 'dddd, D [de] MMMM [de] YYYY', { locale: es });
 // => sábado, 23 de agosto de 2025
 ```
 
-For a complete list of all supported locales with import examples, see [Supported Locales](../locales).
+For a complete list of all supported locales with import examples, see [Supported Locales](/date-and-time/locales).
 
 ### timeZone
 
@@ -180,7 +180,7 @@ format(date, 'YYYY-MM-DD HH:mm:ss [UTC]', { timeZone: 'UTC' });
 // => 2025-08-23 14:30:45 UTC
 ```
 
-For a complete list of all supported timezones, see [Supported Timezones](../timezones).
+For a complete list of all supported timezones, see [Supported Timezones](/date-and-time/timezones).
 
 ### numeral
 
@@ -283,7 +283,7 @@ format(midnight, 'H:mm', { hour24: 'h24' });
 **Type**: `(FormatterPluginObject | FormatterPlugin)[]`  
 **Default**: `undefined`
 
-Enables additional format tokens provided by plugins. Plugins extend the formatter with special tokens that are not included in the core library. Each entry may also be a plain object literal annotated with `FormatterPluginObject`, which rejects keys that collide with built-in tokens at compile time. Entries that are not annotated this way are not checked, so an entry that defines a built-in token such as `YYYY` overrides it. `FormatterPlugin` is deprecated, kept only for compatibility with existing code, and will be removed in the next major version. See the [Plugins](../plugins) guide for details.
+Enables additional format tokens provided by plugins. Plugins extend the formatter with special tokens that are not included in the core library. Each entry may also be a plain object literal annotated with `FormatterPluginObject`, which rejects keys that collide with built-in tokens at compile time. Entries that are not annotated this way are not checked, so an entry that defines a built-in token such as `YYYY` overrides it. `FormatterPlugin` is deprecated, kept only for compatibility with existing code, and will be removed in the next major version. See the [Plugins](/date-and-time/plugins) guide for details.
 
 ```typescript
 import { format } from 'date-and-time';
@@ -305,7 +305,7 @@ format(date, 'MMMM DDD, YYYY h:mm A zz', { plugins: [ordinal, zonename] });
 // => August 23rd, 2025 2:30 PM Pacific Daylight Time
 ```
 
-For a complete list of available plugins, see [Plugins](../plugins).
+For a complete list of available plugins, see [Plugins](/date-and-time/plugins).
 
 ## Advanced Usage
 
@@ -373,7 +373,7 @@ format(date, 'YYYYMMDD_HHmmss');
 
 ## Performance Considerations
 
-For repeated formatting with the same pattern, use [`compile()`](./compile) to precompile the format string:
+For repeated formatting with the same pattern, use [`compile()`](/date-and-time/api/compile) to precompile the format string:
 
 ```typescript
 import { format, compile } from 'date-and-time';
@@ -390,5 +390,5 @@ dates.forEach(date => {
 
 ## See Also
 
-- [`compile()`](./compile) - Precompile format patterns for performance
-- [`transform()`](./transform) - Transform date strings between formats
+- [`compile()`](/date-and-time/api/compile) - Precompile format patterns for performance
+- [`transform()`](/date-and-time/api/transform) - Transform date strings between formats

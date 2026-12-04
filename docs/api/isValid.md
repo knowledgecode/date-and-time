@@ -16,7 +16,7 @@ isValid(dateString, formatString[, options])
 |----------------|----------------------------|----------|------------------------------------------------------------------------------------|
 | `dateString`   | `string`                   | Yes      | The date string to validate                                                        |
 | `formatString` | `string \| CompiledObject` | Yes      | The format pattern or compiled object                                              |
-| `options`      | `ParserOptions`            | No       | Parser options for validation (see [`parse()`](./parse#parseroptions) for details) |
+| `options`      | `ParserOptions`            | No       | Parser options for validation (see [`parse()`](/date-and-time/api/parse#parseroptions) for details) |
 
 ### Returns
 
@@ -45,7 +45,7 @@ isValid('2025-08-23', 'MM/DD/YYYY');    // => false (wrong format)
 isValid('08/23/2025', 'YYYY-MM-DD');    // => false (wrong format)
 ```
 
-A format string must contain at least one token: a format string made only of literal text, such as `'[today]'`, never validates. When the `timeZone` option names a timezone the JavaScript runtime does not recognize, `isValid()` returns `false` unless the input contains an offset, matching the `Invalid Date` that [`parse()`](./parse) returns.
+A format string must contain at least one token: a format string made only of literal text, such as `'[today]'`, never validates. When the `timeZone` option names a timezone the JavaScript runtime does not recognize, `isValid()` returns `false` unless the input contains an offset, matching the `Invalid Date` that [`parse()`](/date-and-time/api/parse) returns.
 
 ## Validation with Options
 
@@ -259,6 +259,6 @@ function validateApiDateRange(startDate: string, endDate: string) {
 
 ## See Also
 
-- [`parse()`](./parse) - Parse validated date strings into Date objects
-- [`compile()`](./compile) - Precompile format patterns for performance
-- [`preparse()`](./preparse) - Parse and return intermediate parsing results
+- [`parse()`](/date-and-time/api/parse) - Parse validated date strings into Date objects
+- [`compile()`](/date-and-time/api/compile) - Precompile format patterns for performance
+- [`preparse()`](/date-and-time/api/preparse) - Parse and return intermediate parsing results

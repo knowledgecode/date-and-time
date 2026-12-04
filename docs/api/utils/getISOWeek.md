@@ -57,5 +57,5 @@ getISOWeek(2020, 12, 31);          // => 53
 
 ## See Also
 
-- [`getISOWeekYear()`](./getISOWeekYear) - Get the ISO week year for a date
-- [week plugin](../../plugins#week) - Format ISO week dates with `format()`
+- [`getISOWeekYear()`](/date-and-time/api/utils/getisoweekyear) - Get the ISO week year for a date
+- [week plugin](/date-and-time/plugins#week) - Format ISO week dates with `format()`

@@ -127,10 +127,10 @@ console.log(modifiedDate);  // August 15, 2024 15:15:00 (new object)
 
 ## See Also
 
-- [`addYears()`](./addYears) - Add/subtract years
-- [`addMonths()`](./addMonths) - Add/subtract months
-- [`addDays()`](./addDays) - Add/subtract days
-- [`addHours()`](./addHours) - Add/subtract hours
-- [`addSeconds()`](./addSeconds) - Add/subtract seconds
-- [`addMilliseconds()`](./addMilliseconds) - Add/subtract milliseconds
-- [`subtract()`](./subtract) - Calculate differences with Duration objects
+- [`addYears()`](/date-and-time/api/addyears) - Add/subtract years
+- [`addMonths()`](/date-and-time/api/addmonths) - Add/subtract months
+- [`addDays()`](/date-and-time/api/adddays) - Add/subtract days
+- [`addHours()`](/date-and-time/api/addhours) - Add/subtract hours
+- [`addSeconds()`](/date-and-time/api/addseconds) - Add/subtract seconds
+- [`addMilliseconds()`](/date-and-time/api/addmilliseconds) - Add/subtract milliseconds
+- [`subtract()`](/date-and-time/api/subtract) - Calculate differences with Duration objects

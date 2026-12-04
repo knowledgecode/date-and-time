@@ -152,5 +152,5 @@ const result = transform(dateString, sourceFormat, targetFormat, parserOptions, 
 
 ## See Also
 
-- [`format()`](./format) - Format Date objects using compiled patterns
-- [`compile()`](./compile) - Precompile format patterns for performance
+- [`format()`](/date-and-time/api/format) - Format Date objects using compiled patterns
+- [`compile()`](/date-and-time/api/compile) - Precompile format patterns for performance
