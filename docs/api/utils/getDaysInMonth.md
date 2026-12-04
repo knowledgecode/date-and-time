@@ -48,5 +48,5 @@ getDaysInMonth(2025, 12); // => 31 (December 2025)
 
 ## See Also
 
-- [`isLeapYear()`](./isLeapYear) - Check if a year is a leap year
-- [`addMonths()`](../addMonths) - Add months to a date
+- [`isLeapYear()`](/date-and-time/api/utils/isleapyear) - Check if a year is a leap year
+- [`addMonths()`](/date-and-time/api/addmonths) - Add months to a date

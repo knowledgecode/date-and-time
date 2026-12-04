@@ -79,7 +79,7 @@ format(date, 'dddd D MMMM YYYY', { locale: fr });
 // => samedi 23 août 2025
 ```
 
-For a complete list of all supported locales with import examples, see [Supported Locales](../locales).
+For a complete list of all supported locales with import examples, see [Supported Locales](/date-and-time/locales).
 
 ## Timezone Operations
 
@@ -101,7 +101,7 @@ parse('2025-08-23 23:30:45', 'YYYY-MM-DD HH:mm:ss', { timeZone: 'Asia/Tokyo' });
 // => Sat Aug 23 2025 23:30:45 GMT+0900
 ```
 
-For a complete list of all supported timezones, see [Supported Timezones](../timezones).
+For a complete list of all supported timezones, see [Supported Timezones](/date-and-time/timezones).
 
 ## Date Arithmetic
 
@@ -183,6 +183,6 @@ if (isNaN(result.getTime())) {
 
 Now that you're familiar with the basics:
 
-1. **[API Reference](../api)** - Explore all available functions
-2. **[Plugins](../plugins)** - Extend functionality with microsecond precision, ordinals, and more
-3. **[Migration Guide](../migration)** - If upgrading from v3.x
+1. **[API Reference](/date-and-time/api)** - Explore all available functions
+2. **[Plugins](/date-and-time/plugins)** - Extend functionality with microsecond precision, ordinals, and more
+3. **[Migration Guide](/date-and-time/migration)** - If upgrading from v3.x

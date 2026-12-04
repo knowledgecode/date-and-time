@@ -11,10 +11,10 @@ export const isLeapYear = (year: number) => {
  * Determines if two dates represent the same calendar day.
  * @param date1 - The first date to compare
  * @param date2 - The second date to compare
- * @returns True if both dates are on the same day, false otherwise
+ * @returns True if both dates are on the same day, false otherwise, including when one or both dates are invalid
  */
 export const isSameDay = (date1: Date, date2: Date) => {
-  return date1.toDateString() === date2.toDateString();
+  return date1.toDateString() === date2.toDateString() && !Number.isNaN(date1.getTime());
 };
 
 // The toUTC function converts a given year, month, and day into a UTC timestamp.
@@ -102,5 +102,5 @@ export function getISOWeek (...args: [date: Date] | [year: number, month: number
   const target = getThursdayOfWeek(toUTC(year, month - 1, day));
   // Calculate the ISO week number by finding the difference in weeks between the target date
   // and the Thursday of the first week of the year (January 4th)
-  return Math.round((target.getTime() - getThursdayOfWeek(toUTC(target.getUTCFullYear(), 0, 4)).getTime()) / 86400000 / 7) + 1;
+  return (target.getTime() - getThursdayOfWeek(toUTC(target.getUTCFullYear(), 0, 4)).getTime()) / 86400000 / 7 + 1;
 }

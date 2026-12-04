@@ -337,6 +337,29 @@ describe('America/Los_Angeles', () => {
   });
 });
 
+describe('Edge cases', () => {
+  test('Reaches the maximum date with a time zone', () => {
+    expect(addDays(new Date(8640000000000000 - 86400000), 1, 'Asia/Tokyo')).toEqual(new Date(8.64e15));
+  });
+
+  test('Reaches the minimum date with a time zone', () => {
+    expect(addDays(new Date(-8640000000000000 + 86400000), -1, 'America/New_York')).toEqual(new Date(-8.64e15));
+  });
+
+  test('Keeps the minimum date in a zone east of UTC', () => {
+    expect(addDays(new Date(-8640000000000000), 0, 'Asia/Tokyo')).toEqual(new Date(-8.64e15));
+  });
+
+  test('Returns an invalid date past the maximum date with a time zone', () => {
+    expect(addDays(new Date(8640000000000000), 1, 'Asia/Tokyo').getTime()).toBeNaN();
+  });
+
+  test('Returns an invalid date for an infinite number of days with a time zone', () => {
+    expect(addDays(new Date(0), Infinity, 'Asia/Tokyo').getTime()).toBeNaN();
+    expect(addDays(new Date(0), -Infinity, 'Asia/Tokyo').getTime()).toBeNaN();
+  });
+});
+
 describe('Invalid input', () => {
   test('Invalid Date with a time zone', () => {
     expect(addDays(new Date(NaN), 1, 'America/Los_Angeles').getTime()).toBeNaN();

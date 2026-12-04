@@ -13,8 +13,6 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['html', 'lcov']
     },
-    fsModuleCache: true,
-    include: ['tests/**/*.spec.ts'],
-    isolate: true
+    include: ['tests/**/*.spec.ts']
   }
 });

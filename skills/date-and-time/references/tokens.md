@@ -1,6 +1,6 @@
 # Token reference
 
-Patterns for `format`, `parse`, `isValid`, `preparse`, and `transform` are built from the tokens below. Text in square brackets is literal. Any other character that is not a token is copied as-is when formatting, and must match exactly when parsing.
+Patterns for `format`, `parse`, `isValid`, `preparse`, and `transform` are built from the tokens below. Text in square brackets is literal. Any other character that is not a token is copied as-is when formatting, and must match exactly when parsing. One exception applies to digits: with a `numeral` other than `latn`, a digit in literal text, bracketed or not, also matches the same digit written in the other script (Latin, or that numeral system's). On older v4 releases, use Latin digits in literal text when parsing with a non-Latin numeral system.
 
 ## Core tokens
 
@@ -59,8 +59,10 @@ Each token works only when its plugin is passed in `plugins` (see [plugins.md](p
 | `zz` | long timezone name | Pacific Standard Time | `zonename` | format |
 | `YY` | 2-digit year | 90, 00, 19 | `two-digit-year` | parse |
 | `dddd`, `ddd`, `dd` | weekday name (read and skipped) | Friday, Fri, Fr | `day-of-week` | parse |
-| `SSSSSS`, `SSSSS`, `SSSS`, `fff`, `ff`, `f` | sub-millisecond digits (read and skipped) | 123456, 753 | `microsecond` | parse |
-| `SSSSSSSSS`, `SSSSSSSS`, `SSSSSSS`, `FFF`, `FF`, `F` | nanosecond digits (read and skipped) | 123456789, 753 | `nanosecond` | parse |
+| `SSSSSS`, `SSSSS`, `SSSS` | milliseconds with extra digits (extra digits dropped; shorter input is read as if it had leading zeros) | 123456, 12345, 1234 | `microsecond` | parse |
+| `fff`, `ff`, `f` | microsecond digits (read and skipped) | 753, 75, 7 | `microsecond` | parse |
+| `SSSSSSSSS`, `SSSSSSSS`, `SSSSSSS` | milliseconds with extra digits (extra digits dropped; shorter input is read as if it had leading zeros) | 123456789, 12345678, 1234567 | `nanosecond` | parse |
+| `FFF`, `FF`, `F` | nanosecond digits (read and skipped) | 753, 75, 7 | `nanosecond` | parse |
 
 ## Pattern syntax
 

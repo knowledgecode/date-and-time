@@ -287,7 +287,7 @@ class DynamicFormatter {
 
 ## See Also
 
-- [`format()`](./format) - Format Date objects using compiled patterns
-- [`parse()`](./parse) - Parse date strings using compiled patterns
-- [`preparse()`](./preparse) - Parse and return intermediate parsing results
-- [`transform()`](./transform) - Transform date strings between formats
+- [`format()`](/date-and-time/api/format) - Format Date objects using compiled patterns
+- [`parse()`](/date-and-time/api/parse) - Parse date strings using compiled patterns
+- [`preparse()`](/date-and-time/api/preparse) - Parse and return intermediate parsing results
+- [`transform()`](/date-and-time/api/transform) - Transform date strings between formats

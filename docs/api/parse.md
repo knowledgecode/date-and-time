@@ -156,7 +156,7 @@ parse('23 de agosto de 2025', 'D [de] MMMM [de] YYYY', { locale: es });
 // => Sat Aug 23 2025 00:00:00 GMT-0700
 ```
 
-For a complete list of all supported locales with import examples, see [Supported Locales](../locales).
+For a complete list of all supported locales with import examples, see [Supported Locales](/date-and-time/locales).
 
 ### timeZone
 
@@ -188,7 +188,7 @@ parse('2025-08-23T14:30:00 +05:00', 'YYYY-MM-DD[T]HH:mm:ss ZZ', { timeZone: 'Ame
 // => Sat Aug 23 2025 14:30:00 GMT+0500 (America/New_York timeZone is ignored)
 ```
 
-For a complete list of all supported timezones, see [Supported Timezones](../timezones).
+For a complete list of all supported timezones, see [Supported Timezones](/date-and-time/timezones).
 
 ### numeral
 
@@ -218,6 +218,24 @@ parse('০৮/০৭/২০২৫', 'DD/MM/YYYY', { numeral: beng });
 - `arabext` - Extended Arabic-Indic numerals (۰-۹)
 - `beng` - Bengali numerals (০-৯)
 - `mymr` - Myanmar numerals (၀-၉)
+
+With a numeral system other than `latn`, a digit in the input may be written either in that system or as a Latin digit. The same applies to a digit in the literal text of the format string, in square brackets or not: it matches that digit written either way. In the following example, the format string writes its literal text in Arabic-Indic digits, and `parse()` reads both the output of [`format()`](/date-and-time/api/format) and the same date written in Latin digits:
+
+```typescript
+import { format, parse } from 'date-and-time';
+import arab from 'date-and-time/numerals/arab';
+
+format(new Date(2025, 7, 23), '[Q٣] YYYY/MM/DD', { numeral: arab });
+// => Q٣ ٢٠٢٥/٠٨/٢٣
+
+parse('Q٣ ٢٠٢٥/٠٨/٢٣', '[Q٣] YYYY/MM/DD', { numeral: arab });
+// => Sat Aug 23 2025 00:00:00 GMT-0700
+
+parse('Q3 2025/08/23', '[Q٣] YYYY/MM/DD', { numeral: arab });
+// => Sat Aug 23 2025 00:00:00 GMT-0700
+```
+
+In 4.8.0 and earlier, use Latin digits in the literal text, such as `[Q3]` in this example.
 
 ### calendar
 
@@ -352,7 +370,7 @@ parse('12:30', 'HH:mm', { defaultDate: { Y: 2024, M: 3, D: 15, Z: -540 }, timeZo
 **Type**: `(ParserPluginObject | ParserPlugin)[]`  
 **Default**: `undefined`
 
-Enables additional parse tokens provided by plugins. Plugins extend the parser with special tokens that are not included in the core library. Unlike a format token, a parse token can only set one of the date components that the built-in parser already provides (year, month, day, hour, minute, second, millisecond, meridiem, and time zone offset); a token that sets none of them just skips the matching text. Each entry may also be a plain object literal annotated with `ParserPluginObject`, which rejects keys that collide with built-in tokens at compile time. Entries that are not annotated this way are not checked, so an entry that defines a built-in token such as `YYYY` overrides it. `ParserPlugin` is deprecated, kept only for compatibility with existing code, and will be removed in the next major version. See the [Plugins](../plugins) guide for details.
+Enables additional parse tokens provided by plugins. Plugins extend the parser with special tokens that are not included in the core library. Unlike a format token, a parse token can only set one of the date components that the built-in parser already provides (year, month, day, hour, minute, second, millisecond, meridiem, and time zone offset); a token that sets none of them just skips the matching text. Each entry may also be a plain object literal annotated with `ParserPluginObject`, which rejects keys that collide with built-in tokens at compile time. Entries that are not annotated this way are not checked, so an entry that defines a built-in token such as `YYYY` overrides it. `ParserPlugin` is deprecated, kept only for compatibility with existing code, and will be removed in the next major version. See the [Plugins](/date-and-time/plugins) guide for details.
 
 ```typescript
 import { parse } from 'date-and-time';
@@ -379,7 +397,7 @@ parse('January 1st, 99 14:30:45.123456', 'MMMM DDD, YY HH:mm:ss.SSSSSS', {
 // => Fri Jan 01 1999 14:30:45 GMT-0800
 ```
 
-For a complete list of available plugins, see [Plugins](../plugins).
+For a complete list of available plugins, see [Plugins](/date-and-time/plugins).
 
 ## Parsing Behavior and Limitations
 
@@ -436,7 +454,7 @@ parse('Dec 31 10000', 'MMM D YYYY');
 
 // Valid minimum date
 parse('Jan 1 0001', 'MMM D YYYY');
-// => Mon Jan 1 0001 00:00:00 GMT-0800
+// => Mon Jan 01 0001 00:00:00 GMT-0752
 
 // Invalid - below minimum
 parse('Jan 1 0000', 'MMM D YYYY');
@@ -630,7 +648,7 @@ parse('2025-08', 'YYYY-MM-DD');        // Invalid - input ends before the day
 
 ## Performance Considerations
 
-For repeated parsing with the same pattern, use [`compile()`](./compile):
+For repeated parsing with the same pattern, use [`compile()`](/date-and-time/api/compile):
 
 ```typescript
 import { parse, compile } from 'date-and-time';
@@ -698,6 +716,6 @@ function parseUserDate(input: string) {
 
 ## See Also
 
-- [`compile()`](./compile) - Precompile format patterns for performance
-- [`preparse()`](./preparse) - Parse and return intermediate parsing results
-- [`isValid()`](./isValid) - Validate date string formats
+- [`compile()`](/date-and-time/api/compile) - Precompile format patterns for performance
+- [`preparse()`](/date-and-time/api/preparse) - Parse and return intermediate parsing results
+- [`isValid()`](/date-and-time/api/isvalid) - Validate date string formats

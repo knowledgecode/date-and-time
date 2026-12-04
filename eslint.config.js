@@ -22,8 +22,6 @@ export default defineConfig(
       }
     },
     rules: {
-      '@typescript-eslint/no-extraneous-class': 'off',
-
       'accessor-pairs': 'error',
       'array-callback-return': 'error',
       'block-scoped-var': 'error',
@@ -84,7 +82,6 @@ export default defineConfig(
       'prefer-numeric-literals': 'error',
       'prefer-object-has-own': 'error',
       'prefer-object-spread': 'error',
-      'prefer-promise-reject-errors': ['error', { allowEmptyReject: true }],
       'prefer-regex-literals': 'error',
       'prefer-rest-params': 'error',
       'prefer-spread': 'error',
@@ -130,7 +127,6 @@ export default defineConfig(
       '@stylistic/no-trailing-spaces': 'warn',
       '@stylistic/no-whitespace-before-property': 'warn',
       '@stylistic/nonblock-statement-body-position': 'warn',
-      '@stylistic/padding-line-between-statements': 'warn',
       '@stylistic/quotes': ['warn', 'single'],
       '@stylistic/rest-spread-spacing': 'warn',
       '@stylistic/semi': 'warn',

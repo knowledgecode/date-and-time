@@ -337,6 +337,66 @@ describe('America/Los_Angeles', () => {
   });
 });
 
+describe('Edge cases', () => {
+  beforeAll(() => (process.env.TZ = 'Australia/Sydney'));
+
+  // Clocks skip from 2:00 AM to 3:00 AM on October 1, 2023, the day after the result.
+  test('One month after 2:30 AM on August 31, 2023 in local time', () => {
+    const date1 = new Date(Date.UTC(2023, 7, 30, 16, 30));
+    const date2 = new Date(Date.UTC(2023, 8, 29, 16, 30));
+
+    expect(addMonths(date1, 1)).toEqual(date2);
+  });
+
+  test('Reaches the maximum date with a time zone', () => {
+    expect(addMonths(new Date(8640000000000000), 0, 'Asia/Tokyo')).toEqual(new Date(8.64e15));
+  });
+
+  test('Reaches the minimum date with a time zone', () => {
+    expect(addMonths(new Date(-8640000000000000), 0, 'America/New_York')).toEqual(new Date(-8.64e15));
+  });
+
+  test('Returns an invalid date past the minimum date with a time zone', () => {
+    expect(addMonths(new Date(-8640000000000000), -1, 'America/New_York').getTime()).toBeNaN();
+  });
+
+  test('Returns an invalid date for a huge number of months with a time zone', () => {
+    expect(addMonths(new Date(0), 1e300, 'Asia/Tokyo').getTime()).toBeNaN();
+    expect(addMonths(new Date(0), -1e300, 'Asia/Tokyo').getTime()).toBeNaN();
+  });
+
+  // The month is truncated before the day is clamped, as in UTC, in every year including 0-99.
+  test('1.5 months after January 31 of the year 50 with a time zone', () => {
+    expect(addMonths(new Date('0050-01-31T00:00:00Z'), 1.5, 'Asia/Tokyo')).toEqual(new Date('0050-02-28T00:00:00Z'));
+  });
+
+  test('Reaches the maximum date in local time and UTC', () => {
+    expect(addMonths(new Date(8640000000000000), 0)).toEqual(new Date(8.64e15));
+    expect(addMonths(new Date(8640000000000000), 0, 'UTC')).toEqual(new Date(8.64e15));
+  });
+
+  test('Reaches the minimum date in local time and UTC', () => {
+    expect(addMonths(new Date(-8640000000000000), 0)).toEqual(new Date(-8.64e15));
+    expect(addMonths(new Date(-8640000000000000), 0, 'UTC')).toEqual(new Date(-8.64e15));
+  });
+
+  // The year -100 is not a leap year, so its February has 28 days.
+  test('25 months after January 30 of the year -102 in UTC', () => {
+    const date1 = new Date(Date.UTC(-102, 0, 30, 0, 30));
+    const date2 = new Date(Date.UTC(-100, 1, 28, 0, 30));
+
+    expect(addMonths(date1, 25, 'UTC')).toEqual(date2);
+  });
+
+  // January's zero-based month index is 0, so truncating 0 + (-1.5) gives -1 (December).
+  test('-1.5 months after January 31, 1990 in UTC', () => {
+    const date1 = new Date(Date.UTC(1990, 0, 31, 7));
+    const date2 = new Date(Date.UTC(1989, 11, 31, 7));
+
+    expect(addMonths(date1, -1.5, 'UTC')).toEqual(date2);
+  });
+});
+
 describe('Invalid input', () => {
   test('Invalid Date with a time zone', () => {
     expect(addMonths(new Date(NaN), 1, 'America/Los_Angeles').getTime()).toBeNaN();

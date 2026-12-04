@@ -16,7 +16,7 @@ preparse(dateString, formatString[, options])
 |----------------|----------------------------|----------|--------------------------------------------------------------------------|
 | `dateString`   | `string`                   | Yes      | The date string to parse                                                 |
 | `formatString` | `string \| CompiledObject` | Yes      | Format pattern string or compiled object                                 |
-| `options`      | `ParserOptions`            | No       | Parsing options for customization (see [`parse()`](./parse#parseroptions) for details) |
+| `options`      | `ParserOptions`            | No       | Parsing options for customization (see [`parse()`](/date-and-time/api/parse#parseroptions) for details) |
 
 ### Returns
 
@@ -102,7 +102,7 @@ console.log(result);
 
 ## ParserOptions
 
-The `options` parameter accepts the same `ParserOptions` as the [`parse()`](./parse#parseroptions) function. This includes locale, timezone, numeral system, calendar, case sensitivity, hour format settings, and `defaultDate`. Refer to the parse documentation for complete details on all available options.
+The `options` parameter accepts the same `ParserOptions` as the [`parse()`](/date-and-time/api/parse#parseroptions) function. This includes locale, timezone, numeral system, calendar, case sensitivity, hour format settings, and `defaultDate`. Refer to the parse documentation for complete details on all available options.
 
 ## Use Cases
 
@@ -175,10 +175,10 @@ if (partial._mismatch) {
 }
 ```
 
-A result without `_mismatch` is not necessarily valid: `preparse()` does not check value ranges, such as February 30, or whether input is left over after the format string ends. Use [`isValid()`](./isValid) to check both.
+A result without `_mismatch` is not necessarily valid: `preparse()` does not check value ranges, such as February 30, or whether input is left over after the format string ends. Use [`isValid()`](/date-and-time/api/isvalid) to check both.
 
 ## See Also
 
-- [`parse()`](./parse) - Parse formatted date strings into Date objects
-- [`compile()`](./compile) - Precompile format patterns for performance
-- [`isValid()`](./isValid) - Validate date string formats
+- [`parse()`](/date-and-time/api/parse) - Parse formatted date strings into Date objects
+- [`compile()`](/date-and-time/api/compile) - Precompile format patterns for performance
+- [`isValid()`](/date-and-time/api/isvalid) - Validate date string formats

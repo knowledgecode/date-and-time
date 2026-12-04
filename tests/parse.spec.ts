@@ -505,6 +505,11 @@ test('\\[YYYY-MM-DD HH:mm:ss\\]', () => {
   expect(parse('[2025-08-23 14:30:45]', '\\[YYYY-MM-DD HH:mm:ss\\]')).toEqual(now);
 });
 
+test('an empty bracketed literal consumes no input', () => {
+  const now = new Date(2025, 7, 23);
+  expect(parse('2025-08-23', 'YYYY[]-MM-DD')).toEqual(now);
+});
+
 describe('incomplete input', () => {
   test.each([
     ['2025', 'YYYY-MM-DD'],
@@ -1015,6 +1020,20 @@ describe('timeZone Manila', () => {
     expect(parse(dateString, formatString, { timeZone: Manila }).getTime()).toBe(dateObj.getTime());
     expect(parse(dateString, formatString, { timeZone: manila }).getTime()).toBe(dateObj.getTime());
     expect(parse(dateString, formatString, { timeZone: 'Asia/Manila' }).getTime()).toBe(dateObj.getTime());
+  });
+});
+
+describe('edge cases', () => {
+  test('reads January 1, 0001 in Tokyo', () => {
+    expect(parse('0001-01-01', 'YYYY-MM-DD', { timeZone: 'Asia/Tokyo' })).toEqual(new Date('0000-12-31T14:41:01Z'));
+  });
+
+  test('reads January 1, 0001 in London', () => {
+    expect(parse('0001-01-01', 'YYYY-MM-DD', { timeZone: 'Europe/London' })).toEqual(new Date('0001-01-01T00:01:15Z'));
+  });
+
+  test('reads a summer date in 9999 in New York', () => {
+    expect(parse('9999-07-01 12:00', 'YYYY-MM-DD HH:mm', { timeZone: 'America/New_York' })).toEqual(new Date('9999-07-01T16:00:00Z'));
   });
 });
 

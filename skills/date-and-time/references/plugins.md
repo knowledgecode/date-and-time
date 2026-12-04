@@ -26,8 +26,8 @@ Bundled plugins: day-of-week microsecond nanosecond ordinal quarter timestamp tw
 | Plugin | Exports | Tokens | Notes |
 |--------|---------|--------|-------|
 | `day-of-week` | `parser` | `dddd` `ddd` `dd` | Reads a weekday name and discards it |
-| `microsecond` | `parser` | `SSSSSS` `SSSSS` `SSSS` `fff` `ff` `f` | Reads the digits and discards them (`Date` has millisecond precision) |
-| `nanosecond` | `parser` | `SSSSSSSSS` `SSSSSSSS` `SSSSSSS` `FFF` `FF` `F` | Reads the digits and discards them |
+| `microsecond` | `parser` | `SSSSSS` `SSSSS` `SSSS` `fff` `ff` `f` | The `S` tokens set the milliseconds and drop the extra digits (`Date` has millisecond precision), reading shorter input as if it had leading zeros (`SSSSSS` reads `123` as 0 ms); the `f` tokens skip their digits |
+| `nanosecond` | `parser` | `SSSSSSSSS` `SSSSSSSS` `SSSSSSS` `FFF` `FF` `F` | The `S` tokens work as in `microsecond`; the `F` tokens skip their digits |
 | `ordinal` | `formatter`, `parser` | `DDD` | 1st, 2nd, 3rd |
 | `quarter` | `formatter` | `Q` | 1-4 |
 | `timestamp` | `formatter` | `t` `T` | Unix seconds / milliseconds |

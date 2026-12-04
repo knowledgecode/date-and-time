@@ -16,9 +16,7 @@ export const getDateTimeFormat = (zoneName: string): Intl.DateTimeFormat | undef
         timeZone: zoneName
       });
 
-      if (zoneName) {
-        cache.set(zoneName, dtf);
-      }
+      cache.set(zoneName, dtf);
       return dtf;
     } catch {
       // Intl throws a RangeError for a zone name it does not recognize.

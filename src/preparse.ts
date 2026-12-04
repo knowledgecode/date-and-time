@@ -49,6 +49,8 @@ export function preparse(dateString: string, arg: string | CompiledObject, optio
     locale: options?.locale ?? en,
     defaultDate: options?.defaultDate ?? {}
   };
+  // Positions in the result (_index, _length) count UTF-16 code units in the decoded string.
+  const input = parserOptions.numeral.decode(dateString);
   const pr: PreparseResult = {
     _index: 0,
     _length: 0,
@@ -66,7 +68,7 @@ export function preparse(dateString: string, arg: string | CompiledObject, optio
 
   // Consumes one token from the current position and returns whether it matched.
   const matchToken = (token: string) => {
-    const str = dateString.substring(pr._index);
+    const str = input.substring(pr._index);
     const result = resolveToken(token, str);
 
     if (result) {
@@ -85,24 +87,36 @@ export function preparse(dateString: string, arg: string | CompiledObject, optio
       pr._index++;
       return str.length > 0;
     }
-    if (COMMENT.test(token) && str.startsWith(token.replace(COMMENT, '$1'))) {
-      pr._index += token.length - 2;
+    const text = COMMENT.exec(token)?.[1];
+
+    // An empty pair of brackets captures an empty string, which matches as an empty literal.
+    if (text !== undefined) {
+      // A literal that does not match as written is retried after the input's decode,
+      // so one written in the numeral's own digits still matches.
+      const literal = str.startsWith(text) ? text : parserOptions.numeral.decode(text);
+
+      if (str.startsWith(literal)) {
+        pr._index += literal.length;
+        return true;
+      }
+      return false;
+    }
+    if (parserOptions.numeral.decode(token) === str[0]) {
+      pr._index++;
       return true;
     }
     return false;
   };
 
-  dateString = parserOptions.numeral.decode(dateString);
-
   // Tokens are matched up to the first ellipsis, which then matches the rest.
   const stop = pattern.find(token => token === ellipsis || !matchToken(token));
 
   if (stop === ellipsis) {
-    pr._index = dateString.length;
+    pr._index = input.length;
   } else if (stop !== undefined) {
     pr._mismatch = true;
   }
-  pr._length = dateString.length;
+  pr._length = input.length;
   // Breaking change: 12-hour to 24-hour conversion is no longer performed here; values are preserved as read.
   return pr;
 }

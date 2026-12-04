@@ -1,6 +1,6 @@
 {
   "name": "date-and-time",
-  "version": "4.8.0",
+  "version": "4.9.0",
   "description": "The simplest, most intuitive date and time library",
   "keywords": [
     "date",
@@ -127,10 +127,10 @@
     "@stylistic/eslint-plugin": "^6.0.1",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "eslint": "^10.16.0",
-    "prettier": "^3.10.1",
-    "rollup": "^4.68.9",
+    "prettier": "^3.10.2",
+    "rollup": "^4.69.3",
     "rollup-plugin-dts": "^6.5.1",
     "rollup-plugin-esbuild": "^6.2.1",
     "tsx": "^4.23.15",

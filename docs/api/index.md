@@ -10,35 +10,35 @@ Welcome to the comprehensive API reference for date-and-time v4.x. This section 
 
 | Function                     | Description                                   |
 |------------------------------|-----------------------------------------------|
-| [`format()`](./format)       | Convert Date objects to formatted strings     |
-| [`parse()`](./parse)         | Parse date strings into Date objects          |
-| [`compile()`](./compile)     | Precompile format patterns for performance    |
-| [`preparse()`](./preparse)   | Parse and return intermediate parsing results |
-| [`isValid()`](./isValid)     | Validate date string formats                  |
-| [`transform()`](./transform) | Transform date strings between formats        |
+| [`format()`](/date-and-time/api/format)       | Convert Date objects to formatted strings     |
+| [`parse()`](/date-and-time/api/parse)         | Parse date strings into Date objects          |
+| [`compile()`](/date-and-time/api/compile)     | Precompile format patterns for performance    |
+| [`preparse()`](/date-and-time/api/preparse)   | Parse and return intermediate parsing results |
+| [`isValid()`](/date-and-time/api/isvalid)     | Validate date string formats                  |
+| [`transform()`](/date-and-time/api/transform) | Transform date strings between formats        |
 
 ### Date Arithmetic
 
 | Function                                               | Description                                      |
 |--------------------------------------------------------|--------------------------------------------------|
-| [`addYears()`](./addyears)                             | Add/subtract years from dates                    |
-| [`addMonths()`](./addmonths)                           | Add/subtract months from dates                   |
-| [`addDays()`](./adddays)                               | Add/subtract days from dates                     |
-| [`addHours()`](./addhours)                             | Add/subtract hours from dates                    |
-| [`addMinutes()`](./addminutes)                         | Add/subtract minutes from dates                  |
-| [`addSeconds()`](./addseconds)                         | Add/subtract seconds from dates                  |
-| [`addMilliseconds()`](./addmilliseconds)               | Add/subtract milliseconds from dates             |
-| [`subtract()`](./subtract)                             | Calculate time differences with Duration objects |
+| [`addYears()`](/date-and-time/api/addyears)                             | Add/subtract years from dates                    |
+| [`addMonths()`](/date-and-time/api/addmonths)                           | Add/subtract months from dates                   |
+| [`addDays()`](/date-and-time/api/adddays)                               | Add/subtract days from dates                     |
+| [`addHours()`](/date-and-time/api/addhours)                             | Add/subtract hours from dates                    |
+| [`addMinutes()`](/date-and-time/api/addminutes)                         | Add/subtract minutes from dates                  |
+| [`addSeconds()`](/date-and-time/api/addseconds)                         | Add/subtract seconds from dates                  |
+| [`addMilliseconds()`](/date-and-time/api/addmilliseconds)               | Add/subtract milliseconds from dates             |
+| [`subtract()`](/date-and-time/api/subtract)                             | Calculate time differences with Duration objects |
 
 ### Utility Functions
 
 | Function                                     | Description                            |
 |----------------------------------------------|----------------------------------------|
-| [`isLeapYear()`](./utils/isLeapYear)         | Check if a year is a leap year         |
-| [`isSameDay()`](./utils/isSameDay)           | Check if two dates are on the same day |
-| [`getDaysInMonth()`](./utils/getDaysInMonth) | Get the number of days in a month      |
-| [`getISOWeekYear()`](./utils/getISOWeekYear) | Get the ISO week year for a date       |
-| [`getISOWeek()`](./utils/getISOWeek)         | Get the ISO week number for a date     |
+| [`isLeapYear()`](/date-and-time/api/utils/isleapyear)         | Check if a year is a leap year         |
+| [`isSameDay()`](/date-and-time/api/utils/issameday)           | Check if two dates are on the same day |
+| [`getDaysInMonth()`](/date-and-time/api/utils/getdaysinmonth) | Get the number of days in a month      |
+| [`getISOWeekYear()`](/date-and-time/api/utils/getisoweekyear) | Get the ISO week year for a date       |
+| [`getISOWeek()`](/date-and-time/api/utils/getisoweek)         | Get the ISO week number for a date     |
 
 ## Quick Examples
 
@@ -88,7 +88,7 @@ import ru from 'date-and-time/locales/ru';          // Russian
 import zhHans from 'date-and-time/locales/zh-Hans'; // Simplified Chinese
 ```
 
-For a complete list of all supported locales with import examples, see [Supported Locales](../locales).
+For a complete list of all supported locales with import examples, see [Supported Locales](/date-and-time/locales).
 
 ## Supported Timezones
 
@@ -99,7 +99,7 @@ format(new Date(), 'YYYY-MM-DD HH:mm:ss', { timeZone: 'Asia/Tokyo' });
 format(new Date(), 'YYYY-MM-DD HH:mm:ss', { timeZone: 'America/New_York' });
 ```
 
-For a complete list of all supported timezones, see [Supported Timezones](../timezones).
+For a complete list of all supported timezones, see [Supported Timezones](/date-and-time/timezones).
 
 ## Numeral Systems
 
@@ -166,4 +166,4 @@ const options: FormatterOptions = {
 
 ## Migration from v3.x
 
-If you're migrating from version 3.x, see the [Migration Guide](../migration) for detailed upgrade instructions and breaking changes.
+If you're migrating from version 3.x, see the [Migration Guide](/date-and-time/migration) for detailed upgrade instructions and breaking changes.

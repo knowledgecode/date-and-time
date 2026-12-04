@@ -337,6 +337,12 @@ describe('America/Los_Angeles', () => {
   });
 });
 
+describe('Edge cases', () => {
+  test('Reaches year 0 with a time zone', () => {
+    expect(addYears(new Date('0003-06-01T00:00:00Z'), -3, 'Asia/Tokyo')).toEqual(new Date('0000-06-01T00:00:00Z'));
+  });
+});
+
 describe('Invalid input', () => {
   test('Invalid Date with a time zone', () => {
     expect(addYears(new Date(NaN), 1, 'America/Los_Angeles').getTime()).toBeNaN();

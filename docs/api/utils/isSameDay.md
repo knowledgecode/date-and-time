@@ -19,7 +19,7 @@ isSameDay(date1, date2)
 
 ### Returns
 
-`boolean` - Returns `true` if both dates are on the same calendar day, `false` otherwise
+`boolean` - Returns `true` if both dates are on the same calendar day, `false` otherwise, including when one or both dates are an Invalid Date
 
 ## Basic Examples
 
@@ -49,4 +49,16 @@ const precise1 = new Date(2024, 7, 15, 12, 30, 45, 123);
 const precise2 = new Date(2024, 7, 15, 12, 30, 45, 456);
 
 console.log(isSameDay(precise1, precise2)); // true
+```
+
+### Invalid Dates
+
+An Invalid Date is not on any calendar day, so it never matches, not even another Invalid Date. Releases up to 4.8.0 return `true` when both dates are Invalid Dates.
+
+```typescript
+const date = new Date(2024, 7, 15);  // August 15, 2024
+const invalid = new Date(NaN);       // Invalid Date
+
+console.log(isSameDay(date, invalid));     // false
+console.log(isSameDay(invalid, invalid));  // false
 ```

@@ -30,7 +30,7 @@ title: Introduction
 ### 📦 Production Ready
 
 - **Node.js 18+** support
-- **Modern browser** compatibility (Chrome 85+, Firefox 78+, Safari 14+)
+- **Modern browser** compatibility (Chrome 85+, Firefox 84+, Safari 14.1+)
 - **Comprehensive test suite** with high coverage
 - **Battle-tested** in production environments
 
@@ -117,17 +117,17 @@ const tokyoTime = format(date, 'YYYY-MM-DD HH:mm:ss', { timeZone: 'Asia/Tokyo' }
 | Browser | Minimum Version |
 |---------|-----------------|
 | Chrome  | 85+             |
-| Firefox | 78+             |
-| Safari  | 14+             |
+| Firefox | 84+             |
+| Safari  | 14.1+           |
 | Edge    | 85+             |
 
 ### Module Systems
 
 - **ES Modules** (`.mjs`, `type: "module"`)
 - **CommonJS** (`.cjs`, traditional Node.js)
-- **TypeScript** (4.5+)
+- **TypeScript** (4.7+)
 - **Bundlers** (Webpack, Rollup, Vite, etc.)
 
 ## Getting Started
 
-Ready to start using date-and-time? Continue to the [Installation Guide](./installation) to set up the library in your project.
+Ready to start using date-and-time? Continue to the [Installation Guide](/date-and-time/guide/installation) to set up the library in your project.

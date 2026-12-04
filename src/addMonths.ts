@@ -2,6 +2,11 @@ import { toParts, fromParts, isUTC } from './datetime.ts';
 import { createTimezoneDate, toZoneName } from './zone.ts';
 import type { TimeZone } from './zone.ts';
 
+// Returns the last day of a month given as a 0-based index that may fall outside 0-11.
+// The Gregorian calendar repeats every 400 years (4800 months), so folding the month into
+// 1600-2399 keeps Date.UTC() clear of its 0-99 year mapping and of the edges of the Date range.
+const getLastDay = (year: number, month: number) => new Date(Date.UTC(2000, (year * 12 + month) % 4800 + 1, 0)).getUTCDate();
+
 /**
  * Adds the specified number of months to a Date object.
  * @param dateObj - The Date object to modify
@@ -15,42 +20,28 @@ export function addMonths(dateObj: Date, months: number, timeZone?: TimeZone | s
   if (!zoneName || isUTC(zoneName)) {
     const d = new Date(dateObj.getTime());
 
-    // Handle UTC calculation
-    if (isUTC(zoneName)) {
-      d.setUTCMonth(d.getUTCMonth() + months);
-      // Adjust to last day of month if new month has fewer days
-      if (d.getUTCDate() < dateObj.getUTCDate()) {
-        d.setUTCDate(0);
-      }
+    // Handle UTC calculation (a non-empty zone name reaching this branch is UTC)
+    if (zoneName) {
+      // setUTCMonth() truncates a fractional month, so the day is clamped against the truncated month
+      const month = Math.trunc(d.getUTCMonth() + months);
+      d.setUTCMonth(month, Math.min(d.getUTCDate(), getLastDay(d.getUTCFullYear(), month)));
       return d;
     }
     // Handle local time calculation
-    d.setMonth(d.getMonth() + months);
-    // Adjust to last day of month if new month has fewer days
-    if (d.getDate() < dateObj.getDate()) {
-      d.setDate(0);
-    }
+    // setMonth() truncates a fractional month, so the day is clamped against the truncated month
+    const month = Math.trunc(d.getMonth() + months);
+    // Resolve the local time only after clamping the day to the target month.
+    d.setMonth(month, Math.min(d.getDate(), getLastDay(d.getFullYear(), month)));
     return d;
   }
   // Handle timezone-specific calculation
   const parts = toParts(dateObj, zoneName);
+  // The day is clamped against the truncated month, as in the UTC and local time calculations.
+  const month = Math.trunc(parts.month - 1 + months);
 
-  parts.month += months;
+  parts.day = Math.min(parts.day, getLastDay(parts.year, month));
+  parts.month = month + 1;
   parts.timezoneOffset = 0;
 
-  const d = new Date(fromParts(parts));
-
-  if (d.getUTCDate() < parts.day) {
-    d.setUTCDate(0);
-  }
-
-  return createTimezoneDate(
-    fromParts({
-      ...parts,
-      year: d.getUTCFullYear(),
-      month: d.getUTCMonth() + 1,
-      day: d.getUTCDate()
-    }),
-    zoneName
-  );
+  return createTimezoneDate(fromParts(parts), zoneName);
 }
