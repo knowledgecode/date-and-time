@@ -505,6 +505,11 @@ test('\\[YYYY-MM-DD HH:mm:ss\\]', () => {
   expect(parse('[2025-08-23 14:30:45]', '\\[YYYY-MM-DD HH:mm:ss\\]')).toEqual(now);
 });
 
+test('an empty bracketed literal consumes no input', () => {
+  const now = new Date(2025, 7, 23);
+  expect(parse('2025-08-23', 'YYYY[]-MM-DD')).toEqual(now);
+});
+
 describe('incomplete input', () => {
   test.each([
     ['2025', 'YYYY-MM-DD'],

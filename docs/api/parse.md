@@ -219,6 +219,24 @@ parse('০৮/০৭/২০২৫', 'DD/MM/YYYY', { numeral: beng });
 - `beng` - Bengali numerals (০-৯)
 - `mymr` - Myanmar numerals (၀-၉)
 
+With a numeral system other than `latn`, a digit in the input may be written either in that system or as a Latin digit. The same applies to a digit in the literal text of the format string, in square brackets or not: it matches that digit written either way. In the following example, the format string writes its literal text in Arabic-Indic digits, and `parse()` reads both the output of [`format()`](/date-and-time/api/format) and the same date written in Latin digits:
+
+```typescript
+import { format, parse } from 'date-and-time';
+import arab from 'date-and-time/numerals/arab';
+
+format(new Date(2025, 7, 23), '[Q٣] YYYY/MM/DD', { numeral: arab });
+// => Q٣ ٢٠٢٥/٠٨/٢٣
+
+parse('Q٣ ٢٠٢٥/٠٨/٢٣', '[Q٣] YYYY/MM/DD', { numeral: arab });
+// => Sat Aug 23 2025 00:00:00 GMT-0700
+
+parse('Q3 2025/08/23', '[Q٣] YYYY/MM/DD', { numeral: arab });
+// => Sat Aug 23 2025 00:00:00 GMT-0700
+```
+
+In 4.8.0 and earlier, use Latin digits in the literal text, such as `[Q3]` in this example.
+
 ### calendar
 
 **Type**: `"gregory" | "buddhist"`  

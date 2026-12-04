@@ -19,6 +19,12 @@ describe('arab', () => {
     expect(parse('٢٣/٠٨/٢٠٢٥ ١٤:٠٥', 'DD/MM/YYYY HH:mm', { numeral })).toEqual(new Date(2025, 7, 23, 14, 5));
   });
 
+  test.each(['[٣] YYYY', '[٣٤] YYYY', '٣ YYYY'])('parse reads the literal digits that format writes: %s', (pattern) => {
+    const date = new Date(2025, 0, 1);
+
+    expect(parse(format(date, pattern, { numeral }), pattern, { numeral })).toEqual(date);
+  });
+
   test('Duration format', () => {
     expect(new Duration(3723000).toHours().format('H:mm:ss', numeral)).toBe('١:٠٢:٠٣');
   });

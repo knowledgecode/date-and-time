@@ -1,6 +1,6 @@
 # Token reference
 
-Patterns for `format`, `parse`, `isValid`, `preparse`, and `transform` are built from the tokens below. Text in square brackets is literal. Any other character that is not a token is copied as-is when formatting, and must match exactly when parsing.
+Patterns for `format`, `parse`, `isValid`, `preparse`, and `transform` are built from the tokens below. Text in square brackets is literal. Any other character that is not a token is copied as-is when formatting, and must match exactly when parsing. One exception applies to digits: with a `numeral` other than `latn`, a digit in literal text, bracketed or not, also matches the same digit written in the other script (Latin, or that numeral system's). On older v4 releases, use Latin digits in literal text when parsing with a non-Latin numeral system.
 
 ## Core tokens
 
