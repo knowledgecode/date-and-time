@@ -27,7 +27,7 @@ const fixCjsDefaultInterop = (): Plugin => ({
 const ts = () => {
   const plugins = [
     alias({ entries: [{ find: '@', replacement: resolve(dirname(fileURLToPath(import.meta.url)), 'src') }] }),
-    esbuild({ minify: false, target: 'es2021' }),
+    esbuild({ target: 'es2021' }),
     terser()
   ];
   const defaultExportPlugins = [...plugins, fixCjsDefaultInterop()];
@@ -60,33 +60,23 @@ const types = () => {
     name: 'cjs-dts-export-equals',
     renderChunk: (code) => code.replace(/export \{ (\w+) as default \};\n?$/, 'export = $1;\n')
   });
-  const cjsPlugins = [...plugins, cjsExportEquals()];
   const config = (input: string | Record<string, string>, outputDir: string) => ({
     input,
-    output: { dir: outputDir },
+    output: [
+      { dir: outputDir },
+      { dir: outputDir, entryFileNames: '[name].d.cts', plugins: [cjsExportEquals()] }
+    ],
     plugins
-  });
-  const cjsConfig = (input: string | Record<string, string>, outputDir: string) => ({
-    input,
-    output: { dir: outputDir, entryFileNames: '[name].d.cts' },
-    plugins: cjsPlugins
   });
 
   return [
     config('src/index.ts', 'dist'),
-    cjsConfig('src/index.ts', 'dist'),
     config('src/plugin.ts', 'dist'),
-    cjsConfig('src/plugin.ts', 'dist'),
     config('src/timezone.ts', 'dist'),
-    cjsConfig('src/timezone.ts', 'dist'),
     config(entries('src/numerals/**/*.ts'), 'dist'),
-    cjsConfig(entries('src/numerals/**/*.ts'), 'dist'),
     globSync('src/locales/**/*.ts').map(input => config(input, outputDir(input))),
-    globSync('src/locales/**/*.ts').map(input => cjsConfig(input, outputDir(input))),
     globSync('src/plugins/**/*.ts').map(input => config(input, outputDir(input))),
-    globSync('src/plugins/**/*.ts').map(input => cjsConfig(input, outputDir(input))),
-    config(entries('src/timezones/**/*.ts'), 'dist'),
-    cjsConfig(entries('src/timezones/**/*.ts'), 'dist')
+    config(entries('src/timezones/**/*.ts'), 'dist')
   ].flat();
 };
 
