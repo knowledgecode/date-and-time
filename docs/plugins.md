@@ -98,7 +98,7 @@ parse(
 
 ## microsecond
 
-This plugin adds tokens to the `Parser` for reading microseconds. Since the precision of JavaScript's Date type is milliseconds, these tokens are meaningless, but they can be used to skip that portion when the string you want to read contains microseconds.
+This plugin adds tokens to the `Parser` for reading microseconds. JavaScript's Date type has millisecond precision, so `SSSSSS`, `SSSSS`, and `SSSS` set the milliseconds and drop the extra digits, while `fff`, `ff`, and `f` only skip their digits. When the input has fewer digits than the token, it is read as if it had leading zeros: with `SSSSSS`, `123456` sets 123 milliseconds, but `123` is read as `000123` and sets 0.
 
 ### Parser
 
@@ -121,7 +121,7 @@ parse('12:34:56 123.456', 'HH:mm:ss SSS.fff', { plugins: [microsecond] });
 
 ## nanosecond
 
-This plugin adds tokens to the `Parser` for reading nanoseconds. Since the precision of JavaScript's Date type is milliseconds, these tokens are meaningless, but they can be used to skip that portion when the string you want to read contains nanoseconds.
+This plugin adds tokens to the `Parser` for reading nanoseconds. JavaScript's Date type has millisecond precision, so `SSSSSSSSS`, `SSSSSSSS`, and `SSSSSSS` set the milliseconds and drop the extra digits, while `FFF`, `FF`, and `F` only skip their digits. When the input has fewer digits than the token, it is read as if it had leading zeros: with `SSSSSSSSS`, `123456789` sets 123 milliseconds, but `123456` is read as `000123456` and sets 0.
 
 ### Parser
 
