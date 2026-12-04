@@ -19,12 +19,15 @@ export const toZoneName = (timeZone: TimeZone | string | undefined) => {
   return isTimeZone(timeZone) ? timeZone.zone_name : timeZone;
 };
 
+// Every IANA offset is under a day, so a local time a day or more past the Date range has no valid instant.
+const LOCAL_LIMIT = 8640000000000000 + 86400000;
+
 const getTimezoneOffset = (naiveUTC: number, zoneName: string): number => {
   const dtf = getDateTimeFormat(zoneName);
   const set = new Set<number>();
 
-  // formatToParts throws on an invalid time value, so a NaN input skips the search.
-  if (dtf && !Number.isNaN(naiveUTC)) {
+  // The range check also keeps NaN and Infinity, on which formatToParts throws, out of the search.
+  if (dtf && Math.abs(naiveUTC) < LOCAL_LIMIT) {
     // Try to find the correct offset by checking the current and previous days.
     for (let d = 0; d < 2; d++) {
       const time = naiveUTC - d * 86400 * 1000;

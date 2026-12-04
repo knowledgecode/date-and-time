@@ -20,7 +20,7 @@ export function format(dateObj: Date, arg: string | CompiledObject, options?: Fo
   const dateTime = zoneName ? new DateTime(dateObj, zoneName) : dateObj;
 
   // An invalid Date, or a zone name Intl does not recognize, leaves every date field NaN.
-  if (Number.isNaN(dateTime.getFullYear())) {
+  if (Number.isNaN(dateTime.getTime())) {
     return 'Invalid Date';
   }
 

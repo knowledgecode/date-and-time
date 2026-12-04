@@ -12,20 +12,41 @@ export interface DateTimeParts {
   timezoneOffset: number;
 }
 
+// The Gregorian calendar repeats every 400 years: 146097 days, a whole number of weeks.
+const CYCLE_DAYS = 146097;
+const DAY = 86400000;
+const CYCLE = CYCLE_DAYS * DAY;
+
 export const fromParts = (parts: DateTimeParts) => {
+  // Date.UTC() reads years 0-99 as 1900-1999 and gives NaN past the Date range, so it gets only the month
+  // within a 400-year cycle from January 2000; the whole cycles and the day are added as days.
+  const months = parts.year * 12 + Math.trunc(parts.month - 1) - 2000 * 12;
+  const rest = months % 4800;
+
   return Date.UTC(
-    parts.year,
-    parts.month - (parts.year < 100 ? 1900 * 12 + 1 : 1),
-    parts.day,
+    2000,
+    rest,
+    1,
     parts.hour,
     parts.minute,
     parts.second,
     parts.fractionalSecond + parts.timezoneOffset * 60000
-  );
+  ) + ((months - rest) / 4800 * CYCLE_DAYS + Math.trunc(parts.day) - 1) * DAY;
 };
 
+// The first instants of 1600-01-01 and 2400-01-01 UTC.
+const Y1600 = -11676096000000;
+const Y2400 = 13569465600000;
+
 export const dtfToParts = (dtf: Intl.DateTimeFormat, time: number): DateTimeParts => {
-  return dtf.formatToParts(time)
+  // The en-US year carries no sign, and formatToParts throws past the Date range, so a time outside
+  // 1600-2399 is moved by whole 400-year cycles, which keep the date, the weekday, and the zone rules:
+  // an earlier time into 1200-1599, still local mean time in every zone, and a later one into 2400-2799,
+  // where only the yearly daylight saving rules apply.
+  const cycles = time < Y1600
+    ? Math.ceil((Y1600 - CYCLE - time) / CYCLE)
+    : time >= Y2400 ? Math.ceil((Y2400 - time) / CYCLE) : 0;
+  const parts = dtf.formatToParts(time + cycles * CYCLE)
     .reduce((parts, { type, value }) => {
       switch (type) {
       case 'weekday':
@@ -54,6 +75,9 @@ export const dtfToParts = (dtf: Intl.DateTimeFormat, time: number): DateTimePart
       fractionalSecond: 0,
       timezoneOffset: 0
     });
+
+  parts.year -= cycles * 400;
+  return parts;
 };
 
 export const isUTC = (timeZone: unknown): timeZone is 'UTC' => {
@@ -78,10 +102,19 @@ export const toParts = (dateObj: Date, zoneName: string): DateTimeParts => {
   const time = dateObj.getTime();
   const dtf = getDateTimeFormat(zoneName);
 
-  // formatToParts throws on an invalid time value, so an invalid date or an unknown zone
-  // takes the UTC path with an invalid date, whose fields are all NaN.
+  // An invalid Date, or a zone name Intl does not recognize, leaves every date field NaN.
   if (!dtf || Number.isNaN(time)) {
-    return toParts(new Date(NaN), 'UTC');
+    return {
+      weekday: NaN,
+      year: NaN,
+      month: NaN,
+      day: NaN,
+      hour: NaN,
+      minute: NaN,
+      second: NaN,
+      fractionalSecond: NaN,
+      timezoneOffset: NaN
+    };
   }
 
   const parts = dtfToParts(dtf, time);
@@ -141,7 +174,7 @@ export class DateTime implements DateLike {
 
   constructor (dateObj: Date, zoneName: string) {
     this.parts = toParts(dateObj, zoneName);
-    this.time = dateObj.getTime();
+    this.time = this.parts.day && dateObj.getTime();
   }
 
   getFullYear () {

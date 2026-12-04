@@ -1018,6 +1018,20 @@ describe('timeZone Manila', () => {
   });
 });
 
+describe('edge cases', () => {
+  test('reads January 1, 0001 in Tokyo', () => {
+    expect(parse('0001-01-01', 'YYYY-MM-DD', { timeZone: 'Asia/Tokyo' })).toEqual(new Date('0000-12-31T14:41:01Z'));
+  });
+
+  test('reads January 1, 0001 in London', () => {
+    expect(parse('0001-01-01', 'YYYY-MM-DD', { timeZone: 'Europe/London' })).toEqual(new Date('0001-01-01T00:01:15Z'));
+  });
+
+  test('reads a summer date in 9999 in New York', () => {
+    expect(parse('9999-07-01 12:00', 'YYYY-MM-DD HH:mm', { timeZone: 'America/New_York' })).toEqual(new Date('9999-07-01T16:00:00Z'));
+  });
+});
+
 describe('hour tokens', () => {
   beforeAll(() => (process.env.TZ = 'UTC'));
 

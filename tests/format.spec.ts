@@ -861,6 +861,36 @@ describe('timeZone DST', () => {
   });
 });
 
+describe('edge cases', () => {
+  test('counts years before 1 the same way as UTC with a time zone', () => {
+    expect(format(new Date('-000005-06-01T00:00:00Z'), 'Y Z', { timeZone: 'Asia/Tokyo' })).toBe('-5 +0918');
+  });
+
+  test('counts December 31, 1 BCE as year 0 with a time zone', () => {
+    expect(format(new Date('0001-01-01T00:00:00Z'), 'Y-MM-DD HH:mm:ss Z', { timeZone: 'America/Los_Angeles' })).toBe('0-12-31 16:07:02 -0752');
+  });
+
+  test('counts January 1, 1 CE as year 1 with a time zone', () => {
+    expect(format(new Date('0000-12-31T23:59:59.999Z'), 'Y-MM-DD HH:mm:ss Z', { timeZone: 'Asia/Tokyo' })).toBe('1-01-01 09:18:58 +0918');
+  });
+
+  test('keeps local mean time before 1600 with a time zone', () => {
+    expect(format(new Date('1500-01-01T00:00:00Z'), 'Y-MM-DD HH:mm:ss Z', { timeZone: 'Asia/Tokyo' })).toBe('1500-01-01 09:18:59 +0918');
+  });
+
+  test('applies daylight saving time after 2400 with a time zone', () => {
+    expect(format(new Date('2425-07-01T00:00:00Z'), 'Y-MM-DD HH:mm Z', { timeZone: 'America/New_York' })).toBe('2425-06-30 20:00 -0400');
+  });
+
+  test('formats the maximum date with a time zone', () => {
+    expect(format(new Date(8640000000000000), 'Y-MM-DD HH:mm Z', { timeZone: 'Asia/Tokyo' })).toBe('275760-09-13 09:00 +0900');
+  });
+
+  test('formats the minimum date with a time zone', () => {
+    expect(format(new Date(-8640000000000000), 'Y-MM-DD HH:mm:ss Z', { timeZone: 'America/New_York' })).toBe('-271821-04-19 19:03:58 -0456');
+  });
+});
+
 describe('invalid input', () => {
   test('Invalid Date returns "Invalid Date"', () => {
     expect(format(new Date(NaN), 'YYYY-MM-DD HH:mm')).toBe('Invalid Date');
