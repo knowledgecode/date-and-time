@@ -17,56 +17,56 @@ import {
   Manila as manila
 } from '@/timezone.ts';
 
-test('YYYY', () => {
+test('YYYY: 0000 is invalid', () => {
   expect(Number.isNaN(parse('0000', 'YYYY').getTime())).toBe(true);
 });
 
-test('YYYY', () => {
+test('YYYY: 0001', () => {
   const now = new Date(0, -1899 * 12, 1);
   expect(parse('0001', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 0099', () => {
   const now = new Date(0, -1801 * 12, 1);
   expect(parse('0099', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 0100', () => {
   const now = new Date(100, 0, 1);
   expect(parse('0100', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 1899', () => {
   const now = new Date(1899, 0, 1);
   expect(parse('1899', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 1900', () => {
   const now = new Date(1900, 0, 1);
   expect(parse('1900', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 1969', () => {
   const now = new Date(1969, 0, 1);
   expect(parse('1969', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 1970', () => {
   const now = new Date(1970, 0, 1);
   expect(parse('1970', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 1999', () => {
   const now = new Date(1999, 0, 1);
   expect(parse('1999', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 2000', () => {
   const now = new Date(2000, 0, 1);
   expect(parse('2000', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 9999', () => {
   const now = new Date(9999, 0, 1);
   expect(parse('9999', 'YYYY')).toEqual(now);
 });

@@ -39,8 +39,8 @@ test('One millisecond after 2:00 AM on February 10, 2024', () => {
 });
 
 test('One millisecond after 3:00 AM on February 10, 2024', () => {
-  const date1 = new Date(Date.UTC(2024, 1, 10, 10, 0, 0, 0));
-  const date2 = new Date(Date.UTC(2024, 1, 10, 10, 0, 0, 1));
+  const date1 = new Date(Date.UTC(2024, 1, 10, 11, 0, 0, 0));
+  const date2 = new Date(Date.UTC(2024, 1, 10, 11, 0, 0, 1));
 
   expect(addMilliseconds(date1, 1)).toEqual(date2);
 });
