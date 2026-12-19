@@ -673,6 +673,25 @@ describe('options', () => {
       .toEqual(new Date(1970, 0, 1, 17));
   });
 
+  test('defaultDate: Y is a Gregorian year with calendar: buddhist', () => {
+    expect(parse('03-15', 'MM-DD', { calendar: 'buddhist', defaultDate: { Y: 2024 } }))
+      .toEqual(new Date(2024, 2, 15));
+  });
+
+  test('defaultDate: a fractional month is truncated in every year', () => {
+    expect(parse('30', 'DD', { defaultDate: { Y: 5, M: 1.5 }, timeZone: 'UTC' }))
+      .toEqual(new Date('0005-01-30T00:00:00Z'));
+    expect(parse('30', 'DD', { defaultDate: { Y: 2005, M: 1.5 }, timeZone: 'UTC' }))
+      .toEqual(new Date('2005-01-30T00:00:00Z'));
+  });
+
+  test('defaultDate: a fractional minute is truncated with and without an offset', () => {
+    expect(parse('12', 'HH', { defaultDate: { Y: 2024, m: 1.5 }, timeZone: 'UTC' }))
+      .toEqual(new Date('2024-01-01T12:01:00Z'));
+    expect(parse('12', 'HH', { defaultDate: { Y: 2024, m: 1.5, Z: -540 } }))
+      .toEqual(new Date('2024-01-01T03:01:00Z'));
+  });
+
   test('defaultDate: calendar: buddhist interaction', () => {
     expect(parse('2567-03-15', 'YYYY-MM-DD', { calendar: 'buddhist' }))
       .toEqual(new Date(2024, 2, 15));

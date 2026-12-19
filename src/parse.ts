@@ -38,10 +38,12 @@ export function parse(dateString: string, arg: string | CompiledObject, options?
 
   return convert(
     year,
-    (pr.M ?? base.M) - (year < 100 ? 1900 * 12 : 0),
+    // Drop a fraction before the shift, which makes the month negative and would round it up.
+    Math.trunc(pr.M ?? base.M) - (year < 100 ? 1900 * 12 : 0),
     pr.D ?? base.D,
     hour24 < 0 ? (pr.A ?? base.A ?? 0) * 12 + (pr.h ?? base.h ?? 0) % 12 : hour24 % 24,
-    (pr.m ?? base.m) + (offset ?? 0),
+    // Drop a fraction before adding the offset, which can make the minutes negative and would round it up.
+    Math.trunc(pr.m ?? base.m) + (offset ?? 0),
     pr.s ?? base.s,
     pr.S ?? base.S,
     typeof offset === 'number' ? 'UTC' : toZoneName(options?.timeZone)
