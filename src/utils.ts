@@ -1,10 +1,10 @@
 /**
  * Determines if the specified year is a leap year.
  * @param year - The gregorian year to check for leap year status (1-9999)
- * @returns True if the year is a leap year, false otherwise
+ * @returns True if the year is a leap year, false otherwise, including when the year is NaN
  */
 export const isLeapYear = (year: number) => {
-  return (!(year % 4) && !!(year % 100)) || !(year % 400);
+  return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
 };
 
 /**

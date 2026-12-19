@@ -9,6 +9,11 @@ test('isLeapYear', () => {
   expect(isLeapYear(2025)).toBe(false);
 });
 
+test('isLeapYear returns false for the year of an invalid date', () => {
+  expect(isLeapYear(NaN)).toBe(false);
+  expect(isLeapYear(new Date(NaN).getFullYear())).toBe(false);
+});
+
 test('isSameDay', () => {
   const date1 = new Date(2025, 6, 18, 0, 0, 0, 0);
   const date2 = new Date(2025, 6, 18, 23, 59, 59, 999);

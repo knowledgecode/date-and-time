@@ -253,6 +253,17 @@ isSameDay(new Date(NaN), new Date(NaN));
 // => false (true in 4.8.0 and earlier)
 ```
 
+### isLeapYear
+
+The year of an Invalid Date is no longer treated as a leap year. In `3.x`, and in `4.x` up to 4.9.0, `isLeapYear` returned `true` for `NaN` and for infinite values. Later releases return `false`:
+
+```typescript
+import { isLeapYear } from 'date-and-time';
+
+isLeapYear(new Date(NaN).getFullYear());
+// => false (true in 4.9.0 and earlier)
+```
+
 ## Locale
 
 The method for switching locales has changed. Previously, the locale used throughout the library was switched, but now it is specified as a function argument. Below is a code example for the `format` function.

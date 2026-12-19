@@ -95,7 +95,8 @@ The common cases are below. Read [references/api-mapping.md](references/api-mapp
 | `date.subtract(a, b).toDays()` | `subtract(b, a).toDays().value` (arguments reversed, result is an object) |
 | `date.timeSpan(a, b).toDays(fmt)` | `subtract(b, a).toDays().format(fmt)` |
 | `date.isValid(date.preparse(s, fmt))` | `isValid(s, fmt)` |
-| `date.addHours` `addMinutes` `addSeconds` `addMilliseconds`, `isLeapYear`, `compile` | unchanged apart from the import |
+| `date.addHours` `addMinutes` `addSeconds` `addMilliseconds`, `compile` | unchanged apart from the import |
+| `date.isLeapYear(y)` | `isLeapYear(y)`. See Silent breakages for non-finite values. |
 | `date.isSameDay(a, b)` | `isSameDay(a, b)`; two Invalid Dates give `false`, where v3 and older v4 releases gave `true` (`isSameDay(new Date(NaN), new Date(NaN))` shows which the installed release does) |
 
 ### 5. Locale, plugin, extend
@@ -165,6 +166,7 @@ What raises an error, and where. "Checker" means `tsc` on a TypeScript project, 
 | Locale text changed, `preparse` result shape changed | not caught | different text or fields |
 | Input that ends before the pattern does (`'2025-08'` for `'YYYY-MM-DD'`) | not caught | `Invalid Date` or `false`, where v3 filled in the missing components |
 | `isSameDay` with two Invalid Dates | not caught | `false`, where v3 and older v4 releases returned `true` |
+| `isLeapYear` with `NaN` (the year of an Invalid Date) or an infinite value | not caught | `false`, where v3 and older v4 releases returned `true` |
 
 Details:
 

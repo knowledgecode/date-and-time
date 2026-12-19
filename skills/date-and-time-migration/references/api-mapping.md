@@ -138,4 +138,4 @@ The first argument is now the earlier date. The `timespan` plugin no longer exis
 
 ## New helpers
 
-`getDaysInMonth`, `getISOWeek`, and `getISOWeekYear` are new. `isLeapYear` is unchanged. `isSameDay` is unchanged except for two Invalid Dates: v3 and older v4 releases return `true` for them, and newer v4 releases return `false`. Run `isSameDay(new Date(NaN), new Date(NaN))` against the installed release to see which applies.
+`getDaysInMonth`, `getISOWeek`, and `getISOWeekYear` are new. `isLeapYear` is unchanged except for `NaN`, the year of an Invalid Date, and infinite values, and `isSameDay` is unchanged except for two Invalid Dates: v3 and older v4 releases return `true` for them, and newer v4 releases return `false`. The two functions changed in different releases, so run both `isLeapYear(NaN)` and `isSameDay(new Date(NaN), new Date(NaN))` against the installed release to see which applies.
