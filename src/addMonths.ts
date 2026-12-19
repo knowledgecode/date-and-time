@@ -1,11 +1,12 @@
 import { toParts, fromParts, isUTC } from './datetime.ts';
+import { getDaysInMonth } from './utils.ts';
 import { createTimezoneDate, toZoneName } from './zone.ts';
 import type { TimeZone } from './zone.ts';
 
 // Returns the last day of a month given as a 0-based index that may fall outside 0-11.
-// The Gregorian calendar repeats every 400 years (4800 months), so folding the month into
-// 1600-2399 keeps Date.UTC() clear of its 0-99 year mapping and of the edges of the Date range.
-const getLastDay = (year: number, month: number) => new Date(Date.UTC(2000, (year * 12 + month) % 4800 + 1, 0)).getUTCDate();
+// The Gregorian calendar repeats every 400 years (4800 months), so folding the month
+// keeps getDaysInMonth() within the Date range however far the month is.
+const getLastDay = (year: number, month: number) => getDaysInMonth(year, month % 4800 + 1);
 
 /**
  * Adds the specified number of months to a Date object.
