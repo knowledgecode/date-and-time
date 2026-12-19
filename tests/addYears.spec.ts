@@ -343,6 +343,18 @@ describe('Edge cases', () => {
   });
 });
 
+describe('Zero years', () => {
+  beforeAll(() => (process.env.TZ = 'America/New_York'));
+
+  test('Keeps the second occurrence of a repeated hour', () => {
+    // 1:30 AM EST on November 2, 2025, an hour after 1:30 AM EDT
+    const date = new Date('2025-11-02T06:30:00Z');
+
+    expect(addYears(date, 0)).toEqual(date);
+    expect(addYears(date, 0, 'America/New_York')).toEqual(date);
+  });
+});
+
 describe('Invalid input', () => {
   test('Invalid Date with a time zone', () => {
     expect(addYears(new Date(NaN), 1, 'America/Los_Angeles').getTime()).toBeNaN();

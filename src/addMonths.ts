@@ -1,4 +1,5 @@
 import { toParts, fromParts, isUTC } from './datetime.ts';
+import { getDateTimeFormat } from './dtf.ts';
 import { getDaysInMonth } from './utils.ts';
 import { createTimezoneDate, toZoneName } from './zone.ts';
 import type { TimeZone } from './zone.ts';
@@ -17,6 +18,11 @@ const getLastDay = (year: number, month: number) => getDaysInMonth(year, month %
  */
 export function addMonths(dateObj: Date, months: number, timeZone?: TimeZone | string) {
   const zoneName = toZoneName(timeZone);
+
+  // Adding zero must not move the second occurrence of a repeated hour to the first.
+  if (months === 0 && (!zoneName || getDateTimeFormat(zoneName))) {
+    return new Date(dateObj.getTime());
+  }
 
   if (!zoneName || isUTC(zoneName)) {
     const d = new Date(dateObj.getTime());

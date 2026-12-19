@@ -360,6 +360,31 @@ describe('Edge cases', () => {
   });
 });
 
+describe('Zero days', () => {
+  beforeAll(() => (process.env.TZ = 'America/New_York'));
+
+  test('Keeps the second occurrence of a repeated hour', () => {
+    // 1:30 AM EST on November 2, 2025, an hour after 1:30 AM EDT
+    const date = new Date('2025-11-02T06:30:00Z');
+
+    expect(addDays(date, 0)).toEqual(date);
+    expect(addDays(date, 0, 'America/New_York')).toEqual(date);
+  });
+
+  test('Returns a new Date object', () => {
+    const date = new Date(0);
+
+    expect(addDays(date, 0)).not.toBe(date);
+    expect(addDays(date, 0, 'America/New_York')).not.toBe(date);
+  });
+
+  test('Returns an invalid date for an invalid date or an unknown time zone', () => {
+    expect(addDays(new Date(NaN), 0).getTime()).toBeNaN();
+    expect(addDays(new Date(NaN), 0, 'America/New_York').getTime()).toBeNaN();
+    expect(addDays(new Date(0), 0, 'Invalid/Zone').getTime()).toBeNaN();
+  });
+});
+
 describe('Invalid input', () => {
   test('Invalid Date with a time zone', () => {
     expect(addDays(new Date(NaN), 1, 'America/Los_Angeles').getTime()).toBeNaN();
