@@ -9,11 +9,8 @@ const list = {
     ['tammikuu', 'helmikuu', 'maaliskuu', 'huhtikuu', 'toukokuu', 'kesäkuu', 'heinäkuu', 'elokuu', 'syyskuu', 'lokakuu', 'marraskuu', 'joulukuu'],
     ['tammikuuta', 'helmikuuta', 'maaliskuuta', 'huhtikuuta', 'toukokuuta', 'kesäkuuta', 'heinäkuuta', 'elokuuta', 'syyskuuta', 'lokakuuta', 'marraskuuta', 'joulukuuta']
   ],
-  MMM: [
-    ['tammi', 'helmi', 'maalis', 'huhti', 'touko', 'kesä', 'heinä', 'elo', 'syys', 'loka', 'marras', 'joulu'],
-    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
-  ],
-  dddd: ['sunnuntai', 'maanantaina', 'tiistaina', 'keskiviikkona', 'torstaina', 'perjantaina', 'lauantaina'],
+  MMM: ['tammi', 'helmi', 'maalis', 'huhti', 'touko', 'kesä', 'heinä', 'elo', 'syys', 'loka', 'marras', 'joulu'],
+  dddd: ['sunnuntai', 'maanantai', 'tiistai', 'keskiviikko', 'torstai', 'perjantai', 'lauantai'],
   ddd: ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'],
   dd: ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'],
   A: ['ap.', 'ip.'],
@@ -28,9 +25,9 @@ export default new class implements Locale {
   }
 
   getMonthList (options: LocaleOptions) {
-    return (options.style === 'long'
-      ? list.MMMM
-      : list.MMM)[options.compiledObj.findIndex(token => /^D+$/.test(token)) < 0 ? 0 : 1];
+    return options.style === 'long'
+      ? list.MMMM[+options.compiledObj.some(token => /^D+$/.test(token))]
+      : list.MMM;
   }
 
   getDayOfWeekList (options: LocaleOptions) {

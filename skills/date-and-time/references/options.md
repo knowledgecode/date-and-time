@@ -95,7 +95,7 @@ format(date, 'YYYY年M月D日(ddd)', { locale: ja });   // 2025年8月23日(土)
 Locale codes: ar az bn cs da de el en es fa fi fr he hi hu id it ja ko ms my nl no pl pt-BR pt-PT ro ru rw sr-Cyrl sr-Latn sv ta th tr uk uz-Cyrl uz-Latn vi zh-Hans zh-Hant
 
 - Portuguese, Serbian, Uzbek, and Chinese are split by region or script: there is no bare `pt`, `sr`, `uz`, `zh-cn`, or `zh-tw`.
-- Month names are locale data. In `ja`, `MMMM` and `MMM` give the bare number (`8`, not `8月`), so add the unit yourself: `'M月'`.
+- Month names are locale data. In `ja`, `MMMM` and `MMM` give the bare number (`8`, not `8月`), so add the unit yourself: `'M月'`. On older v4 releases, `MMM` gives a number in `pt-PT`, and in `fi` when the pattern has a day token, and gives the full name in `cs` when it has none; newer ones always give the abbreviated name. To read a string that holds one of those older forms, use `MM` for `pt-PT`, `M` for `fi`, and `MMMM` for `cs`.
 
 ## Numerals
 
