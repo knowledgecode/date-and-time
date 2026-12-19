@@ -67,7 +67,7 @@ interface ParsedComponents {
 }
 ```
 
-`defaultDate.Z` takes precedence over `timeZone`.
+`defaultDate.Z` takes precedence over `timeZone`. `defaultDate.Y` is a Gregorian year even with `calendar: 'buddhist'`, because only a year read from the input is converted: for the Buddhist year 2567, set `Y: 2024`.
 
 ```typescript
 parse('12:30', 'HH:mm', { defaultDate: { Y: 2024, M: 3, D: 15 } });   // 2024-03-15 12:30 local

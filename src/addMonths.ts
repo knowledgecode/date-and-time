@@ -12,7 +12,7 @@ const getLastDay = (year: number, month: number) => getDaysInMonth(year, month %
 /**
  * Adds the specified number of months to a Date object.
  * @param dateObj - The Date object to modify
- * @param months - The number of months to add
+ * @param months - The number of months to add, as an integer
  * @param [timeZone] - Optional time zone object, an IANA timezone name or 'UTC' to use Coordinated Universal Time.
  * @returns A new Date object with the specified number of months added, or an invalid date if the date or the time zone is invalid
  */

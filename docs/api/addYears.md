@@ -12,11 +12,11 @@ addYears(dateObj, years[, timeZone])
 
 ### Parameters
 
-| Parameter  | Type                 | Required | Description                                              |
-|------------|----------------------|----------|----------------------------------------------------------|
-| `dateObj`  | `Date`               | Yes      | The base Date object                                     |
-| `years`    | `number`             | Yes      | Number of years to add (positive) or subtract (negative) |
-| `timeZone` | `TimeZone \| string` | No       | Timezone for the calculation                             |
+| Parameter  | Type                 | Required | Description                                                             |
+|------------|----------------------|----------|-------------------------------------------------------------------------|
+| `dateObj`  | `Date`               | Yes      | The base Date object                                                    |
+| `years`    | `number`             | Yes      | Number of years to add (positive) or subtract (negative), as an integer |
+| `timeZone` | `TimeZone \| string` | No       | Timezone for the calculation                                            |
 
 ### Returns
 

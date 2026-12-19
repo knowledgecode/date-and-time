@@ -35,6 +35,8 @@ Bundled plugins: day-of-week microsecond nanosecond ordinal quarter timestamp tw
 | `week` | `formatter` | `W` `WW` `G` `GG` `GGGG` | ISO week number and ISO week year |
 | `zonename` | `formatter` | `z` `zz` | Short and long timezone names (English) |
 
+`z` and `zz` print an empty string when the runtime has no English name for the zone on that date. This covers zones such as `Etc/GMT+5`, and other zones in some periods, such as `Europe/London` in July 1970.
+
 Several plugins can be combined: `{ plugins: [ordinal, zonename] }`.
 
 ## A one-off token
