@@ -1,6 +1,6 @@
 # Token reference
 
-Patterns for `format`, `parse`, `isValid`, `preparse`, and `transform` are built from the tokens below. Text in square brackets is literal. Any other character that is not a token is copied as-is when formatting, and must match exactly when parsing. One exception applies to digits: with a `numeral` other than `latn`, a digit in literal text, bracketed or not, also matches the same digit written in the other script (Latin, or that numeral system's). On older v4 releases, use Latin digits in literal text when parsing with a non-Latin numeral system.
+Patterns for `format`, `parse`, `isValid`, `preparse`, and `transform` are built from the tokens below. Text in square brackets is literal. Any other character that is not a token is copied as-is when formatting, and must match exactly when parsing. Always enclose literal ASCII letters in brackets, even a single one (`[T]`, not `T`). Outside them, a run of the same letter that is not a token, such as `TT`, is printed as-is but never matches when parsing; a single one, such as `T`, may match the same letter in the input, so a successful parse does not prove the pattern right. One exception to the exact match applies to digits: with a `numeral` other than `latn`, a digit in literal text, bracketed or not, also matches the same digit written in the other script (Latin, or that numeral system's). On older v4 releases, use Latin digits in literal text when parsing with a non-Latin numeral system.
 
 ## Core tokens
 
@@ -42,7 +42,7 @@ Month names, weekday names, and AM/PM text come from the `locale` option (Englis
 
 ## Plugin tokens
 
-Each token works only when its plugin is passed in `plugins` (see [plugins.md](plugins.md)). Without the plugin, format prints the token as literal text, and parse fails.
+Each token works only when its plugin is passed in `plugins` (see [plugins.md](plugins.md)). Without the plugin, the function in the Side column treats the letters of the token as unbracketed literal text (see the top of this file): format prints them as-is, and parse never reads the value the token stands for.
 
 | Token | Meaning | Examples | Plugin | Side |
 |-------|---------|----------|--------|------|

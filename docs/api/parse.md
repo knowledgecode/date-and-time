@@ -345,6 +345,8 @@ interface ParsedComponents {
 
 **Note**: If `defaultDate.Z` is set, it takes precedence over the `timeZone` option. `Z` is in minutes, using the same sign convention as the `Z` / `ZZ` format tokens (e.g., UTC+9 = `-540`).
 
+**Note**: `defaultDate.Y` is a Gregorian year even when the `calendar` option is `'buddhist'`, because only a year read from the input is converted. For the Buddhist year 2567, set `Y: 2024`.
+
 ```typescript
 import { parse } from 'date-and-time';
 
@@ -546,6 +548,8 @@ parse('Report generated on 2025/08/23 at 14:30', '[Report generated on] YYYY/MM/
 parse('[2025-08-23 14:30:45]', '\\[YYYY-MM-DD HH:mm:ss\\]');
 // => Sat Aug 23 2025 14:30:45 GMT-0700
 ```
+
+Always enclose literal ASCII letters in brackets, even a single one: write `[T]`, not `T`. Outside brackets, a run of the same letter that is not a token, such as `TT`, never matches, although `format()` prints it as is. A single one, such as `T`, may match the same letter in the input, but do not rely on it.
 
 ### Wildcard Parsing
 

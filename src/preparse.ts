@@ -117,6 +117,5 @@ export function preparse(dateString: string, arg: string | CompiledObject, optio
     pr._mismatch = true;
   }
   pr._length = input.length;
-  // Breaking change: 12-hour to 24-hour conversion is no longer performed here; values are preserved as read.
   return pr;
 }

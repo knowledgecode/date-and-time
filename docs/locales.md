@@ -21,8 +21,8 @@ format(date, 'ddd, D MMM', { locale: es });
 
 Some languages use a different form of the month name after a day number. These locales switch to that form when the format string contains a day token (`D` or `DD`), in both `format()` and `parse()`:
 
-- `cs`, `fi`, `ru` - both `MMMM` and `MMM`
-- `el`, `pl`, `uk` - `MMMM` only
+- `ru` - both `MMMM` and `MMM`
+- `cs`, `el`, `fi`, `pl`, `uk` - `MMMM` only
 
 ```typescript
 import { format } from 'date-and-time';
@@ -63,6 +63,8 @@ import bn from 'date-and-time/locales/bn';
 import cs from 'date-and-time/locales/cs';
 ```
 
+`MMM` gives the abbreviated month name, such as `bře` for March. In versions 4.0.0 through 4.9.0, it gave the full name, such as `březen`, when the format string had no day token. `parse()` no longer reads those strings with `MMM`; use `MMMM` instead.
+
 ### da (Danish)
 
 ```typescript
@@ -99,11 +101,17 @@ import es from 'date-and-time/locales/es';
 import fa from 'date-and-time/locales/fa';
 ```
 
+`MMMM` and `MMM` give the Persian names of the Gregorian months, such as `مارس` for March. In versions 4.0.0 through 4.9.0, they gave month names of the Iranian calendar, such as `اسفند`, which do not fit a Gregorian date. `parse()` no longer reads strings written with those names.
+
 ### fi (Finnish)
 
 ```typescript
 import fi from 'date-and-time/locales/fi';
 ```
+
+`dddd` gives the basic form of the weekday name, such as `maanantai` for Monday. In 4.9.0 and earlier, every day except Sunday used the form meaning "on that weekday", such as `maanantaina` ("on Monday"). The `day-of-week` plugin no longer reads those names.
+
+`MMM` gives the abbreviated month name, such as `maalis` for March. In versions 4.0.0 through 4.9.0, it gave the month number, such as `3`, when the format string had a day token. `parse()` no longer reads those strings with `MMM`; use `M` instead.
 
 ### fr (French)
 
@@ -194,6 +202,8 @@ import ptBR from 'date-and-time/locales/pt-BR';
 ```typescript
 import ptPT from 'date-and-time/locales/pt-PT';
 ```
+
+`MMM` gives the abbreviated month name, such as `mar.` for March. In versions 4.0.0 through 4.9.0, it gave the two-digit month number, such as `03`. `parse()` no longer reads those strings with `MMM`; use `MM` instead.
 
 ### ro (Romanian)
 

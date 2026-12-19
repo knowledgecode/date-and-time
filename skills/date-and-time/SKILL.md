@@ -96,7 +96,7 @@ Anything else (weekday names, `AA`/`a`/`aa`, `Y`, `YY`, `SS`/`S`, plugin tokens,
 - Timezones are IANA strings in `timeZone` (`'Asia/Tokyo'`); `'UTC'` is the fast path. The `date-and-time/timezone` and `date-and-time/timezones/*` imports and the `FormatterPlugin` / `ParserPlugin` types still work but are deprecated and will be removed in the next major version. Do not generate them.
 - A token outside the core set needs a plugin. Without one, format prints it literally instead of failing: `format(date, 'HH:mm z')` gives `23:30 z`. See [references/plugins.md](references/plugins.md).
 - `subtract(from, to)` is `to - from`, so `subtract(monday, friday)` is positive. Values may be fractional or negative.
-- `addYears`, `addMonths`, and `addDays` take an optional timeZone so that day boundaries follow that zone. The hour, minute, second, and millisecond adders add absolute time and take none. Every add function returns a new `Date` and leaves its input untouched.
+- `addYears`, `addMonths`, and `addDays` take an integer amount, and an optional timeZone so that day boundaries follow that zone. The hour, minute, second, and millisecond adders add absolute time and take none. Every add function returns a new `Date` and leaves its input untouched.
 - For a pattern used many times, call `compile(pattern)` once and pass the result in place of the string.
 - `FormatterOptions` and `ParserOptions` are not exported. Derive them with `Parameters<typeof format>[2]` and `Parameters<typeof parse>[2]`.
 

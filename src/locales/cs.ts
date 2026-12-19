@@ -9,10 +9,7 @@ const list = {
     ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'],
     ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince']
   ],
-  MMM: [
-    ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'],
-    ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro']
-  ],
+  MMM: ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'],
   dddd: ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'],
   ddd: ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'],
   dd: ['N', 'P', 'Ú', 'S', 'Č', 'P', 'S'],
@@ -28,9 +25,9 @@ export default new class implements Locale {
   }
 
   getMonthList (options: LocaleOptions) {
-    return (options.style === 'long'
-      ? list.MMMM
-      : list.MMM)[options.compiledObj.findIndex(token => /^D+$/.test(token)) < 0 ? 0 : 1];
+    return options.style === 'long'
+      ? list.MMMM[+options.compiledObj.some(token => /^D+$/.test(token))]
+      : list.MMM;
   }
 
   getDayOfWeekList (options: LocaleOptions) {

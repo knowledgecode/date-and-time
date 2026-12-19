@@ -158,15 +158,17 @@ export const exec = (re: RegExp, str: string, token?: ParserToken) => {
  * @returns ParseResult with the index of the longest matching string at the start position
  */
 export const find = (array: string[], str: string, options: ParserPluginOptions, token?: ParserToken): ParseResult => {
-  const [array2, str2] = options.ignoreCase ? (() => {
+  if (options.ignoreCase) {
     const locale = options.locale.getLocale();
     // Upper-casing first applies the locale's own case rules, such as Greek capitals dropping the tonos,
     // so a name matches however the input is capitalized.
     const fold = (s: string) => s.toLocaleUpperCase(locale).toLocaleLowerCase(locale);
-    return [array.map(fold), fold(str)];
-  })() : [array, str];
 
-  return array2.reduce((result, item, value) => item.length > result.length && str2.startsWith(item)
+    array = array.map(fold);
+    str = fold(str);
+  }
+
+  return array.reduce((result, item, value) => item.length > result.length && str.startsWith(item)
     ? { value, length: item.length, token }
     : result,
   { value: -1, length: 0, token });

@@ -4,8 +4,7 @@ import esbuild from 'rollup-plugin-esbuild';
 import terser from '@rollup/plugin-terser';
 import { dts } from 'rollup-plugin-dts';
 import { globSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
 const outputDir = (input: string) => input.replace(/^src/, 'dist').replace(/\/[^/]*$/, '');
 const replacePath = (input: string) => input.replace(/(^src\/|\.ts$)/g, '');
@@ -24,60 +23,47 @@ const fixCjsDefaultInterop = (): Plugin => ({
   }
 });
 
+const src = alias({ entries: [{ find: '@', replacement: resolve(import.meta.dirname, 'src') }] });
+
+// Each entry: the input, its output directory, and whether the modules have a default export.
+const inputs: [input: string | Record<string, string>, dir: string, hasDefault?: boolean][] = [
+  ['src/index.ts', 'dist'],
+  ['src/plugin.ts', 'dist'],
+  ['src/timezone.ts', 'dist'],
+  [entries('src/numerals/**/*.ts'), 'dist', true],
+  ...globSync('src/locales/**/*.ts').map((input): [string, string, boolean] => [input, outputDir(input), true]),
+  ...globSync('src/plugins/**/*.ts').map((input): [string, string] => [input, outputDir(input)]),
+  [entries('src/timezones/**/*.ts'), 'dist', true]
+];
+
 const ts = () => {
-  const plugins = [
-    alias({ entries: [{ find: '@', replacement: resolve(dirname(fileURLToPath(import.meta.url)), 'src') }] }),
-    esbuild({ target: 'es2021' }),
-    terser()
-  ];
-  const defaultExportPlugins = [...plugins, fixCjsDefaultInterop()];
-  const config = (input: string | Record<string, string>, outputDir: string, entryPlugins = plugins) => ({
+  const plugins = [src, esbuild({ target: 'es2021' }), terser()];
+
+  return inputs.map(([input, dir, hasDefault]) => ({
     input,
     output: [
-      { dir: outputDir, format: 'es' },
-      { dir: outputDir, format: 'cjs', entryFileNames: '[name].cjs' }
+      { dir, format: 'es' },
+      { dir, format: 'cjs', entryFileNames: '[name].cjs' }
     ],
-    plugins: entryPlugins
-  });
-
-  return [
-    config('src/index.ts', 'dist'),
-    config('src/plugin.ts', 'dist'),
-    config('src/timezone.ts', 'dist'),
-    config(entries('src/numerals/**/*.ts'), 'dist', defaultExportPlugins),
-    globSync('src/locales/**/*.ts').map(input => config(input, outputDir(input), defaultExportPlugins)),
-    globSync('src/plugins/**/*.ts').map(input => config(input, outputDir(input))),
-    config(entries('src/timezones/**/*.ts'), 'dist', defaultExportPlugins)
-  ].flat();
+    plugins: hasDefault ? [...plugins, fixCjsDefaultInterop()] : plugins
+  }));
 };
 
 const types = () => {
-  const plugins = [
-    alias({ entries: [{ find: '@', replacement: resolve(dirname(fileURLToPath(import.meta.url)), 'src') }] }),
-    dts()
-  ];
+  const plugins = [src, dts()];
   const cjsExportEquals = (): Plugin => ({
     name: 'cjs-dts-export-equals',
     renderChunk: (code) => code.replace(/export \{ (\w+) as default \};\n?$/, 'export = $1;\n')
   });
-  const config = (input: string | Record<string, string>, outputDir: string) => ({
+
+  return inputs.map(([input, dir]) => ({
     input,
     output: [
-      { dir: outputDir },
-      { dir: outputDir, entryFileNames: '[name].d.cts', plugins: [cjsExportEquals()] }
+      { dir },
+      { dir, entryFileNames: '[name].d.cts', plugins: [cjsExportEquals()] }
     ],
     plugins
-  });
-
-  return [
-    config('src/index.ts', 'dist'),
-    config('src/plugin.ts', 'dist'),
-    config('src/timezone.ts', 'dist'),
-    config(entries('src/numerals/**/*.ts'), 'dist'),
-    globSync('src/locales/**/*.ts').map(input => config(input, outputDir(input))),
-    globSync('src/plugins/**/*.ts').map(input => config(input, outputDir(input))),
-    config(entries('src/timezones/**/*.ts'), 'dist')
-  ].flat();
+  }));
 };
 
 export default (args: Record<string, string>) => {

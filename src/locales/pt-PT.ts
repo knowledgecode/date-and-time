@@ -6,7 +6,7 @@ import type { Locale, LocaleOptions } from '@/locale.ts';
 
 const list = {
   MMMM: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
-  MMM: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'],
+  MMM: ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'],
   dddd: ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'],
   ddd: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
   dd: ['Do', '2ª', '3ª', '4ª', '5ª', '6ª', 'Sa'],

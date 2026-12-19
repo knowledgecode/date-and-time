@@ -110,6 +110,28 @@ describe('Local Time', () => {
 
     expect(addDays(date1, 1)).toEqual(date2);
   });
+
+  test('One day after 1:00 AM on March 9, 2024', () => {
+    const date1 = new Date(Date.UTC(2024, 2, 9, 9));
+    const date2 = new Date(Date.UTC(2024, 2, 10, 9));
+
+    expect(addDays(date1, 1)).toEqual(date2);
+  });
+
+  // 2:00 AM on March 10 is skipped, so the result is 3:00 AM PDT.
+  test('One day after 2:00 AM on March 9, 2024', () => {
+    const date1 = new Date(Date.UTC(2024, 2, 9, 10));
+    const date2 = new Date(Date.UTC(2024, 2, 10, 10));
+
+    expect(addDays(date1, 1)).toEqual(date2);
+  });
+
+  test('One day after 3:00 AM on March 9, 2024', () => {
+    const date1 = new Date(Date.UTC(2024, 2, 9, 11));
+    const date2 = new Date(Date.UTC(2024, 2, 10, 10));
+
+    expect(addDays(date1, 1)).toEqual(date2);
+  });
 });
 
 describe('UTC Time', () => {
@@ -335,6 +357,28 @@ describe('America/Los_Angeles', () => {
 
     expect(addDays(date1, 1, Los_Angeles)).toEqual(date2);
   });
+
+  test('One day after 1:00 AM on March 9, 2024', () => {
+    const date1 = new Date(Date.UTC(2024, 2, 9, 9));
+    const date2 = new Date(Date.UTC(2024, 2, 10, 9));
+
+    expect(addDays(date1, 1, Los_Angeles)).toEqual(date2);
+  });
+
+  // 2:00 AM on March 10 is skipped, so the result is 3:00 AM PDT.
+  test('One day after 2:00 AM on March 9, 2024', () => {
+    const date1 = new Date(Date.UTC(2024, 2, 9, 10));
+    const date2 = new Date(Date.UTC(2024, 2, 10, 10));
+
+    expect(addDays(date1, 1, Los_Angeles)).toEqual(date2);
+  });
+
+  test('One day after 3:00 AM on March 9, 2024', () => {
+    const date1 = new Date(Date.UTC(2024, 2, 9, 11));
+    const date2 = new Date(Date.UTC(2024, 2, 10, 10));
+
+    expect(addDays(date1, 1, Los_Angeles)).toEqual(date2);
+  });
 });
 
 describe('Edge cases', () => {
@@ -357,6 +401,31 @@ describe('Edge cases', () => {
   test('Returns an invalid date for an infinite number of days with a time zone', () => {
     expect(addDays(new Date(0), Infinity, 'Asia/Tokyo').getTime()).toBeNaN();
     expect(addDays(new Date(0), -Infinity, 'Asia/Tokyo').getTime()).toBeNaN();
+  });
+});
+
+describe('Zero days', () => {
+  beforeAll(() => (process.env.TZ = 'America/New_York'));
+
+  test('Keeps the second occurrence of a repeated hour', () => {
+    // 1:30 AM EST on November 2, 2025, an hour after 1:30 AM EDT
+    const date = new Date('2025-11-02T06:30:00Z');
+
+    expect(addDays(date, 0)).toEqual(date);
+    expect(addDays(date, 0, 'America/New_York')).toEqual(date);
+  });
+
+  test('Returns a new Date object', () => {
+    const date = new Date(0);
+
+    expect(addDays(date, 0)).not.toBe(date);
+    expect(addDays(date, 0, 'America/New_York')).not.toBe(date);
+  });
+
+  test('Returns an invalid date for an invalid date or an unknown time zone', () => {
+    expect(addDays(new Date(NaN), 0).getTime()).toBeNaN();
+    expect(addDays(new Date(NaN), 0, 'America/New_York').getTime()).toBeNaN();
+    expect(addDays(new Date(0), 0, 'Invalid/Zone').getTime()).toBeNaN();
   });
 });
 

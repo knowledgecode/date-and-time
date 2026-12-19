@@ -12,11 +12,11 @@ addDays(dateObj, days[, timeZone])
 
 ### Parameters
 
-| Parameter  | Type                 | Required | Description                                             |
-|------------|----------------------|----------|---------------------------------------------------------|
-| `dateObj`  | `Date`               | Yes      | The base Date object                                    |
-| `days`     | `number`             | Yes      | Number of days to add (positive) or subtract (negative) |
-| `timeZone` | `TimeZone \| string` | No       | Timezone for the calculation                            |
+| Parameter  | Type                 | Required | Description                                                            |
+|------------|----------------------|----------|------------------------------------------------------------------------|
+| `dateObj`  | `Date`               | Yes      | The base Date object                                                   |
+| `days`     | `number`             | Yes      | Number of days to add (positive) or subtract (negative), as an integer |
+| `timeZone` | `TimeZone \| string` | No       | Timezone for the calculation                                           |
 
 ### Returns
 

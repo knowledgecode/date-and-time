@@ -67,7 +67,8 @@ const getFullYear = (d: DateLike, calendar: 'buddhist' | 'gregory') => {
 };
 
 const formatOffset = (d: DateLike, separator: string) => {
-  const offset = d.getTimezoneOffset();
+  // getTimezoneOffset() may return a fraction of a minute when the local offset has seconds.
+  const offset = Math.trunc(d.getTimezoneOffset());
   const absOffset = Math.abs(offset);
   return `${offset > 0 ? '-' : '+'}${`0${String(absOffset / 60 | 0)}`.slice(-2)}${separator}${`0${String(absOffset % 60)}`.slice(-2)}`;
 };

@@ -39,8 +39,8 @@ test('One second after 2:00 AM on February 10, 2024', () => {
 });
 
 test('One second after 3:00 AM on February 10, 2024', () => {
-  const date1 = new Date(Date.UTC(2024, 1, 10, 10, 0, 0));
-  const date2 = new Date(Date.UTC(2024, 1, 10, 10, 0, 1));
+  const date1 = new Date(Date.UTC(2024, 1, 10, 11, 0, 0));
+  const date2 = new Date(Date.UTC(2024, 1, 10, 11, 0, 1));
 
   expect(addSeconds(date1, 1)).toEqual(date2);
 });

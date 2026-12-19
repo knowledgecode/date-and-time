@@ -26,7 +26,7 @@ export default new class implements Locale {
 
   getMonthList (options: LocaleOptions) {
     return options.style === 'long'
-      ? list.MMMM[options.compiledObj.findIndex(token => /^D+$/.test(token)) < 0 ? 0 : 1]
+      ? list.MMMM[+options.compiledObj.some(token => /^D+$/.test(token))]
       : list.MMM;
   }
 

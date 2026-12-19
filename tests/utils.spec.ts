@@ -9,6 +9,11 @@ test('isLeapYear', () => {
   expect(isLeapYear(2025)).toBe(false);
 });
 
+test('isLeapYear returns false for the year of an invalid date', () => {
+  expect(isLeapYear(NaN)).toBe(false);
+  expect(isLeapYear(new Date(NaN).getFullYear())).toBe(false);
+});
+
 test('isSameDay', () => {
   const date1 = new Date(2025, 6, 18, 0, 0, 0, 0);
   const date2 = new Date(2025, 6, 18, 23, 59, 59, 999);
@@ -60,6 +65,33 @@ describe('getDaysInMonth', () => {
   });
 });
 
+describe('getDaysInMonth outside the years 1-9999', () => {
+  test('years before 0', () => {
+    expect(getDaysInMonth(new Date(-100, 1, 10))).toBe(28); // not a leap year
+    expect(getDaysInMonth(new Date(-4, 1, 10))).toBe(29);   // leap year
+  });
+
+  test('the last month of the Date range', () => {
+    expect(getDaysInMonth(new Date(8640000000000000))).toBe(30);
+  });
+});
+
+test('a fractional year is truncated, never rounded up', () => {
+  // the closest number below 400, which is a leap year
+  const year = 399.99999999999994;
+
+  expect(getDaysInMonth(year, 2)).toBe(28);
+  expect(getISOWeekYear(year, 6, 1)).toBe(399);
+  expect(getISOWeekYear(2024.5, 6, 1)).toBe(2024);
+});
+
+test('a fractional month is truncated in every year', () => {
+  expect(getDaysInMonth(5, 1.5)).toBe(31);
+  expect(getDaysInMonth(2005, 1.5)).toBe(31);
+  expect(getISOWeek(5, 1.5, 15)).toBe(2);
+  expect(getISOWeek(2005, 1.5, 15)).toBe(2);
+});
+
 describe('getISOWeekYear', () => {
   test('Date overload', () => {
     expect(getISOWeekYear(new Date(2024, 0, 1))).toBe(2024);    // Mon Jan 1 → week 1 of 2024
@@ -92,6 +124,30 @@ describe('getISOWeekYear', () => {
 
     // year 4: Jan 5 is a Monday → belongs to week 2 of year 4
     expect(getISOWeekYear(4, 1, 5)).toBe(4);
+  });
+});
+
+describe('ISO week outside the years 1-9999', () => {
+  test('years before 0', () => {
+    const date = new Date(-100, 1, 10);
+
+    expect(getISOWeekYear(date)).toBe(-100);
+    expect(getISOWeek(date)).toBe(6);
+  });
+
+  test('a week that belongs to the year before year 0', () => {
+    // year 0: Jan 1 is a Saturday → its Thursday is Dec 30 of year -1
+    const date = new Date(0, 0 - 1900 * 12, 1);
+
+    expect(getISOWeekYear(date)).toBe(-1);
+    expect(getISOWeek(date)).toBe(52);
+  });
+
+  test('the edges of the Date range', () => {
+    expect(getISOWeekYear(new Date(8640000000000000))).toBe(275760);
+    expect(getISOWeek(new Date(8640000000000000))).toBe(37);
+    expect(getISOWeekYear(new Date(-8640000000000000))).toBe(-271821);
+    expect(getISOWeek(new Date(-8640000000000000))).toBe(16);
   });
 });
 

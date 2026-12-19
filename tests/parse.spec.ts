@@ -17,56 +17,56 @@ import {
   Manila as manila
 } from '@/timezone.ts';
 
-test('YYYY', () => {
+test('YYYY: 0000 is invalid', () => {
   expect(Number.isNaN(parse('0000', 'YYYY').getTime())).toBe(true);
 });
 
-test('YYYY', () => {
+test('YYYY: 0001', () => {
   const now = new Date(0, -1899 * 12, 1);
   expect(parse('0001', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 0099', () => {
   const now = new Date(0, -1801 * 12, 1);
   expect(parse('0099', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 0100', () => {
   const now = new Date(100, 0, 1);
   expect(parse('0100', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 1899', () => {
   const now = new Date(1899, 0, 1);
   expect(parse('1899', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 1900', () => {
   const now = new Date(1900, 0, 1);
   expect(parse('1900', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 1969', () => {
   const now = new Date(1969, 0, 1);
   expect(parse('1969', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 1970', () => {
   const now = new Date(1970, 0, 1);
   expect(parse('1970', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 1999', () => {
   const now = new Date(1999, 0, 1);
   expect(parse('1999', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 2000', () => {
   const now = new Date(2000, 0, 1);
   expect(parse('2000', 'YYYY')).toEqual(now);
 });
 
-test('YYYY', () => {
+test('YYYY: 9999', () => {
   const now = new Date(9999, 0, 1);
   expect(parse('9999', 'YYYY')).toEqual(now);
 });
@@ -671,6 +671,25 @@ describe('options', () => {
   test('defaultDate: partial 12-hour mixing between parsed A and default h', () => {
     expect(parse('PM', 'A', { defaultDate: { Y: 1970, M: 1, D: 1, h: 5 } }))
       .toEqual(new Date(1970, 0, 1, 17));
+  });
+
+  test('defaultDate: Y is a Gregorian year with calendar: buddhist', () => {
+    expect(parse('03-15', 'MM-DD', { calendar: 'buddhist', defaultDate: { Y: 2024 } }))
+      .toEqual(new Date(2024, 2, 15));
+  });
+
+  test('defaultDate: a fractional month is truncated in every year', () => {
+    expect(parse('30', 'DD', { defaultDate: { Y: 5, M: 1.5 }, timeZone: 'UTC' }))
+      .toEqual(new Date('0005-01-30T00:00:00Z'));
+    expect(parse('30', 'DD', { defaultDate: { Y: 2005, M: 1.5 }, timeZone: 'UTC' }))
+      .toEqual(new Date('2005-01-30T00:00:00Z'));
+  });
+
+  test('defaultDate: a fractional minute is truncated with and without an offset', () => {
+    expect(parse('12', 'HH', { defaultDate: { Y: 2024, m: 1.5 }, timeZone: 'UTC' }))
+      .toEqual(new Date('2024-01-01T12:01:00Z'));
+    expect(parse('12', 'HH', { defaultDate: { Y: 2024, m: 1.5, Z: -540 } }))
+      .toEqual(new Date('2024-01-01T03:01:00Z'));
   });
 
   test('defaultDate: calendar: buddhist interaction', () => {

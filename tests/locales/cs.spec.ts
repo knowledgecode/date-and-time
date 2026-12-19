@@ -1,15 +1,15 @@
 import { testLocale } from './helper.ts';
 import lo from '@/locales/cs.ts';
 
+const abbreviatedMonths = ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'];
+
 const locale = {
   MMMM: [
     ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'],
     ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince']
   ],
-  MMM: [
-    ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'],
-    ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro']
-  ],
+  // Listed twice so that the names are checked both without and with a day of the month.
+  MMM: [abbreviatedMonths, abbreviatedMonths],
   dddd: ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'],
   ddd: ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'],
   dd: ['N', 'P', 'Ú', 'S', 'Č', 'P', 'S'],

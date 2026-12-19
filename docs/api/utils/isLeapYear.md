@@ -18,7 +18,7 @@ isLeapYear(year)
 
 ### Returns
 
-`boolean` - Returns `true` if the year is a leap year, `false` otherwise
+`boolean` - Returns `true` if the year is a leap year, `false` otherwise, including when `year` is `NaN`, the year of an Invalid Date
 
 ## Basic Examples
 

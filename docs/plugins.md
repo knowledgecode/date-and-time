@@ -309,4 +309,4 @@ format(
 // March 14 2021 18:59 JST
 ```
 
-Timezones without an English name, such as `Etc/GMT+5`, output an empty string for both tokens.
+Both tokens output an empty string when the JavaScript runtime has no English name for the timezone on that date and gives only an offset such as `GMT+01:00`. This is always the case for timezones without an English name, such as `Etc/GMT+5`, and it also happens to other timezones in some periods: `Europe/London` has no name in July 1970, for example.

@@ -10,20 +10,44 @@ const compare = (array1: string[], array2: string[]) => {
   return true;
 };
 
+const getMonthNames = (locale: string, options: Intl.DateTimeFormatOptions) => {
+  const dtf = new Intl.DateTimeFormat(locale, options);
+  const months = [];
+
+  for (let i = 0; i < 12; i++) {
+    months.push(dtf.formatToParts(new Date(2024, i, 1, 0)).find(p => p.type === 'month')?.value ?? '');
+  }
+  return months;
+};
+
+// With other fields in the format, Intl gives a number or the full name for a short month in some locales.
+// The names from the month alone replace them, unless those names contain digits, as in zh-Hans.
+const getShortMonthNames = (locale: string, options: Intl.DateTimeFormatOptions) => {
+  const months = getMonthNames(locale, options);
+  const shortNames = getMonthNames(locale, { month: 'short' });
+
+  if (shortNames.some(name => /\p{Nd}/u.test(name))) {
+    return months;
+  }
+  if (months.every(month => /^\p{Nd}+$/u.test(month))) {
+    return shortNames;
+  }
+  if (compare(months, getMonthNames(locale, { ...options, month: 'long' }))) {
+    const longNames = getMonthNames(locale, { month: 'long' });
+
+    // A month with no abbreviation keeps its spelling, which can differ from the month alone, as in ps.
+    return months.map((month, i) => shortNames[i] === longNames[i] ? month : shortNames[i]);
+  }
+  return months;
+};
+
 const getMonths = (locale: string, style: 'long' | 'short' | 'narrow') => {
   const options1: Intl.DateTimeFormatOptions = { hour12: true, weekday: 'long', year: 'numeric', month: style, hour: 'numeric' };
   const options2: Intl.DateTimeFormatOptions = { ...options1, day: 'numeric' };
-  const dtf1 = new Intl.DateTimeFormat(locale, options1);
-  const dtf2 = new Intl.DateTimeFormat(locale, options2);
-  const months1 = [];
-  const months2 = [];
+  const getNames = style === 'short' ? getShortMonthNames : getMonthNames;
+  const months1 = getNames(locale, options1);
+  const months2 = getNames(locale, options2);
 
-  for (let i = 0; i < 12; i++) {
-    months1.push(dtf1.formatToParts(new Date(2024, i, 1, 0)).find(p => p.type === 'month')?.value ?? '');
-  }
-  for (let i = 0; i < 12; i++) {
-    months2.push(dtf2.formatToParts(new Date(2024, i, 1, 0)).find(p => p.type === 'month')?.value ?? '');
-  }
   return compare(months1, months2) ? months1 : [months1, months2];
 };
 
@@ -103,12 +127,15 @@ const getDate = (locale: string) => {
   return new Intl.DateTimeFormat(locale, options).format(new Date());
 };
 
-const locale = process.argv[2];
+const code = process.argv[2];
 
-if (!locale) {
+if (!code) {
   console.error('Please provide a locale code');
   process.exit(1);
 }
+
+// Intl defaults to a non-Gregorian calendar for some locales, such as fa.
+const locale = new Intl.Locale(code, { calendar: 'gregory' }).toString();
 
 const list = {
   MMMM: getMonths(locale, 'long'),

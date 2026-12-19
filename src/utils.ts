@@ -1,10 +1,10 @@
 /**
  * Determines if the specified year is a leap year.
  * @param year - The gregorian year to check for leap year status (1-9999)
- * @returns True if the year is a leap year, false otherwise
+ * @returns True if the year is a leap year, false otherwise, including when the year is NaN
  */
 export const isLeapYear = (year: number) => {
-  return (!(year % 4) && !!(year % 100)) || !(year % 400);
+  return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
 };
 
 /**
@@ -17,9 +17,8 @@ export const isSameDay = (date1: Date, date2: Date) => {
   return date1.toDateString() === date2.toDateString() && !Number.isNaN(date1.getTime());
 };
 
-// The toUTC function converts a given year, month, and day into a UTC timestamp.
-// The `m` parameter is 0-indexed (0 = January, 11 = December), matching the convention of Date.UTC.
-const toUTC = (y: number, m: number, d: number) => Date.UTC(y, m - (y < 100 ? 1900 * 12 : 0), d);
+// Returns a year safe to pass to Date.UTC() that has the same calendar, which repeats every 400 years.
+const toEquivalentYear = (year: number) => 2000 + Math.trunc(year) % 400;
 
 /**
  * Returns the number of days in a given month of a specific year.
@@ -41,7 +40,7 @@ export function getDaysInMonth (...args: [date: Date] | [year: number, month: nu
     ? [args[0].getFullYear(), args[0].getMonth() + 1]
     : args;
   // month is 1-indexed here; day 0 of next month = last day of current month
-  return new Date(toUTC(year, month, 0)).getUTCDate();
+  return new Date(Date.UTC(toEquivalentYear(year), month, 0)).getUTCDate();
 }
 
 // The getThursdayOfWeek function calculates the Thursday of the week for a given time.
@@ -75,8 +74,9 @@ export function getISOWeekYear (...args: [date: Date] | [year: number, month: nu
   const [year, month, day] = args.length === 1
     ? [args[0].getFullYear(), args[0].getMonth() + 1, args[0].getDate()]
     : args;
+  const baseYear = toEquivalentYear(year);
   // The ISO week year is the year that contains the Thursday of the week
-  return getThursdayOfWeek(toUTC(year, month - 1, day)).getUTCFullYear();
+  return Math.trunc(year) + getThursdayOfWeek(Date.UTC(baseYear, month - 1, day)).getUTCFullYear() - baseYear;
 }
 
 /**
@@ -99,8 +99,7 @@ export function getISOWeek (...args: [date: Date] | [year: number, month: number
   const [year, month, day] = args.length === 1
     ? [args[0].getFullYear(), args[0].getMonth() + 1, args[0].getDate()]
     : args;
-  const target = getThursdayOfWeek(toUTC(year, month - 1, day));
-  // Calculate the ISO week number by finding the difference in weeks between the target date
-  // and the Thursday of the first week of the year (January 4th)
-  return (target.getTime() - getThursdayOfWeek(toUTC(target.getUTCFullYear(), 0, 4)).getTime()) / 86400000 / 7 + 1;
+  const target = getThursdayOfWeek(Date.UTC(toEquivalentYear(year), month - 1, day));
+  // The ISO week number counts the Thursdays of the year up to the target date
+  return Math.trunc((target.getTime() - Date.UTC(target.getUTCFullYear(), 0, 1)) / 86400000 / 7) + 1;
 }

@@ -24,13 +24,13 @@ const LOCAL_LIMIT = 8640000000000000 + 86400000;
 
 const getTimezoneOffset = (naiveUTC: number, zoneName: string): number => {
   const dtf = getDateTimeFormat(zoneName);
-  const set = new Set<number>();
 
   // The range check also keeps NaN and Infinity, on which formatToParts throws, out of the search.
   if (dtf && Math.abs(naiveUTC) < LOCAL_LIMIT) {
     // Try to find the correct offset by checking the current and previous days.
     for (let d = 0; d < 2; d++) {
       const time = naiveUTC - d * 86400 * 1000;
+      const set = new Set<number>();
       // Starting from the largest eastward IANA offset (Metlakatla LMT: UTC+15:13:42)
       // ensures DST is preferred over standard time for ambiguous fall-back timestamps.
       let offset = 54822 * 1000;
@@ -44,8 +44,6 @@ const getTimezoneOffset = (naiveUTC: number, zoneName: string): number => {
         set.add(offset);
         offset += diff;
       } while (!set.has(offset));
-
-      set.clear();
     }
   }
   return NaN;
