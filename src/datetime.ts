@@ -161,8 +161,8 @@ export interface DateLike {
    */
   getTime(): number;
   /**
-   * Returns the timezone offset in minutes from UTC. Like `Date#getTimezoneOffset()`, it is a whole
-   * number of minutes; an offset with seconds, such as Local Mean Time, is truncated toward zero.
+   * Returns the timezone offset in minutes from UTC. With a time zone, an offset with seconds, such as
+   * Local Mean Time, is truncated toward zero. In local time, it may have a fraction, depending on the runtime.
    */
   getTimezoneOffset(): number;
 }

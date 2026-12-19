@@ -891,6 +891,21 @@ describe('edge cases', () => {
   });
 });
 
+describe('local offsets with a fraction of a minute', () => {
+  const formatOffset = (offset: number) => {
+    return format(Object.assign(new Date(0), { getTimezoneOffset: () => offset }), 'Z ZZ');
+  };
+
+  test('truncates the offset toward zero', () => {
+    expect(formatOffset(44.5)).toBe('-0044 -00:44');
+    expect(formatOffset(-558 - 59 / 60)).toBe('+0918 +09:18');
+  });
+
+  test('formats an offset under a minute as +0000', () => {
+    expect(formatOffset(0.5)).toBe('+0000 +00:00');
+  });
+});
+
 describe('invalid input', () => {
   test('Invalid Date returns "Invalid Date"', () => {
     expect(format(new Date(NaN), 'YYYY-MM-DD HH:mm')).toBe('Invalid Date');
