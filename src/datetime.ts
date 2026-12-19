@@ -52,12 +52,10 @@ export const dtfToParts = (dtf: Intl.DateTimeFormat, time: number): DateTimePart
       case 'weekday':
         parts[type] = 'SunMonTueWedThuFriSat'.indexOf(value) / 3;
         break;
-      case 'hour':
-        parts[type] = +value % 24;
-        break;
       case 'year':
       case 'month':
       case 'day':
+      case 'hour':
       case 'minute':
       case 'second':
       case 'fractionalSecond':

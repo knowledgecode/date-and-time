@@ -4,7 +4,7 @@ export const getDateTimeFormat = (zoneName: string): Intl.DateTimeFormat | undef
   return cache.get(zoneName) ?? (() => {
     try {
       const dtf = new Intl.DateTimeFormat('en-US', {
-        hour12: false,
+        hourCycle: 'h23',
         weekday: 'short',
         year: 'numeric',
         month: 'numeric',

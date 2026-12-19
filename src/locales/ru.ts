@@ -30,7 +30,7 @@ export default new class implements Locale {
   getMonthList (options: LocaleOptions) {
     return (options.style === 'long'
       ? list.MMMM
-      : list.MMM)[options.compiledObj.findIndex(token => /^D+$/.test(token)) < 0 ? 0 : 1];
+      : list.MMM)[+options.compiledObj.some(token => /^D+$/.test(token))];
   }
 
   getDayOfWeekList (options: LocaleOptions) {
