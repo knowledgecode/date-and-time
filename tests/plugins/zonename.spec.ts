@@ -17,6 +17,16 @@ describe('plugins', () => {
     expect(format(now, 'z', { plugins: [zonename], timeZone: Tokyo })).toBe('JST');
   });
 
+  test('z in zones on Mountain Time under another name', () => {
+    const winter = new Date(Date.UTC(2025, 1 - 1, 15, 19));
+    const summer = new Date(Date.UTC(2015, 7 - 1, 15, 19));
+
+    expect(format(winter, 'Z z', { plugins: [zonename], timeZone: 'America/Mazatlan' })).toBe('-0700 MST');
+    expect(format(summer, 'Z z', { plugins: [zonename], timeZone: 'America/Mazatlan' })).toBe('-0600 MDT');
+    expect(format(winter, 'Z z', { plugins: [zonename], timeZone: 'America/Hermosillo' })).toBe('-0700 MST');
+    expect(format(winter, 'Z z', { plugins: [zonename], timeZone: 'America/Whitehorse' })).toBe('-0700 MST');
+  });
+
   test('zz', () => {
     const now = new Date(2025, 1 - 1, 1, 0);
 

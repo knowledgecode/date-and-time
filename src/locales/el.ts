@@ -25,9 +25,14 @@ export default new class implements Locale {
   }
 
   getMonthList (options: LocaleOptions) {
-    return options.style === 'long'
+    const months = options.style === 'long'
       ? list.MMMM[+options.compiledObj.some(token => /^D+$/.test(token))]
       : list.MMM;
+
+    // Upper-casing writes May with a dialytika (ΜΑΪΟΣ), so an input that omits it needs May spelled without it.
+    return /^μαι/i.test(options.input ?? '')
+      ? months.map(name => name.replace(/^Μ(?:άι|αΐ)/, 'Μαι'))
+      : months;
   }
 
   getDayOfWeekList (options: LocaleOptions) {

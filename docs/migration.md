@@ -118,16 +118,15 @@ The third argument has been changed from `boolean` to `ParserOptions`. With `Par
 import { preparse } from 'date-and-time';
 
 preparse('11:14:05 PM', 'h:mm:ss A');
-
-{
-  A: 1,
-  h: 11,
-  m: 14,
-  s: 5,
-  _index: 11,
-  _length: 11,
-  _match: 4
-}
+// => {
+//   A: 1,
+//   h: 11,
+//   m: 14,
+//   s: 5,
+//   _index: 11,
+//   _length: 11,
+//   _match: 4
+// }
 ```
 
 Additionally, the `PreparseResult` object returned by the `preparse` function has the following changes:

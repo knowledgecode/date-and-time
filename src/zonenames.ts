@@ -160,8 +160,8 @@ export default {
   'Mauritius Standard Time': 'MUT',
   'Mauritius Summer Time': 'MUST',
   'Mawson Time': 'MAWT',
-  'Mexican Pacific Daylight Time': 'PDT',
-  'Mexican Pacific Standard Time': 'PST',
+  'Mexican Pacific Daylight Time': 'MDT',
+  'Mexican Pacific Standard Time': 'MST',
   'Moscow Standard Time': 'MSK',
   'Moscow Summer Time': 'MSD',
   'Mountain Daylight Time': 'MDT',
@@ -268,5 +268,5 @@ export default {
   'Yakutsk Summer Time': 'YAKST',
   'Yekaterinburg Standard Time': 'YEKT',
   'Yekaterinburg Summer Time': 'YEKST',
-  'Yukon Time': 'YT'
+  'Yukon Time': 'MST'
 };
