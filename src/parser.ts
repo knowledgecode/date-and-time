@@ -117,7 +117,7 @@ export interface ParserPluginOptions {
 export interface ParseResult {
   value: number;
   length: number;
-  token?: ParserToken;
+  token?: ParserToken | undefined;
 }
 
 type ParserFunction = (str: string, options: ParserPluginOptions, compiledObj: CompiledObject) => ParseResult;
