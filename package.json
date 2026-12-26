@@ -120,14 +120,14 @@
   "type": "module",
   "sideEffects": false,
   "devDependencies": {
-    "@astrojs/starlight": "^0.43.3",
+    "@astrojs/starlight": "^0.43.4",
     "@eslint/js": "^10.0.1",
     "@rollup/plugin-alias": "^6.1.0",
     "@rollup/plugin-terser": "^1.1.0",
-    "@stylistic/eslint-plugin": "^6.1.0",
+    "@stylistic/eslint-plugin": "^6.1.1",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
     "rollup": "^4.71.1",
@@ -135,7 +135,7 @@
     "rollup-plugin-esbuild": "^6.2.1",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
   },
   "allowScripts": {
