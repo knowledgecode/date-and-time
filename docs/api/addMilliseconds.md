@@ -45,7 +45,7 @@ console.log(past);  // August 15, 2024 14:30:44.923
 
 ```typescript
 class PrecisionTimer {
-  private startTime: Date
+  private startTime?: Date;
   
   start(): void {
     this.startTime = new Date();
