@@ -7,6 +7,7 @@ import Monrovia from '@/timezones/Africa/Monrovia.ts';
 import Los_Angeles from '@/timezones/America/Los_Angeles.ts';
 import Tokyo from '@/timezones/Asia/Tokyo.ts';
 import { Los_Angeles as los_angeles, Tokyo as tokyo } from '@/timezone.ts';
+import type { Numeral } from '@/numeral.ts';
 
 describe('YYYY', () => {
   beforeAll(() => (process.env.TZ = 'UTC'));
@@ -933,5 +934,26 @@ describe('line breaks outside brackets', () => {
 
   test('a line break is output as is', () => {
     expect(format(new Date(2000, 0, 1), 'YYYY\nMM')).toBe('2000\n01');
+  });
+});
+
+describe('numeral', () => {
+  test('an instance of a class that keeps its digits in a field', () => {
+    class Kanji implements Numeral {
+      private readonly digits = '〇一二三四五六七八九';
+
+      encode (str: string) {
+        return str.replace(/\d/g, digit => this.digits[+digit]);
+      }
+
+      decode (str: string) {
+        return str.replace(/[〇一二三四五六七八九]/g, digit => String(this.digits.indexOf(digit)));
+      }
+    }
+    const numeral = new Kanji();
+    const date = new Date(2025, 7, 23);
+
+    expect(format(date, 'YYYY-MM-DD', { numeral })).toBe('二〇二五-〇八-二三');
+    expect(parse('二〇二五-〇八-二三', 'YYYY-MM-DD', { numeral })).toEqual(date);
   });
 });

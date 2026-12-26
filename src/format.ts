@@ -33,11 +33,11 @@ export function format(dateObj: Date, arg: string | CompiledObject, options?: Fo
     locale: options?.locale ?? en
   };
   const formatters = [...options?.plugins ?? [], defaultFormatter];
-  const encode = formatterOptions.numeral.encode;
+  const { numeral } = formatterOptions;
   const resolveToken = (token: string, compiledObj: CompiledObject) => {
     for (const formatter of formatters) {
       if (formatter[token]) {
-        return encode(formatter[token](dateTime, formatterOptions, compiledObj));
+        return numeral.encode(formatter[token](dateTime, formatterOptions, compiledObj));
       }
     }
     // Only a token starting with a bracket can be a bracketed literal, so any other token skips the regex.
