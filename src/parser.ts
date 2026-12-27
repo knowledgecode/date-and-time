@@ -117,7 +117,7 @@ export interface ParserPluginOptions {
 export interface ParseResult {
   value: number;
   length: number;
-  token?: ParserToken;
+  token?: ParserToken | undefined;
 }
 
 type ParserFunction = (str: string, options: ParserPluginOptions, compiledObj: CompiledObject) => ParseResult;
@@ -158,20 +158,26 @@ export const exec = (re: RegExp, str: string, token?: ParserToken) => {
  * @returns ParseResult with the index of the longest matching string at the start position
  */
 export const find = (array: string[], str: string, options: ParserPluginOptions, token?: ParserToken): ParseResult => {
-  if (options.ignoreCase) {
-    const locale = options.locale.getLocale();
-    // Upper-casing first applies the locale's own case rules, such as Greek capitals dropping the tonos,
-    // so a name matches however the input is capitalized.
-    const fold = (s: string) => s.toLocaleUpperCase(locale).toLocaleLowerCase(locale);
+  const { ignoreCase } = options;
+  const locale = ignoreCase ? options.locale.getLocale() : undefined;
+  // Upper-casing first applies the locale's own case rules, such as Greek capitals dropping the tonos,
+  // so a name matches however the input is capitalized.
+  const fold = (s: string) => ignoreCase ? s.toLocaleUpperCase(locale).toLocaleLowerCase(locale) : s;
 
-    array = array.map(fold);
-    str = fold(str);
+  const names = array.map(fold);
+  // An input with separate accents is longer than the name it spells, so up to four times the longest name is searched.
+  const limit = names.reduce((max, name) => Math.max(max, name.length), 0) * 4;
+
+  // Each leading part of the input is folded alone, since the letters that follow can change the result,
+  // as with a final sigma. Folding can also change the length, so the length returned is the unfolded one.
+  for (let part = str.slice(0, limit); part; part = part.slice(0, -1)) {
+    const value = names.indexOf(fold(part));
+
+    if (value >= 0) {
+      return { value, length: part.length, token };
+    }
   }
-
-  return array.reduce((result, item, value) => item.length > result.length && str.startsWith(item)
-    ? { value, length: item.length, token }
-    : result,
-  { value: -1, length: 0, token });
+  return { value: -1, length: 0, token };
 };
 
 const VALID_TOKENS = new Set<ParserToken>(['Y', 'M', 'D', 'H', 'A', 'h', 'm', 's', 'S', 'Z']);
@@ -199,7 +205,7 @@ const defaultParser = {
   },
 
   MMMM (str: string, options: ParserPluginOptions, compiledObj: CompiledObject) {
-    const array = options.locale.getMonthList({ style: 'long', compiledObj });
+    const array = options.locale.getMonthList({ style: 'long', compiledObj, input: options.ignoreCase ? str : undefined });
     const result = find(array, str, options, 'M');
 
     result.value++;
@@ -207,7 +213,7 @@ const defaultParser = {
   },
 
   MMM (str: string, options: ParserPluginOptions, compiledObj: CompiledObject) {
-    const array = options.locale.getMonthList({ style: 'short', compiledObj });
+    const array = options.locale.getMonthList({ style: 'short', compiledObj, input: options.ignoreCase ? str : undefined });
     const result = find(array, str, options, 'M');
 
     result.value++;

@@ -141,12 +141,16 @@ The `transform()` function is a convenience wrapper that internally:
 1. Parses the input string using the source format
 2. Formats the resulting Date object using the target format
 
+This is equivalent to:
+
 ```typescript
-// transform() is equivalent to:
 const date = parse(dateString, sourceFormat, parserOptions);
 const result = format(date, targetFormat, formatterOptions);
+```
 
-// But provides a cleaner API:
+But `transform()` provides a cleaner API:
+
+```typescript
 const result = transform(dateString, sourceFormat, targetFormat, parserOptions, formatterOptions);
 ```
 

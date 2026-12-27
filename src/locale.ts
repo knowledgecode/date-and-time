@@ -8,6 +8,11 @@ export interface LocaleOptions {
   compiledObj: CompiledObject;
   style: 'long' | 'short' | 'narrow';
   case?: 'uppercase' | 'lowercase';
+  /**
+   * The rest of the input string, given to `getMonthList` only while parsing with `ignoreCase`.
+   * A locale can use it to return a name in the spelling of the input where a language allows more than one.
+   */
+  input?: string | undefined;
 }
 
 export interface Locale {

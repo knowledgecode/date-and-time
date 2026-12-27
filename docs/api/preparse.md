@@ -25,21 +25,25 @@ preparse(dateString, formatString[, options])
 ```typescript
 interface PreparseResult {
   Y?: number        // Year
-  M?: number        // Month (1-12)
+  M?: number        // Month (1 = January)
   D?: number        // Day
-  H?: number        // Hours (24-hour format, 0-23)
+  H?: number        // Hours (24-hour format)
   A?: number        // AM/PM (0 = AM, 1 = PM)
-  h?: number        // Hours (12-hour format, 1-12)
-  m?: number        // Minutes (0-59)
-  s?: number        // Seconds (0-59)
-  S?: number        // Milliseconds (0-999)
+  h?: number        // Hours (12-hour format)
+  m?: number        // Minutes
+  s?: number        // Seconds
+  S?: number        // Milliseconds
   Z?: number        // Timezone offset in minutes
-  _index?: number   // Current parsing position
-  _length?: number  // Total length of input string
-  _match?: number   // Number of matched tokens
+  _index: number    // Current parsing position
+  _length: number   // Total length of input string
+  _match: number    // Number of matched tokens
   _mismatch?: true  // Set when the input did not match the whole format string
 }
 ```
+
+The components are returned before their ranges are checked, so a value can be out of range: `preparse('99', 'MM')` returns `M: 99`. The range of the hours also depends on the options: a valid `H` can be `24` with `hour24: 'h24'`, and a valid `h` can be `0` with `hour12: 'h11'`. Use [`isValid()`](/date-and-time/api/isvalid) to check the ranges.
+
+`_index` and `_length` count UTF-16 code units in the input after the `numeral` option has decoded it. The bundled numerals keep the length of the input, but a custom numeral can change it.
 
 ## Basic Examples
 

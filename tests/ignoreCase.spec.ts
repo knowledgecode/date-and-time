@@ -2,6 +2,8 @@ import { describe, expect, test } from 'vitest';
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { format, isValid, parse } from '@/index.ts';
+import el from '@/locales/el.ts';
+import fr from '@/locales/fr.ts';
 import { parser } from '@/plugins/day-of-week.ts';
 import type { Locale } from '@/locale.ts';
 
@@ -43,4 +45,63 @@ describe('ignoreCase reads upper-cased names', async () => {
       }
     });
   }
+});
+
+describe('ignoreCase in Greek', () => {
+  test.each([
+    ['ΜΑΙΟΣ', 'MMMM'],
+    ['μαιος', 'MMMM'],
+    ['Μάιος', 'MMMM'],
+    ['1 ΜΑΙΟΥ', 'D MMMM'],
+    ['ΜΑΙ', 'MMM']
+  ])('reads May with or without its accents: %s', (str, pattern) => {
+    expect(parse(str, pattern, { locale: el, ignoreCase: true })).toEqual(new Date(1970, 4, 1));
+  });
+
+  test.each([
+    ['Ιανουάριος.ΠΜ', 'MMMM.A'],
+    ['Ιανουάριος:ΠΜ', 'MMMM:A'],
+    ['ΙανουάριοςΠΜ', 'MMMMA'],
+    ['ΙΑΝΟΥΑΡΙΟΣ.Δευτέρα', 'MMMM.dddd'],
+    ['ΜΑΙΟΣ.ΠΜ', 'MMMM.A']
+  ])('reads a month name that ends in a sigma before another name: %s', (str, pattern) => {
+    expect(isValid(str, pattern, { locale: el, ignoreCase: true, plugins: [parser] })).toBe(true);
+  });
+
+  test.each([
+    ['Ιανουα\u0301ριος', 'MMMM'],
+    ['Ιανουα\u0301ριος trailing', 'MMMM...'],
+    ['ΙΑΝΟΥΑΡΙ\u0301ΟΥ01', 'MMMMDD']
+  ])('reads a month name written with a separate accent: %s', (str, pattern) => {
+    expect(parse(str, pattern, { locale: el, ignoreCase: true })).toEqual(new Date(1970, 0, 1));
+  });
+
+  test('reads the longest month name written with a separate accent', () => {
+    expect(parse('Σεπτε\u0301μβριος', 'MMMM', { locale: el, ignoreCase: true })).toEqual(new Date(1970, 8, 1));
+  });
+
+  test('reads a weekday name that ends in a separate accent', () => {
+    expect(isValid('Κυριακη\u0301', 'dddd', { locale: el, ignoreCase: true, plugins: [parser] })).toBe(true);
+  });
+
+  test.each([
+    ['ΙΑΝΟΥΑΡΙ\u0301ΟΥ01', 'MMMM[Υ]DD'],
+    ['ΜΑΙ\u0301ΟΥ01', 'MMMM[Υ]DD']
+  ])('does not read the last letter of a month name twice: %s', (str, pattern) => {
+    expect(isValid(str, pattern, { locale: el, ignoreCase: true })).toBe(false);
+  });
+
+  test('requires the accents without ignoreCase', () => {
+    expect(isValid('Μάιος', 'MMMM', { locale: el })).toBe(true);
+    expect(isValid('Μαιος', 'MMMM', { locale: el })).toBe(false);
+  });
+});
+
+test('ignoreCase reads a name written with a ligature before an ellipsis', () => {
+  expect(parse('Augu\uFB06 trailing', 'MMMM...', { ignoreCase: true })).toEqual(new Date(1970, 7, 1));
+});
+
+test('ignoreCase requires the accents that a language keeps in capitals', () => {
+  expect(isValid('AOÛT', 'MMMM', { locale: fr, ignoreCase: true })).toBe(true);
+  expect(isValid('AOUT', 'MMMM', { locale: fr, ignoreCase: true })).toBe(false);
 });
