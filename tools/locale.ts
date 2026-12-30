@@ -41,14 +41,18 @@ const getShortMonthNames = (locale: string, options: Intl.DateTimeFormatOptions)
   return months;
 };
 
+// Intl can change the form of a month name with a year or with a day, so each form is listed once.
 const getMonths = (locale: string, style: 'long' | 'short' | 'narrow') => {
-  const options1: Intl.DateTimeFormatOptions = { hour12: true, weekday: 'long', year: 'numeric', month: style, hour: 'numeric' };
-  const options2: Intl.DateTimeFormatOptions = { ...options1, day: 'numeric' };
+  const options: Intl.DateTimeFormatOptions = { hour12: true, weekday: 'long', month: style, hour: 'numeric' };
   const getNames = style === 'short' ? getShortMonthNames : getMonthNames;
-  const months1 = getNames(locale, options1);
-  const months2 = getNames(locale, options2);
+  const lists = [
+    getNames(locale, options),
+    getNames(locale, { ...options, year: 'numeric' }),
+    getNames(locale, { ...options, year: 'numeric', day: 'numeric' })
+  ];
+  const forms = lists.filter((list, i) => lists.findIndex(other => compare(list, other)) === i);
 
-  return compare(months1, months2) ? months1 : [months1, months2];
+  return forms.length === 1 ? forms[0] : forms;
 };
 
 const getWeekdays = (locale: string, style: 'long' | 'short' | 'narrow') => {
