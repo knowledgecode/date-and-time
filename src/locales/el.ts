@@ -19,20 +19,20 @@ const list = {
   aa: ['π.μ.', 'μ.μ.']
 };
 
+// Upper-casing writes May with a dialytika (ΜΑΪΟΣ), so ignoreCase also needs May spelled without it.
+const addPlainMay = (months: string[], options: LocaleOptions) => options.ignoreCase
+  ? [...months, ...months.map(name => name.replace(/^Μ(?:άι|αΐ)/, 'Μαι'))]
+  : months;
+
 export default new class implements Locale {
   getLocale () {
     return 'el';
   }
 
   getMonthList (options: LocaleOptions) {
-    const months = options.style === 'long'
+    return addPlainMay(options.style === 'long'
       ? list.MMMM[+options.compiledObj.some(token => /^D+$/.test(token))]
-      : list.MMM;
-
-    // Upper-casing writes May with a dialytika (ΜΑΪΟΣ), so an input that omits it needs May spelled without it.
-    return /^μαι/i.test(options.input ?? '')
-      ? months.map(name => name.replace(/^Μ(?:άι|αΐ)/, 'Μαι'))
-      : months;
+      : list.MMM, options);
   }
 
   getDayOfWeekList (options: LocaleOptions) {

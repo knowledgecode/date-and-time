@@ -5,7 +5,7 @@ import { format, isValid, parse } from '@/index.ts';
 import el from '@/locales/el.ts';
 import fr from '@/locales/fr.ts';
 import { parser } from '@/plugins/day-of-week.ts';
-import type { Locale } from '@/locale.ts';
+import type { Locale, LocaleOptions } from '@/locale.ts';
 
 const importLocales = async () => {
   const names = (await readdir('src/locales')).filter(name => name.endsWith('.ts')).sort();
@@ -52,9 +52,10 @@ describe('ignoreCase in Greek', () => {
     ['ΜΑΙΟΣ', 'MMMM'],
     ['μαιος', 'MMMM'],
     ['Μάιος', 'MMMM'],
+    ['Μαίος', 'MMMM'],
     ['1 ΜΑΙΟΥ', 'D MMMM'],
     ['ΜΑΙ', 'MMM']
-  ])('reads May with or without its accents: %s', (str, pattern) => {
+  ])('reads May with or without accents: %s', (str, pattern) => {
     expect(parse(str, pattern, { locale: el, ignoreCase: true })).toEqual(new Date(1970, 4, 1));
   });
 
@@ -80,6 +81,15 @@ describe('ignoreCase in Greek', () => {
     expect(parse('Σεπτε\u0301μβριος', 'MMMM', { locale: el, ignoreCase: true })).toEqual(new Date(1970, 8, 1));
   });
 
+  test.each([
+    ['Μάιος', 'MMMM'],
+    ['ΜΑΪΟΣ', 'MMMM'],
+    ['1 Μαΐου', 'D MMMM'],
+    ['Μαΐ', 'MMM']
+  ])('reads May written with separate accents: %s', (str, pattern) => {
+    expect(parse(str.normalize('NFD'), pattern, { locale: el, ignoreCase: true })).toEqual(new Date(1970, 4, 1));
+  });
+
   test('reads a weekday name that ends in a separate accent', () => {
     expect(isValid('Κυριακη\u0301', 'dddd', { locale: el, ignoreCase: true, plugins: [parser] })).toBe(true);
   });
@@ -101,7 +111,26 @@ test('ignoreCase reads a name written with a ligature before an ellipsis', () =>
   expect(parse('Augu\uFB06 trailing', 'MMMM...', { ignoreCase: true })).toEqual(new Date(1970, 7, 1));
 });
 
+test('ignoreCase reads a separate accent that a language keeps in capitals', () => {
+  expect(parse('FÉVRIER'.normalize('NFD'), 'MMMM', { locale: fr, ignoreCase: true })).toEqual(new Date(1970, 1, 1));
+});
+
 test('ignoreCase requires the accents that a language keeps in capitals', () => {
   expect(isValid('AOÛT', 'MMMM', { locale: fr, ignoreCase: true })).toBe(true);
   expect(isValid('AOUT', 'MMMM', { locale: fr, ignoreCase: true })).toBe(false);
+});
+
+test.each([true, false])('every name list of the locale receives ignoreCase: %s', ignoreCase => {
+  const tokens = ['MMMM', 'MMM', 'dddd', 'ddd', 'dd', 'AA', 'A', 'aa', 'a'];
+  const received: LocaleOptions['ignoreCase'][] = [];
+  const getNames = (options: LocaleOptions) => {
+    received.push(options.ignoreCase);
+    return ['name'];
+  };
+  const locale: Locale = { getLocale: () => 'en', getMonthList: getNames, getDayOfWeekList: getNames, getMeridiemList: getNames };
+
+  for (const token of tokens) {
+    parse('name', token, { locale, ignoreCase, plugins: [parser] });
+  }
+  expect(received).toEqual(tokens.map(() => ignoreCase));
 });

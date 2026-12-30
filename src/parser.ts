@@ -161,8 +161,8 @@ export const find = (array: string[], str: string, options: ParserPluginOptions,
   const { ignoreCase } = options;
   const locale = ignoreCase ? options.locale.getLocale() : undefined;
   // Upper-casing first applies the locale's own case rules, such as Greek capitals dropping the tonos,
-  // so a name matches however the input is capitalized.
-  const fold = (s: string) => ignoreCase ? s.toLocaleUpperCase(locale).toLocaleLowerCase(locale) : s;
+  // so a name matches however the input is capitalized. Normalizing joins a letter and a separate accent.
+  const fold = (s: string) => ignoreCase ? s.toLocaleUpperCase(locale).toLocaleLowerCase(locale).normalize() : s;
 
   const names = array.map(fold);
   // An input with separate accents is longer than the name it spells, so up to four times the longest name is searched.
@@ -205,18 +205,18 @@ const defaultParser = {
   },
 
   MMMM (str: string, options: ParserPluginOptions, compiledObj: CompiledObject) {
-    const array = options.locale.getMonthList({ style: 'long', compiledObj, input: options.ignoreCase ? str : undefined });
+    const array = options.locale.getMonthList({ style: 'long', compiledObj, ignoreCase: options.ignoreCase });
     const result = find(array, str, options, 'M');
 
-    result.value++;
+    result.value = result.value % 12 + 1;
     return result;
   },
 
   MMM (str: string, options: ParserPluginOptions, compiledObj: CompiledObject) {
-    const array = options.locale.getMonthList({ style: 'short', compiledObj, input: options.ignoreCase ? str : undefined });
+    const array = options.locale.getMonthList({ style: 'short', compiledObj, ignoreCase: options.ignoreCase });
     const result = find(array, str, options, 'M');
 
-    result.value++;
+    result.value = result.value % 12 + 1;
     return result;
   },
 
@@ -245,22 +245,22 @@ const defaultParser = {
   },
 
   AA (str: string, options: ParserPluginOptions, compiledObj: CompiledObject) {
-    const array = options.locale.getMeridiemList({ style: 'long', compiledObj, case: 'uppercase' });
+    const array = options.locale.getMeridiemList({ style: 'long', compiledObj, case: 'uppercase', ignoreCase: options.ignoreCase });
     return find(array, str, options, 'A');
   },
 
   A (str: string, options: ParserPluginOptions, compiledObj: CompiledObject) {
-    const array = options.locale.getMeridiemList({ style: 'short', compiledObj, case: 'uppercase' });
+    const array = options.locale.getMeridiemList({ style: 'short', compiledObj, case: 'uppercase', ignoreCase: options.ignoreCase });
     return find(array, str, options, 'A');
   },
 
   aa (str: string, options: ParserPluginOptions, compiledObj: CompiledObject) {
-    const array = options.locale.getMeridiemList({ style: 'long', compiledObj, case: 'lowercase' });
+    const array = options.locale.getMeridiemList({ style: 'long', compiledObj, case: 'lowercase', ignoreCase: options.ignoreCase });
     return find(array, str, options, 'A');
   },
 
   a (str: string, options: ParserPluginOptions, compiledObj: CompiledObject) {
-    const array = options.locale.getMeridiemList({ style: 'short', compiledObj, case: 'lowercase' });
+    const array = options.locale.getMeridiemList({ style: 'short', compiledObj, case: 'lowercase', ignoreCase: options.ignoreCase });
     return find(array, str, options, 'A');
   },
 
