@@ -2,7 +2,7 @@
  * @file Malay (ms)
  */
 
-import type { Locale, LocaleOptions } from '@/locale.ts';
+import { createLocale } from '@/locale.ts';
 
 const list = {
   MMMM: ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'],
@@ -16,32 +16,15 @@ const list = {
   aa: ['PG', 'PTG']
 };
 
-export default new class implements Locale {
-  getLocale () {
-    return 'ms';
-  }
-
-  getMonthList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.MMMM
-      : list.MMM;
-  }
-
-  getDayOfWeekList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.dddd
-      : options.style === 'short'
-        ? list.ddd
-        : list.dd;
-  }
-
-  getMeridiemList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? options.case === 'lowercase'
-        ? list.aa
-        : list.AA
-      : options.case === 'lowercase'
-        ? list.a
-        : list.A;
-  }
-}();
+export default createLocale({
+  getLocale: () => 'ms',
+  getLongMonthList: () => list.MMMM,
+  getShortMonthList: () => list.MMM,
+  getLongDayOfWeekList: () => list.dddd,
+  getShortDayOfWeekList: () => list.ddd,
+  getNarrowDayOfWeekList: () => list.dd,
+  getLongUppercaseMeridiemList: () => list.AA,
+  getLongLowercaseMeridiemList: () => list.aa,
+  getShortUppercaseMeridiemList: () => list.A,
+  getShortLowercaseMeridiemList: () => list.a
+});

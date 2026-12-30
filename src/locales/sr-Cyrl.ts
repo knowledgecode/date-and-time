@@ -2,7 +2,7 @@
  * @file Serbian (sr-Cyrl)
  */
 
-import type { Locale, LocaleOptions } from '@/locale.ts';
+import { createLocale } from '@/locale.ts';
 
 const list = {
   MMMM: ['јануар', 'фебруар', 'март', 'април', 'мај', 'јун', 'јул', 'август', 'септембар', 'октобар', 'новембар', 'децембар'],
@@ -16,32 +16,15 @@ const list = {
   aa: ['a.m.', 'p.m.']
 };
 
-export default new class implements Locale {
-  getLocale () {
-    return 'sr-Cyrl';
-  }
-
-  getMonthList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.MMMM
-      : list.MMM;
-  }
-
-  getDayOfWeekList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.dddd
-      : options.style === 'short'
-        ? list.ddd
-        : list.dd;
-  }
-
-  getMeridiemList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? options.case === 'lowercase'
-        ? list.aa
-        : list.AA
-      : options.case === 'lowercase'
-        ? list.a
-        : list.A;
-  }
-}();
+export default createLocale({
+  getLocale: () => 'sr-Cyrl',
+  getLongMonthList: () => list.MMMM,
+  getShortMonthList: () => list.MMM,
+  getLongDayOfWeekList: () => list.dddd,
+  getShortDayOfWeekList: () => list.ddd,
+  getNarrowDayOfWeekList: () => list.dd,
+  getLongUppercaseMeridiemList: () => list.AA,
+  getLongLowercaseMeridiemList: () => list.aa,
+  getShortUppercaseMeridiemList: () => list.A,
+  getShortLowercaseMeridiemList: () => list.a
+});

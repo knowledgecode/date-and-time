@@ -2,7 +2,8 @@
  * @file Greek (el)
  */
 
-import type { Locale, LocaleOptions } from '@/locale.ts';
+import { createLocale } from '@/locale.ts';
+import type { LocaleOptions } from '@/locale.ts';
 
 const list = {
   MMMM: [
@@ -24,32 +25,15 @@ const addPlainMay = (months: string[], options: LocaleOptions) => options.ignore
   ? [...months, ...months.map(name => name.replace(/^Μ(?:άι|αΐ)/, 'Μαι'))]
   : months;
 
-export default new class implements Locale {
-  getLocale () {
-    return 'el';
-  }
-
-  getMonthList (options: LocaleOptions) {
-    return addPlainMay(options.style === 'long'
-      ? list.MMMM[+options.compiledObj.some(token => /^D+$/.test(token))]
-      : list.MMM, options);
-  }
-
-  getDayOfWeekList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.dddd
-      : options.style === 'short'
-        ? list.ddd
-        : list.dd;
-  }
-
-  getMeridiemList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? options.case === 'lowercase'
-        ? list.aa
-        : list.AA
-      : options.case === 'lowercase'
-        ? list.a
-        : list.A;
-  }
-}();
+export default createLocale({
+  getLocale: () => 'el',
+  getLongMonthList: options => addPlainMay(list.MMMM[+options.compiledObj.some(token => /^D+$/.test(token))], options),
+  getShortMonthList: options => addPlainMay(list.MMM, options),
+  getLongDayOfWeekList: () => list.dddd,
+  getShortDayOfWeekList: () => list.ddd,
+  getNarrowDayOfWeekList: () => list.dd,
+  getLongUppercaseMeridiemList: () => list.AA,
+  getLongLowercaseMeridiemList: () => list.aa,
+  getShortUppercaseMeridiemList: () => list.A,
+  getShortLowercaseMeridiemList: () => list.a
+});

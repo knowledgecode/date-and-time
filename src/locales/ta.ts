@@ -2,7 +2,7 @@
  * @file Tamil (ta)
  */
 
-import type { Locale, LocaleOptions } from '@/locale.ts';
+import { createLocale } from '@/locale.ts';
 
 const list = {
   MMMM: ['ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆகஸ்ட்', 'செப்டம்பர்', 'அக்டோபர்', 'நவம்பர்', 'டிசம்பர்'],
@@ -16,32 +16,15 @@ const list = {
   aa: ['a.m.', 'p.m.']
 };
 
-export default new class implements Locale {
-  getLocale () {
-    return 'ta';
-  }
-
-  getMonthList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.MMMM
-      : list.MMM;
-  }
-
-  getDayOfWeekList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.dddd
-      : options.style === 'short'
-        ? list.ddd
-        : list.dd;
-  }
-
-  getMeridiemList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? options.case === 'lowercase'
-        ? list.aa
-        : list.AA
-      : options.case === 'lowercase'
-        ? list.a
-        : list.A;
-  }
-}();
+export default createLocale({
+  getLocale: () => 'ta',
+  getLongMonthList: () => list.MMMM,
+  getShortMonthList: () => list.MMM,
+  getLongDayOfWeekList: () => list.dddd,
+  getShortDayOfWeekList: () => list.ddd,
+  getNarrowDayOfWeekList: () => list.dd,
+  getLongUppercaseMeridiemList: () => list.AA,
+  getLongLowercaseMeridiemList: () => list.aa,
+  getShortUppercaseMeridiemList: () => list.A,
+  getShortLowercaseMeridiemList: () => list.a
+});

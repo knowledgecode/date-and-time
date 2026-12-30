@@ -2,7 +2,7 @@
  * @file Persian (fa)
  */
 
-import type { Locale, LocaleOptions } from '@/locale.ts';
+import { createLocale } from '@/locale.ts';
 
 const list = {
   MMMM: ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'],
@@ -16,32 +16,15 @@ const list = {
   aa: ['قبل‌ازظهر', 'بعدازظهر']
 };
 
-export default new class implements Locale {
-  getLocale () {
-    return 'fa';
-  }
-
-  getMonthList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.MMMM
-      : list.MMM;
-  }
-
-  getDayOfWeekList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.dddd
-      : options.style === 'short'
-        ? list.ddd
-        : list.dd;
-  }
-
-  getMeridiemList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? options.case === 'lowercase'
-        ? list.aa
-        : list.AA
-      : options.case === 'lowercase'
-        ? list.a
-        : list.A;
-  }
-}();
+export default createLocale({
+  getLocale: () => 'fa',
+  getLongMonthList: () => list.MMMM,
+  getShortMonthList: () => list.MMM,
+  getLongDayOfWeekList: () => list.dddd,
+  getShortDayOfWeekList: () => list.ddd,
+  getNarrowDayOfWeekList: () => list.dd,
+  getLongUppercaseMeridiemList: () => list.AA,
+  getLongLowercaseMeridiemList: () => list.aa,
+  getShortUppercaseMeridiemList: () => list.A,
+  getShortLowercaseMeridiemList: () => list.a
+});

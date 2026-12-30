@@ -35,6 +35,63 @@ format(new Date(2025, 2, 8), 'MMMM YYYY', { locale: ru });
 // => март 2025
 ```
 
+### Changing the Names
+
+A bundled locale has one method for each list of names. To use other names, pass a copy of the locale with your own method. The other lists stay as they are.
+
+| Token | Method | Names in the list |
+| --- | --- | --- |
+| `MMMM` | `getLongMonthList` | 12, from January |
+| `MMM` | `getShortMonthList` | 12, from January |
+| `dddd` | `getLongDayOfWeekList` | 7, from Sunday |
+| `ddd` | `getShortDayOfWeekList` | 7, from Sunday |
+| `dd` | `getNarrowDayOfWeekList` | 7, from Sunday |
+| `AA` | `getLongUppercaseMeridiemList` | 2, AM and PM |
+| `aa` | `getLongLowercaseMeridiemList` | 2, AM and PM |
+| `A` | `getShortUppercaseMeridiemList` | 2, AM and PM |
+| `a` | `getShortLowercaseMeridiemList` | 2, AM and PM |
+
+```typescript
+import { format, parse } from 'date-and-time';
+import de from 'date-and-time/locales/de';
+
+const austrian = {
+  ...de,
+  getShortMonthList: () => ['Jän', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
+};
+
+format(new Date(2025, 0, 8), 'D MMM', { locale: austrian });
+// => 8 Jän
+
+parse('8 Jän 2025', 'D MMM YYYY', { locale: austrian });
+// => Wed Jan 08 2025 00:00:00 GMT-0800
+```
+
+Pass the same copy to `format()` and `parse()`, so that `parse()` reads the names that `format()` writes. Leave `getLocale` as it is, since it identifies the language of the locale.
+
+Each method receives the tokens of the format string in `compiledObj`, so it can choose the names by what stands beside them. The following locale leaves out the full stop unless the format string has a day:
+
+```typescript
+import { format } from 'date-and-time';
+import de from 'date-and-time/locales/de';
+import type { Locale } from 'date-and-time/plugin';
+
+const months = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+
+const locale: Locale = {
+  ...de,
+  getShortMonthList: options => options.compiledObj.some(token => /^D+$/.test(token))
+    ? de.getShortMonthList(options)
+    : months
+};
+
+format(new Date(2025, 0, 8), 'D MMM YYYY', { locale });
+// => 8 Jan. 2025
+
+format(new Date(2025, 0, 8), 'MMM YYYY', { locale });
+// => Jan 2025
+```
+
 ## Supported Locales
 
 The following 41 locales are available:

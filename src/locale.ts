@@ -15,7 +15,28 @@ export interface LocaleOptions {
   ignoreCase?: boolean;
 }
 
-export interface Locale {
+type GetList = (options: LocaleOptions) => string[];
+
+/**
+ * One method for each list of names. A copy of a bundled locale can replace any of them.
+ */
+export interface NameLists {
+  getLongMonthList: GetList;
+  getShortMonthList: GetList;
+  getLongDayOfWeekList: GetList;
+  getShortDayOfWeekList: GetList;
+  getNarrowDayOfWeekList: GetList;
+  getLongUppercaseMeridiemList: GetList;
+  getLongLowercaseMeridiemList: GetList;
+  getShortUppercaseMeridiemList: GetList;
+  getShortLowercaseMeridiemList: GetList;
+}
+
+/**
+ * `format()`, `parse()`, and the plugins call the methods declared here. Those of a bundled locale
+ * take their result from the methods of `NameLists`, which a locale written from scratch can leave out.
+ */
+export interface Locale extends Partial<NameLists> {
   /**
    * Returns the language tag of the locale.
    */
@@ -32,3 +53,40 @@ export interface Locale {
   getDayOfWeekList: (options: LocaleOptions) => string[];
   getMeridiemList: (options: LocaleOptions) => string[];
 }
+
+/**
+ * Creates a bundled locale from its lists of names. The methods added here take a list from the locale
+ * they are called on, so a copy of the locale can replace it. A locale that borrows only these methods
+ * has no such list, and gets the original one.
+ */
+export const createLocale = (lists: NameLists & Pick<Locale, 'getLocale'>): Required<Locale> => {
+  const getList = (locale: Partial<NameLists> | undefined, name: keyof NameLists, options: LocaleOptions) => {
+    return locale?.[name]?.(options) ?? lists[name](options);
+  };
+
+  return {
+    ...lists,
+
+    getMonthList (this: Partial<NameLists> | undefined, options) {
+      return getList(this, options.style === 'long' ? 'getLongMonthList' : 'getShortMonthList', options);
+    },
+
+    getDayOfWeekList (this: Partial<NameLists> | undefined, options) {
+      return getList(this, options.style === 'long'
+        ? 'getLongDayOfWeekList'
+        : options.style === 'short'
+          ? 'getShortDayOfWeekList'
+          : 'getNarrowDayOfWeekList', options);
+    },
+
+    getMeridiemList (this: Partial<NameLists> | undefined, options) {
+      return getList(this, options.style === 'long'
+        ? options.case === 'lowercase'
+          ? 'getLongLowercaseMeridiemList'
+          : 'getLongUppercaseMeridiemList'
+        : options.case === 'lowercase'
+          ? 'getShortLowercaseMeridiemList'
+          : 'getShortUppercaseMeridiemList', options);
+    }
+  };
+};
