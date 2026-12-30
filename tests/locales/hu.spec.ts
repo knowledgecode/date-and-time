@@ -5,7 +5,7 @@ const locale = {
   MMMM: ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'],
   MMM: ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'],
   dddd: ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat'],
-  ddd: ['vas', 'hét', 'kedd', 'sze', 'csüt', 'pén', 'szo'],
+  ddd: ['V', 'H', 'K', 'Sze', 'Cs', 'P', 'Szo'],
   dd: ['V', 'H', 'K', 'Sze', 'Cs', 'P', 'Szo'],
   A: ['DE', 'DU'],
   AA: ['DE.', 'DU.'],

@@ -12,7 +12,7 @@ const locale = {
   MMM: [abbreviatedMonths, abbreviatedMonths],
   dddd: ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'],
   ddd: ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'],
-  dd: ['N', 'P', 'Ú', 'S', 'Č', 'P', 'S'],
+  dd: ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'],
   A: ['dop.', 'odp.'],
   AA: ['dop.', 'odp.'],
   a: ['dop.', 'odp.'],

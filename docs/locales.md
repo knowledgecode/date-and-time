@@ -133,6 +133,8 @@ import cs from 'date-and-time/locales/cs';
 
 `MMM` gives the abbreviated month name, such as `bře` for March. In versions 4.0.0 through 4.9.0, it gave the full name, such as `březen`, when the format string had no day token. `parse()` no longer reads those strings with `MMM`; use `MMMM` instead.
 
+`dd` gives the two-letter weekday name, such as `po` for Monday. In versions 4.0.0 through 4.9.2, it gave a single letter, and some weekdays shared one, such as `P` for Monday and Friday. The `day-of-week` plugin no longer reads those letters.
+
 ### da (Danish)
 
 ```typescript
@@ -207,6 +209,8 @@ For October, `MMMM` gives `अक्टूबर` and `MMM` gives `अक्ट�
 import hu from 'date-and-time/locales/hu';
 ```
 
+`ddd` gives the short weekday name, such as `H` for Monday. In 4.9.2 and earlier, it gave a longer form, such as `hét`. The `day-of-week` plugin no longer reads those names, except `sze` and `szo` with the `ignoreCase` option.
+
 ### id (Indonesian)
 
 ```typescript
@@ -242,6 +246,8 @@ import ms from 'date-and-time/locales/ms';
 ```typescript
 import my from 'date-and-time/locales/my';
 ```
+
+`dd` gives a different name for each weekday, such as `လာ` for Monday. In versions 4.0.0 through 4.9.2, it gave a single letter, and Sunday and Monday shared `တ`. The `day-of-week` plugin no longer reads those letters.
 
 ### nl (Dutch)
 
@@ -293,6 +299,8 @@ import ru from 'date-and-time/locales/ru';
 import rw from 'date-and-time/locales/rw';
 ```
 
+`MMM`, `ddd`, and `dd` give names that start with a capital letter, such as `Mut.` for January. In versions 4.0.0 through 4.9.2, those names were in lowercase, such as `mut.`. `parse()` and the `day-of-week` plugin read the lowercase names only with the `ignoreCase` option.
+
 ### sr-Cyrl (Serbian Cyrillic)
 
 ```typescript
@@ -323,6 +331,8 @@ import ta from 'date-and-time/locales/ta';
 import th from 'date-and-time/locales/th';
 ```
 
+`ddd` gives the short weekday name, such as `จันทร์` for Monday. In versions 4.0.0 through 4.9.2, it gave the same form as `dd`, such as `จ.`. The `day-of-week` plugin still reads those names with `ddd`.
+
 ### tr (Turkish)
 
 ```typescript
@@ -352,6 +362,8 @@ import uzLatn from 'date-and-time/locales/uz-Latn';
 ```typescript
 import vi from 'date-and-time/locales/vi';
 ```
+
+`ddd` gives the short weekday name, such as `Thứ 2` for Monday. In versions 4.0.0 through 4.9.2, it gave names such as `Th 2`. The `day-of-week` plugin no longer reads those names.
 
 ### zh-Hans (Simplified Chinese)
 
