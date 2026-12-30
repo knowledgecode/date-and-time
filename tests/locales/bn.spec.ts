@@ -16,4 +16,4 @@ const locale = {
   aa: ['a.m.', 'p.m.']
 };
 
-testLocale(lo, locale);
+testLocale(lo, locale, { MMMM: ['জানুয়ারী', 'ফেব্রুয়ারী'] });

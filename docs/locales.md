@@ -123,6 +123,8 @@ import az from 'date-and-time/locales/az';
 import bn from 'date-and-time/locales/bn';
 ```
 
+`MMMM` gives `জানুয়ারি` for January and `ফেব্রুয়ারি` for February. In versions 4.0.0 through 4.9.2, it gave `জানুয়ারী` and `ফেব্রুয়ারী`. `parse()` still reads those names.
+
 ### cs (Czech)
 
 ```typescript
@@ -196,6 +198,8 @@ import he from 'date-and-time/locales/he';
 ```typescript
 import hi from 'date-and-time/locales/hi';
 ```
+
+For October, `MMMM` gives `अक्टूबर` and `MMM` gives `अक्टू॰`. In versions 4.0.0 through 4.9.2, they gave `अक्तूबर` and `अक्तू॰`. `parse()` still reads those names.
 
 ### hu (Hungarian)
 

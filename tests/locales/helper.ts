@@ -18,6 +18,8 @@ interface LocaleStrings {
 
 interface Case {
   pattern: string;
+  // Test name, when it is not the pattern
+  name?: string;
   texts: string[];
   toDate: (index: number) => Date;
   // Set when parse() cannot restore the formatted date
@@ -63,8 +65,12 @@ const getCases = (strings: LocaleStrings): Case[] => [
   }))
 ];
 
-export const testLocale = (locale: Locale, strings: LocaleStrings) => {
+// `older` holds the names, listed from the first one, that parse() reads and format() does not write.
+export const testLocale = (locale: Locale, strings: LocaleStrings, older: Partial<LocaleStrings> = {}) => {
   const cases = getCases(strings);
+  const olderCases = getCases({ ...strings, ...older })
+    .filter(({ pattern }) => pattern in older)
+    .map(olderCase => ({ ...olderCase, name: `${olderCase.pattern} older names` }));
 
   describe('formatter', () => {
     for (const { pattern, texts, toDate } of cases) {
@@ -77,16 +83,16 @@ export const testLocale = (locale: Locale, strings: LocaleStrings) => {
   });
 
   describe('parser', () => {
-    for (const { pattern, texts, toDate, parsed } of cases) {
+    for (const { pattern, name = pattern, texts, toDate, parsed } of [...cases, ...olderCases]) {
       const plugins = [parser];
 
-      test(pattern, () => {
+      test(name, () => {
         texts.forEach((text, index) => {
           expect(parse(text, pattern, { locale, plugins })).toEqual(parsed ?? toDate(index));
         });
       });
 
-      test(`${pattern} ignoreCase`, () => {
+      test(`${name} ignoreCase`, () => {
         texts.forEach((text, index) => {
           expect(parse(text, pattern, { locale, plugins, ignoreCase: true })).toEqual(parsed ?? toDate(index));
         });
