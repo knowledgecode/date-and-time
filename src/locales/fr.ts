@@ -4,27 +4,15 @@
 
 import { createLocale } from '@/locale.ts';
 
-const list = {
-  MMMM: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
-  MMM: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
-  dddd: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
-  ddd: ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'],
-  dd: ['Di', 'Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa'],
-  A: ['AM', 'PM'],
-  AA: ['A.M.', 'P.M.'],
-  a: ['am', 'pm'],
-  aa: ['a.m.', 'p.m.']
-};
-
 export default createLocale({
   getLocale: () => 'fr',
-  getLongMonthList: () => list.MMMM,
-  getShortMonthList: () => list.MMM,
-  getLongDayOfWeekList: () => list.dddd,
-  getShortDayOfWeekList: () => list.ddd,
-  getNarrowDayOfWeekList: () => list.dd,
-  getLongUppercaseMeridiemList: () => list.AA,
-  getLongLowercaseMeridiemList: () => list.aa,
-  getShortUppercaseMeridiemList: () => list.A,
-  getShortLowercaseMeridiemList: () => list.a
+  getLongMonthList: () => ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+  getShortMonthList: () => ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+  getLongDayOfWeekList: () => ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
+  getShortDayOfWeekList: () => ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'],
+  getNarrowDayOfWeekList: () => ['Di', 'Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa'],
+  getLongUppercaseMeridiemList: () => ['A.M.', 'P.M.'],
+  getLongLowercaseMeridiemList: () => ['a.m.', 'p.m.'],
+  getShortUppercaseMeridiemList: () => ['AM', 'PM'],
+  getShortLowercaseMeridiemList: () => ['am', 'pm']
 });

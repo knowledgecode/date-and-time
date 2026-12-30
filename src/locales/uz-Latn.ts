@@ -3,34 +3,23 @@
  */
 
 import { createLocale } from '@/locale.ts';
+import type { CompiledObject } from '@/compile.ts';
 
-const list = {
-  MMMM: [
-    ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'],
-    ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr']
-  ],
-  MMM: [
-    ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyn', 'Iyl', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'],
-    ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek']
-  ],
-  dddd: ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'],
-  ddd: ['Yak', 'Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan'],
-  dd: ['Yak', 'Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan'],
-  A: ['TO', 'TK'],
-  AA: ['TO', 'TK'],
-  a: ['TO', 'TK'],
-  aa: ['TO', 'TK']
-};
+const hasToken = (tokens: CompiledObject, pattern: RegExp) => tokens.some(token => pattern.test(token));
 
 export default createLocale({
   getLocale: () => 'uz-Latn',
-  getLongMonthList: options => list.MMMM[+options.compiledObj.some(token => /^[YD]+$/.test(token))],
-  getShortMonthList: options => list.MMM[+options.compiledObj.some(token => /^[YD]+$/.test(token))],
-  getLongDayOfWeekList: () => list.dddd,
-  getShortDayOfWeekList: () => list.ddd,
-  getNarrowDayOfWeekList: () => list.dd,
-  getLongUppercaseMeridiemList: () => list.AA,
-  getLongLowercaseMeridiemList: () => list.aa,
-  getShortUppercaseMeridiemList: () => list.A,
-  getShortLowercaseMeridiemList: () => list.a
+  getLongMonthList: options => hasToken(options.compiledObj, /^[YD]+$/)
+    ? ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr']
+    : ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'],
+  getShortMonthList: options => hasToken(options.compiledObj, /^[YD]+$/)
+    ? ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek']
+    : ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyn', 'Iyl', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'],
+  getLongDayOfWeekList: () => ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'],
+  getShortDayOfWeekList: () => ['Yak', 'Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan'],
+  getNarrowDayOfWeekList: () => ['Yak', 'Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan'],
+  getLongUppercaseMeridiemList: () => ['TO', 'TK'],
+  getLongLowercaseMeridiemList: () => ['TO', 'TK'],
+  getShortUppercaseMeridiemList: () => ['TO', 'TK'],
+  getShortLowercaseMeridiemList: () => ['TO', 'TK']
 });

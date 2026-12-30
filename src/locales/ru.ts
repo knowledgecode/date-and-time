@@ -3,34 +3,23 @@
  */
 
 import { createLocale } from '@/locale.ts';
+import type { CompiledObject } from '@/compile.ts';
 
-const list = {
-  MMMM: [
-    ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'],
-    ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
-  ],
-  MMM: [
-    ['янв.', 'февр.', 'март', 'апр.', 'май', 'июнь', 'июль', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.'],
-    ['янв.', 'февр.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.']
-  ],
-  dddd: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
-  ddd: ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'],
-  dd: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
-  A: ['AM', 'PM'],
-  AA: ['A.M.', 'P.M.'],
-  a: ['am', 'pm'],
-  aa: ['a.m.', 'p.m.']
-};
+const hasToken = (tokens: CompiledObject, pattern: RegExp) => tokens.some(token => pattern.test(token));
 
 export default createLocale({
   getLocale: () => 'ru',
-  getLongMonthList: options => list.MMMM[+options.compiledObj.some(token => /^D+$/.test(token))],
-  getShortMonthList: options => list.MMM[+options.compiledObj.some(token => /^D+$/.test(token))],
-  getLongDayOfWeekList: () => list.dddd,
-  getShortDayOfWeekList: () => list.ddd,
-  getNarrowDayOfWeekList: () => list.dd,
-  getLongUppercaseMeridiemList: () => list.AA,
-  getLongLowercaseMeridiemList: () => list.aa,
-  getShortUppercaseMeridiemList: () => list.A,
-  getShortLowercaseMeridiemList: () => list.a
+  getLongMonthList: options => hasToken(options.compiledObj, /^D+$/)
+    ? ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
+    : ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'],
+  getShortMonthList: options => hasToken(options.compiledObj, /^D+$/)
+    ? ['янв.', 'февр.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.']
+    : ['янв.', 'февр.', 'март', 'апр.', 'май', 'июнь', 'июль', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.'],
+  getLongDayOfWeekList: () => ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
+  getShortDayOfWeekList: () => ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'],
+  getNarrowDayOfWeekList: () => ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+  getLongUppercaseMeridiemList: () => ['A.M.', 'P.M.'],
+  getLongLowercaseMeridiemList: () => ['a.m.', 'p.m.'],
+  getShortUppercaseMeridiemList: () => ['AM', 'PM'],
+  getShortLowercaseMeridiemList: () => ['am', 'pm']
 });
