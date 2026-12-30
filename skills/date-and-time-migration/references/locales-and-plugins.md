@@ -92,7 +92,7 @@ Locale data was regenerated for v4, so text changed even where the code name did
 |--------|-------|----|----|
 | `ja` | `MMMM`, `MMM` | `8月` | `8` |
 | `fr` | `A` | `matin`, `l'après-midi` | `AM`, `PM` |
-| `de` | `MMM` | `Mrz.` | `März` |
+| `de` | `MMM` | `Mrz.` | `März`, or `Mär` in a pattern with neither a year nor a day |
 | `pt` to `pt-BR` | `MMMM` | `Janeiro` | `janeiro` |
 | `pt` to `pt-BR` | `A` | `da madrugada`, `da manhã`, `da tarde`, `da noite` | `AM`, `PM` |
 

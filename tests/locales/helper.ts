@@ -8,7 +8,7 @@ interface LocaleStrings {
   MMMM: string[] | string[][];
   MMM: string[] | string[][];
   dddd: string[];
-  ddd: string[];
+  ddd: string[] | string[][];
   dd: string[];
   A: string[];
   AA: string[];
@@ -37,16 +37,25 @@ const getMonthCases = (pattern: string, names: string[] | string[][]): Case[] =>
     : [{ pattern, texts: names, toDate }];
 };
 
+const getWeekdayCases = (pattern: string, names: string[] | string[][]): Case[] => {
+  const toDate = (index: number) => new Date(1970, 0, index + 4);
+  // A weekday name does not identify a date, so parse() returns the default date.
+  const parsed = new Date(1970, 0, 1);
+
+  return isNested(names)
+    ? [
+      { pattern, texts: names[0], toDate, parsed },
+      { pattern: `${pattern} D`, texts: names[1].map((name, index) => `${name} ${String(index + 4)}`), toDate }
+    ]
+    : [{ pattern, texts: names, toDate, parsed }];
+};
+
 const getCases = (strings: LocaleStrings): Case[] => [
   ...getMonthCases('MMMM', strings.MMMM),
   ...getMonthCases('MMM', strings.MMM),
-  ...(['dddd', 'ddd', 'dd'] as const).map(pattern => ({
-    pattern,
-    texts: strings[pattern],
-    toDate: (index: number) => new Date(1970, 0, index + 4),
-    // A weekday name does not identify a date, so parse() returns the default date.
-    parsed: new Date(1970, 0, 1)
-  })),
+  ...getWeekdayCases('dddd', strings.dddd),
+  ...getWeekdayCases('ddd', strings.ddd),
+  ...getWeekdayCases('dd', strings.dd),
   ...(['A', 'AA', 'a', 'aa'] as const).map(pattern => ({
     pattern,
     texts: strings[pattern],
@@ -69,7 +78,7 @@ export const testLocale = (locale: Locale, strings: LocaleStrings) => {
 
   describe('parser', () => {
     for (const { pattern, texts, toDate, parsed } of cases) {
-      const plugins = parsed ? [parser] : [];
+      const plugins = [parser];
 
       test(pattern, () => {
         texts.forEach((text, index) => {

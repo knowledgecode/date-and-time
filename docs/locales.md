@@ -17,12 +17,19 @@ format(date, 'ddd, D MMM', { locale: es });
 // => sáb, 23 ago
 ```
 
-## Context-Dependent Month Names
+## Context-Dependent Names
 
-Some languages use a different form of the month name after a day number. These locales switch to that form when the format string contains a day token (`D` or `DD`), in both `format()` and `parse()`:
+Some languages write a month or weekday name differently within a date. These locales switch to that form depending on the other tokens in the format string:
 
-- `ru` - both `MMMM` and `MMM`
-- `cs`, `el`, `fi`, `pl`, `uk` - `MMMM` only
+| Locales | Tokens | Use the form within a date when the format string has |
+| --- | --- | --- |
+| `cs`, `el`, `fi`, `pl`, `uk` | `MMMM` | a day |
+| `ru` | `MMMM`, `MMM` | a day |
+| `bn`, `de`, `no` | `MMM` | a year or a day |
+| `uz-Latn`, `vi` | `MMMM`, `MMM` | a year or a day |
+| `az`, `de` | `ddd` | a day, or a time (`h`, or `H` with `m`) without a year, month, fractional second, or time zone |
+
+`parse()` and the `day-of-week` plugin follow the same rule, so they read only the form that `format()` writes with the same format string.
 
 ```typescript
 import { format } from 'date-and-time';
@@ -91,6 +98,8 @@ format(new Date(2025, 0, 8), 'D MMM YYYY', { locale });
 format(new Date(2025, 0, 8), 'MMM YYYY', { locale });
 // => Jan 2025
 ```
+
+In versions 4.0.0 through 4.9.2, `bn`, `de`, `no`, `uz-Latn`, and `vi` always used the form within a date, and `az` always used the name on its own. To keep writing and reading those names, replace the list with one that holds them, as `austrian` does above.
 
 ## Supported Locales
 

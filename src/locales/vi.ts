@@ -5,8 +5,14 @@
 import { createLocale } from '@/locale.ts';
 
 const list = {
-  MMMM: ['tháng 1', 'tháng 2', 'tháng 3', 'tháng 4', 'tháng 5', 'tháng 6', 'tháng 7', 'tháng 8', 'tháng 9', 'tháng 10', 'tháng 11', 'tháng 12'],
-  MMM: ['thg 1', 'thg 2', 'thg 3', 'thg 4', 'thg 5', 'thg 6', 'thg 7', 'thg 8', 'thg 9', 'thg 10', 'thg 11', 'thg 12'],
+  MMMM: [
+    ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
+    ['tháng 1', 'tháng 2', 'tháng 3', 'tháng 4', 'tháng 5', 'tháng 6', 'tháng 7', 'tháng 8', 'tháng 9', 'tháng 10', 'tháng 11', 'tháng 12']
+  ],
+  MMM: [
+    ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
+    ['thg 1', 'thg 2', 'thg 3', 'thg 4', 'thg 5', 'thg 6', 'thg 7', 'thg 8', 'thg 9', 'thg 10', 'thg 11', 'thg 12']
+  ],
   dddd: ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'],
   ddd: ['CN', 'Th 2', 'Th 3', 'Th 4', 'Th 5', 'Th 6', 'Th 7'],
   dd: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
@@ -18,8 +24,8 @@ const list = {
 
 export default createLocale({
   getLocale: () => 'vi',
-  getLongMonthList: () => list.MMMM,
-  getShortMonthList: () => list.MMM,
+  getLongMonthList: options => list.MMMM[+options.compiledObj.some(token => /^[YD]+$/.test(token))],
+  getShortMonthList: options => list.MMM[+options.compiledObj.some(token => /^[YD]+$/.test(token))],
   getLongDayOfWeekList: () => list.dddd,
   getShortDayOfWeekList: () => list.ddd,
   getNarrowDayOfWeekList: () => list.dd,
