@@ -27,6 +27,13 @@ describe('plugins', () => {
     expect(format(winter, 'Z z', { plugins: [zonename], timeZone: 'America/Whitehorse' })).toBe('-0700 MST');
   });
 
+  test('z and zz in a zone without a name', () => {
+    const now = new Date(2025, 1 - 1, 1, 0);
+
+    expect(format(now, 'z', { plugins: [zonename], timeZone: 'Etc/GMT+5' })).toBe('');
+    expect(format(now, 'zz', { plugins: [zonename], timeZone: 'Etc/GMT+5' })).toBe('');
+  });
+
   test('zz', () => {
     const now = new Date(2025, 1 - 1, 1, 0);
 

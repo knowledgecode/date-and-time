@@ -2,49 +2,22 @@
  * @file Finnish (fi)
  */
 
-import type { Locale, LocaleOptions } from '@/locale.ts';
+import { createLocale } from '@/locale.ts';
+import type { CompiledObject } from '@/compile.ts';
 
-const list = {
-  MMMM: [
-    ['tammikuu', 'helmikuu', 'maaliskuu', 'huhtikuu', 'toukokuu', 'kesäkuu', 'heinäkuu', 'elokuu', 'syyskuu', 'lokakuu', 'marraskuu', 'joulukuu'],
-    ['tammikuuta', 'helmikuuta', 'maaliskuuta', 'huhtikuuta', 'toukokuuta', 'kesäkuuta', 'heinäkuuta', 'elokuuta', 'syyskuuta', 'lokakuuta', 'marraskuuta', 'joulukuuta']
-  ],
-  MMM: ['tammi', 'helmi', 'maalis', 'huhti', 'touko', 'kesä', 'heinä', 'elo', 'syys', 'loka', 'marras', 'joulu'],
-  dddd: ['sunnuntai', 'maanantai', 'tiistai', 'keskiviikko', 'torstai', 'perjantai', 'lauantai'],
-  ddd: ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'],
-  dd: ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'],
-  A: ['ap.', 'ip.'],
-  AA: ['ap.', 'ip.'],
-  a: ['ap.', 'ip.'],
-  aa: ['ap.', 'ip.']
-};
+const hasToken = (tokens: CompiledObject, pattern: RegExp) => tokens.some(token => pattern.test(token));
 
-export default new class implements Locale {
-  getLocale () {
-    return 'fi';
-  }
-
-  getMonthList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.MMMM[+options.compiledObj.some(token => /^D+$/.test(token))]
-      : list.MMM;
-  }
-
-  getDayOfWeekList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.dddd
-      : options.style === 'short'
-        ? list.ddd
-        : list.dd;
-  }
-
-  getMeridiemList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? options.case === 'lowercase'
-        ? list.aa
-        : list.AA
-      : options.case === 'lowercase'
-        ? list.a
-        : list.A;
-  }
-}();
+export default createLocale({
+  getLocale: () => 'fi',
+  getLongMonthList: options => hasToken(options.compiledObj, /^D+$/)
+    ? ['tammikuuta', 'helmikuuta', 'maaliskuuta', 'huhtikuuta', 'toukokuuta', 'kesäkuuta', 'heinäkuuta', 'elokuuta', 'syyskuuta', 'lokakuuta', 'marraskuuta', 'joulukuuta']
+    : ['tammikuu', 'helmikuu', 'maaliskuu', 'huhtikuu', 'toukokuu', 'kesäkuu', 'heinäkuu', 'elokuu', 'syyskuu', 'lokakuu', 'marraskuu', 'joulukuu'],
+  getShortMonthList: () => ['tammi', 'helmi', 'maalis', 'huhti', 'touko', 'kesä', 'heinä', 'elo', 'syys', 'loka', 'marras', 'joulu'],
+  getLongDayOfWeekList: () => ['sunnuntai', 'maanantai', 'tiistai', 'keskiviikko', 'torstai', 'perjantai', 'lauantai'],
+  getShortDayOfWeekList: () => ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'],
+  getNarrowDayOfWeekList: () => ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'],
+  getLongUppercaseMeridiemList: () => ['ap.', 'ip.'],
+  getLongLowercaseMeridiemList: () => ['ap.', 'ip.'],
+  getShortUppercaseMeridiemList: () => ['ap.', 'ip.'],
+  getShortLowercaseMeridiemList: () => ['ap.', 'ip.']
+});

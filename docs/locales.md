@@ -17,12 +17,19 @@ format(date, 'ddd, D MMM', { locale: es });
 // => sáb, 23 ago
 ```
 
-## Context-Dependent Month Names
+## Context-Dependent Names
 
-Some languages use a different form of the month name after a day number. These locales switch to that form when the format string contains a day token (`D` or `DD`), in both `format()` and `parse()`:
+Some languages write a month or weekday name differently within a date. These locales switch to that form depending on the other tokens in the format string:
 
-- `ru` - both `MMMM` and `MMM`
-- `cs`, `el`, `fi`, `pl`, `uk` - `MMMM` only
+| Locales | Tokens | Use the form within a date when the format string has |
+| --- | --- | --- |
+| `cs`, `el`, `fi`, `pl`, `uk` | `MMMM` | a day |
+| `ru` | `MMMM`, `MMM` | a day |
+| `bn`, `de`, `no` | `MMM` | a year or a day |
+| `uz-Latn`, `vi` | `MMMM`, `MMM` | a year or a day |
+| `az`, `de` | `ddd` | a day, or a time (`h`, or `H` with `m`) without a year, month, fractional second, or time zone |
+
+`parse()` and the `day-of-week` plugin follow the same rule, so they read only the form that `format()` writes with the same format string.
 
 ```typescript
 import { format } from 'date-and-time';
@@ -34,6 +41,65 @@ format(new Date(2025, 2, 8), 'D MMMM YYYY', { locale: ru });
 format(new Date(2025, 2, 8), 'MMMM YYYY', { locale: ru });
 // => март 2025
 ```
+
+### Changing the Names
+
+A bundled locale has one method for each list of names. To use other names, pass a copy of the locale with your own method. The other lists stay as they are.
+
+| Token | Method | Names in the list |
+| --- | --- | --- |
+| `MMMM` | `getLongMonthList` | 12, from January |
+| `MMM` | `getShortMonthList` | 12, from January |
+| `dddd` | `getLongDayOfWeekList` | 7, from Sunday |
+| `ddd` | `getShortDayOfWeekList` | 7, from Sunday |
+| `dd` | `getNarrowDayOfWeekList` | 7, from Sunday |
+| `AA` | `getLongUppercaseMeridiemList` | 2, AM and PM |
+| `aa` | `getLongLowercaseMeridiemList` | 2, AM and PM |
+| `A` | `getShortUppercaseMeridiemList` | 2, AM and PM |
+| `a` | `getShortLowercaseMeridiemList` | 2, AM and PM |
+
+```typescript
+import { format, parse } from 'date-and-time';
+import de from 'date-and-time/locales/de';
+
+const austrian = {
+  ...de,
+  getShortMonthList: () => ['Jän', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
+};
+
+format(new Date(2025, 0, 8), 'D MMM', { locale: austrian });
+// => 8 Jän
+
+parse('8 Jän 2025', 'D MMM YYYY', { locale: austrian });
+// => Wed Jan 08 2025 00:00:00 GMT-0800
+```
+
+Pass the same copy to `format()` and `parse()`, so that `parse()` reads the names that `format()` writes. Leave `getLocale` as it is, since it identifies the language of the locale.
+
+Each method receives the tokens of the format string in `compiledObj`, so it can choose the names by what stands beside them. The following locale leaves out the full stop unless the format string has a day:
+
+```typescript
+import { format } from 'date-and-time';
+import de from 'date-and-time/locales/de';
+import type { Locale } from 'date-and-time/plugin';
+
+const months = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+
+const locale: Locale = {
+  ...de,
+  getShortMonthList: options => options.compiledObj.some(token => /^D+$/.test(token))
+    ? de.getShortMonthList(options)
+    : months
+};
+
+format(new Date(2025, 0, 8), 'D MMM YYYY', { locale });
+// => 8 Jan. 2025
+
+format(new Date(2025, 0, 8), 'MMM YYYY', { locale });
+// => Jan 2025
+```
+
+In versions 4.0.0 through 4.9.2, `bn`, `de`, `no`, `uz-Latn`, and `vi` always used the form within a date, and `az` always used the name on its own. To keep writing and reading those names, replace the list with one that holds them, as `austrian` does above.
 
 ## Supported Locales
 
@@ -57,6 +123,8 @@ import az from 'date-and-time/locales/az';
 import bn from 'date-and-time/locales/bn';
 ```
 
+`MMMM` gives `জানুয়ারি` for January and `ফেব্রুয়ারি` for February. In versions 4.0.0 through 4.9.2, it gave `জানুয়ারী` and `ফেব্রুয়ারী`. `parse()` still reads those names.
+
 ### cs (Czech)
 
 ```typescript
@@ -64,6 +132,8 @@ import cs from 'date-and-time/locales/cs';
 ```
 
 `MMM` gives the abbreviated month name, such as `bře` for March. In versions 4.0.0 through 4.9.0, it gave the full name, such as `březen`, when the format string had no day token. `parse()` no longer reads those strings with `MMM`; use `MMMM` instead.
+
+`dd` gives the two-letter weekday name, such as `po` for Monday. In versions 4.0.0 through 4.9.2, it gave a single letter, and some weekdays shared one, such as `P` for Monday and Friday. The `day-of-week` plugin no longer reads those letters.
 
 ### da (Danish)
 
@@ -131,11 +201,15 @@ import he from 'date-and-time/locales/he';
 import hi from 'date-and-time/locales/hi';
 ```
 
+For October, `MMMM` gives `अक्टूबर` and `MMM` gives `अक्टू॰`. In versions 4.0.0 through 4.9.2, they gave `अक्तूबर` and `अक्तू॰`. `parse()` still reads those names.
+
 ### hu (Hungarian)
 
 ```typescript
 import hu from 'date-and-time/locales/hu';
 ```
+
+`ddd` gives the short weekday name, such as `H` for Monday. In 4.9.2 and earlier, it gave a longer form, such as `hét`. The `day-of-week` plugin no longer reads those names, except `sze` and `szo` with the `ignoreCase` option.
 
 ### id (Indonesian)
 
@@ -172,6 +246,8 @@ import ms from 'date-and-time/locales/ms';
 ```typescript
 import my from 'date-and-time/locales/my';
 ```
+
+`dd` gives a different name for each weekday, such as `လာ` for Monday. In versions 4.0.0 through 4.9.2, it gave a single letter, and Sunday and Monday shared `တ`. The `day-of-week` plugin no longer reads those letters.
 
 ### nl (Dutch)
 
@@ -223,6 +299,8 @@ import ru from 'date-and-time/locales/ru';
 import rw from 'date-and-time/locales/rw';
 ```
 
+`MMM`, `ddd`, and `dd` give names that start with a capital letter, such as `Mut.` for January. In versions 4.0.0 through 4.9.2, those names were in lowercase, such as `mut.`. `parse()` and the `day-of-week` plugin read the lowercase names only with the `ignoreCase` option.
+
 ### sr-Cyrl (Serbian Cyrillic)
 
 ```typescript
@@ -253,6 +331,8 @@ import ta from 'date-and-time/locales/ta';
 import th from 'date-and-time/locales/th';
 ```
 
+`ddd` gives the short weekday name, such as `จันทร์` for Monday. In versions 4.0.0 through 4.9.2, it gave the same form as `dd`, such as `จ.`. The `day-of-week` plugin still reads those names with `ddd`.
+
 ### tr (Turkish)
 
 ```typescript
@@ -282,6 +362,8 @@ import uzLatn from 'date-and-time/locales/uz-Latn';
 ```typescript
 import vi from 'date-and-time/locales/vi';
 ```
+
+`ddd` gives the short weekday name, such as `Thứ 2` for Monday. In versions 4.0.0 through 4.9.2, it gave names such as `Th 2`. The `day-of-week` plugin no longer reads those names.
 
 ### zh-Hans (Simplified Chinese)
 

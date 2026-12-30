@@ -2,49 +2,22 @@
  * @file Polish (pl)
  */
 
-import type { Locale, LocaleOptions } from '@/locale.ts';
+import { createLocale } from '@/locale.ts';
+import type { CompiledObject } from '@/compile.ts';
 
-const list = {
-  MMMM: [
-    ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'],
-    ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia']
-  ],
-  MMM: ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'],
-  dddd: ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'],
-  ddd: ['niedz.', 'pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.'],
-  dd: ['ndz.', 'pn.', 'wt.', 'śr.', 'cz.', 'pt.', 'so.'],
-  A: ['AM', 'PM'],
-  AA: ['A.M.', 'P.M.'],
-  a: ['am', 'pm'],
-  aa: ['a.m.', 'p.m.']
-};
+const hasToken = (tokens: CompiledObject, pattern: RegExp) => tokens.some(token => pattern.test(token));
 
-export default new class implements Locale {
-  getLocale () {
-    return 'pl';
-  }
-
-  getMonthList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.MMMM[+options.compiledObj.some(token => /^D+$/.test(token))]
-      : list.MMM;
-  }
-
-  getDayOfWeekList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.dddd
-      : options.style === 'short'
-        ? list.ddd
-        : list.dd;
-  }
-
-  getMeridiemList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? options.case === 'lowercase'
-        ? list.aa
-        : list.AA
-      : options.case === 'lowercase'
-        ? list.a
-        : list.A;
-  }
-}();
+export default createLocale({
+  getLocale: () => 'pl',
+  getLongMonthList: options => hasToken(options.compiledObj, /^D+$/)
+    ? ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia']
+    : ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'],
+  getShortMonthList: () => ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'],
+  getLongDayOfWeekList: () => ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'],
+  getShortDayOfWeekList: () => ['niedz.', 'pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.'],
+  getNarrowDayOfWeekList: () => ['ndz.', 'pn.', 'wt.', 'śr.', 'cz.', 'pt.', 'so.'],
+  getLongUppercaseMeridiemList: () => ['A.M.', 'P.M.'],
+  getLongLowercaseMeridiemList: () => ['a.m.', 'p.m.'],
+  getShortUppercaseMeridiemList: () => ['AM', 'PM'],
+  getShortLowercaseMeridiemList: () => ['am', 'pm']
+});

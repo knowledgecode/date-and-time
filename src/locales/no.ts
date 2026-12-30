@@ -2,46 +2,22 @@
  * @file Norwegian (no)
  */
 
-import type { Locale, LocaleOptions } from '@/locale.ts';
+import { createLocale } from '@/locale.ts';
+import type { CompiledObject } from '@/compile.ts';
 
-const list = {
-  MMMM: ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'],
-  MMM: ['jan.', 'feb.', 'mars', 'apr.', 'mai', 'juni', 'juli', 'aug.', 'sep.', 'okt.', 'nov.', 'des.'],
-  dddd: ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'],
-  ddd: ['søn.', 'man.', 'tir.', 'ons.', 'tor.', 'fre.', 'lør.'],
-  dd: ['søn.', 'man.', 'tir.', 'ons.', 'tor.', 'fre.', 'lør.'],
-  A: ['AM', 'PM'],
-  AA: ['A.M.', 'P.M.'],
-  a: ['am', 'pm'],
-  aa: ['a.m.', 'p.m.']
-};
+const hasToken = (tokens: CompiledObject, pattern: RegExp) => tokens.some(token => pattern.test(token));
 
-export default new class implements Locale {
-  getLocale () {
-    return 'no';
-  }
-
-  getMonthList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.MMMM
-      : list.MMM;
-  }
-
-  getDayOfWeekList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.dddd
-      : options.style === 'short'
-        ? list.ddd
-        : list.dd;
-  }
-
-  getMeridiemList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? options.case === 'lowercase'
-        ? list.aa
-        : list.AA
-      : options.case === 'lowercase'
-        ? list.a
-        : list.A;
-  }
-}();
+export default createLocale({
+  getLocale: () => 'no',
+  getLongMonthList: () => ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'],
+  getShortMonthList: options => hasToken(options.compiledObj, /^[YD]+$/)
+    ? ['jan.', 'feb.', 'mars', 'apr.', 'mai', 'juni', 'juli', 'aug.', 'sep.', 'okt.', 'nov.', 'des.']
+    : ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'],
+  getLongDayOfWeekList: () => ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'],
+  getShortDayOfWeekList: () => ['søn.', 'man.', 'tir.', 'ons.', 'tor.', 'fre.', 'lør.'],
+  getNarrowDayOfWeekList: () => ['søn.', 'man.', 'tir.', 'ons.', 'tor.', 'fre.', 'lør.'],
+  getLongUppercaseMeridiemList: () => ['A.M.', 'P.M.'],
+  getLongLowercaseMeridiemList: () => ['a.m.', 'p.m.'],
+  getShortUppercaseMeridiemList: () => ['AM', 'PM'],
+  getShortLowercaseMeridiemList: () => ['am', 'pm']
+});

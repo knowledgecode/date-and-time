@@ -8,7 +8,7 @@ interface LocaleStrings {
   MMMM: string[] | string[][];
   MMM: string[] | string[][];
   dddd: string[];
-  ddd: string[];
+  ddd: string[] | string[][];
   dd: string[];
   A: string[];
   AA: string[];
@@ -18,6 +18,8 @@ interface LocaleStrings {
 
 interface Case {
   pattern: string;
+  // Test name, when it is not the pattern
+  name?: string;
   texts: string[];
   toDate: (index: number) => Date;
   // Set when parse() cannot restore the formatted date
@@ -37,16 +39,25 @@ const getMonthCases = (pattern: string, names: string[] | string[][]): Case[] =>
     : [{ pattern, texts: names, toDate }];
 };
 
+const getWeekdayCases = (pattern: string, names: string[] | string[][]): Case[] => {
+  const toDate = (index: number) => new Date(1970, 0, index + 4);
+  // A weekday name does not identify a date, so parse() returns the default date.
+  const parsed = new Date(1970, 0, 1);
+
+  return isNested(names)
+    ? [
+      { pattern, texts: names[0], toDate, parsed },
+      { pattern: `${pattern} D`, texts: names[1].map((name, index) => `${name} ${String(index + 4)}`), toDate }
+    ]
+    : [{ pattern, texts: names, toDate, parsed }];
+};
+
 const getCases = (strings: LocaleStrings): Case[] => [
   ...getMonthCases('MMMM', strings.MMMM),
   ...getMonthCases('MMM', strings.MMM),
-  ...(['dddd', 'ddd', 'dd'] as const).map(pattern => ({
-    pattern,
-    texts: strings[pattern],
-    toDate: (index: number) => new Date(1970, 0, index + 4),
-    // A weekday name does not identify a date, so parse() returns the default date.
-    parsed: new Date(1970, 0, 1)
-  })),
+  ...getWeekdayCases('dddd', strings.dddd),
+  ...getWeekdayCases('ddd', strings.ddd),
+  ...getWeekdayCases('dd', strings.dd),
   ...(['A', 'AA', 'a', 'aa'] as const).map(pattern => ({
     pattern,
     texts: strings[pattern],
@@ -54,8 +65,12 @@ const getCases = (strings: LocaleStrings): Case[] => [
   }))
 ];
 
-export const testLocale = (locale: Locale, strings: LocaleStrings) => {
+// `older` holds the names, listed from the first one, that parse() reads and format() does not write.
+export const testLocale = (locale: Locale, strings: LocaleStrings, older: Partial<LocaleStrings> = {}) => {
   const cases = getCases(strings);
+  const olderCases = getCases({ ...strings, ...older })
+    .filter(({ pattern }) => pattern in older)
+    .map(olderCase => ({ ...olderCase, name: `${olderCase.pattern} older names` }));
 
   describe('formatter', () => {
     for (const { pattern, texts, toDate } of cases) {
@@ -68,16 +83,16 @@ export const testLocale = (locale: Locale, strings: LocaleStrings) => {
   });
 
   describe('parser', () => {
-    for (const { pattern, texts, toDate, parsed } of cases) {
-      const plugins = parsed ? [parser] : [];
+    for (const { pattern, name = pattern, texts, toDate, parsed } of [...cases, ...olderCases]) {
+      const plugins = [parser];
 
-      test(pattern, () => {
+      test(name, () => {
         texts.forEach((text, index) => {
           expect(parse(text, pattern, { locale, plugins })).toEqual(parsed ?? toDate(index));
         });
       });
 
-      test(`${pattern} ignoreCase`, () => {
+      test(`${name} ignoreCase`, () => {
         texts.forEach((text, index) => {
           expect(parse(text, pattern, { locale, plugins, ignoreCase: true })).toEqual(parsed ?? toDate(index));
         });

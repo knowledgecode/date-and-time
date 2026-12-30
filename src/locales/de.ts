@@ -2,46 +2,29 @@
  * @file German (de)
  */
 
-import type { Locale, LocaleOptions } from '@/locale.ts';
+import { createLocale } from '@/locale.ts';
+import type { CompiledObject } from '@/compile.ts';
 
-const list = {
-  MMMM: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
-  MMM: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'],
-  dddd: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
-  ddd: ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'],
-  dd: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
-  A: ['AM', 'PM'],
-  AA: ['A.M.', 'P.M.'],
-  a: ['am', 'pm'],
-  aa: ['a.m.', 'p.m.']
-};
+const hasToken = (tokens: CompiledObject, pattern: RegExp) => tokens.some(token => pattern.test(token));
 
-export default new class implements Locale {
-  getLocale () {
-    return 'de';
-  }
+// Intl uses the form within a date for a pattern with a day, or with a time and no other field. A time is an hour
+// from `h`, or one from `H` with minutes, and milliseconds or a time zone count as other fields.
+const isWithinDate = (tokens: CompiledObject) => hasToken(tokens, /^D+$/)
+  || !hasToken(tokens, /^[YMSZz]+$/) && (hasToken(tokens, /^h+$/) || hasToken(tokens, /^H+$/) && hasToken(tokens, /^m+$/));
 
-  getMonthList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.MMMM
-      : list.MMM;
-  }
-
-  getDayOfWeekList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? list.dddd
-      : options.style === 'short'
-        ? list.ddd
-        : list.dd;
-  }
-
-  getMeridiemList (options: LocaleOptions) {
-    return options.style === 'long'
-      ? options.case === 'lowercase'
-        ? list.aa
-        : list.AA
-      : options.case === 'lowercase'
-        ? list.a
-        : list.A;
-  }
-}();
+export default createLocale({
+  getLocale: () => 'de',
+  getLongMonthList: () => ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+  getShortMonthList: options => hasToken(options.compiledObj, /^[YD]+$/)
+    ? ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.']
+    : ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+  getLongDayOfWeekList: () => ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+  getShortDayOfWeekList: options => isWithinDate(options.compiledObj)
+    ? ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.']
+    : ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+  getNarrowDayOfWeekList: () => ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+  getLongUppercaseMeridiemList: () => ['A.M.', 'P.M.'],
+  getLongLowercaseMeridiemList: () => ['a.m.', 'p.m.'],
+  getShortUppercaseMeridiemList: () => ['AM', 'PM'],
+  getShortLowercaseMeridiemList: () => ['am', 'pm']
+});
