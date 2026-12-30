@@ -20,7 +20,9 @@ const getLongTimezoneName = (time: number, zoneName = '') => {
 };
 
 const getShortTimezoneName = (time: number, zoneName?: string) => {
-  return timeZoneNames[getLongTimezoneName(time, zoneName) as keyof typeof timeZoneNames] || '';
+  const names: Partial<Record<string, string>> = timeZoneNames;
+
+  return names[getLongTimezoneName(time, zoneName)] ?? '';
 };
 
 export const formatter = {
